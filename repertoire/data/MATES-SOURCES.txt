@@ -1,0 +1,36 @@
+Mate collection, 30 November 2026
+
+mates-puzzles.json: 367 selected records from the Lichess puzzle database.
+Source: https://database.lichess.org/lichess_db_puzzle.csv.zst
+Database information and license: https://database.lichess.org/#puzzles
+License: Creative Commons CC0 / public domain.
+Pattern taxonomy: https://lichess.org/training/themes
+
+Selection: popularity >= 70, >= 100 plays, rating <= 2600. At least 16
+examples per named pattern and length category, with overlap between tags.
+Every FEN, setup move and full solution has been checked with python-chess;
+every selected line ends in actual checkmate.
+
+mates-lessons.json: original teaching positions and transformations plus
+illustrative move sequences for Fool's, Scholar's and Legal's mates.
+Includes four legal examples each for Blackburne, Damiano, Lolli, Anderssen,
+Greco and Reti, with horizontal reflection and colour-swapped vertical mirrors.
+All 47 original examples are legal and end in checkmate. Opening sequences illustrate
+opponent mistakes and do not claim to force mate against arbitrary defence.
+Italian explanatory notes in mate_catalog.py are written for this app.
+
+The 19 Lichess patterns and five length categories each expose three different
+games from mates-puzzles.json: shortest, middle and longest available lines.
+Each example retains its own Lichess source URL. Total: 25 named patterns,
+38 topics and 119 interactive examples. No additional rated puzzles are created.
+
+Additional naming and geometry references (no positions or lesson text copied):
+https://www.chess.com/lessons/essential-checkmate-patterns
+https://chessmood.com/blog/checkmate-patterns
+https://www.scacco.it/data/attachments/11096/the_chekmate-pattern_manual.pdf
+The Checkmate Patterns Manual index lists Cozio and Dovetail on p. 105, and
+Gueridon and Swallow's tail on p. 115. They are searchable aliases, not new topics.
+The six extra patterns are teaching-only, not invented Lichess puzzle tags.
+
+Install or restore the bundled exercises with: python manage.py seed_mates
+Existing puzzle identifiers, attempt counts, ratings and review dates are preserved.

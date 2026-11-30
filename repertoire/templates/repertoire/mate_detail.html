@@ -1,0 +1,25 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}{{ lesson.title }} — Matti{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=mates1">
+<link rel="stylesheet" href="{% static 'repertoire/css/mates.css' %}?v=progress3">
+<div class="games-page mate-page">
+  <div class="games-head"><div><div class="games-eyebrow"><a href="{% url 'mates_list' %}">Matti</a> / {{ lesson.group }}</div><h1>{{ lesson.title }}</h1><p class="games-muted">{{ lesson.level }} · Esempio guidato{% if not lesson.theme %} · senza variazione del rating{% endif %}</p></div><div class="games-actions"><a class="games-btn" href="{% url 'mates_list' %}">Tutta la raccolta</a>{% if count %}<a class="games-btn primary" href="{% url 'tattica_allena' %}?raccolta=matti&amp;tema={{ lesson.theme }}">Allena questo tema · {{ count }}</a>{% endif %}</div></div>
+  <div class="game-workspace">
+    <div class="game-board-column"><div class="game-board-shell"><div id="mateBoard" class="game-board"></div></div><p id="matePositionLabel" class="game-position-label"></p>
+      <div class="game-controls" role="group" aria-label="Navigazione dell’esempio"><button id="matePrev" class="games-btn" aria-label="Mossa precedente">←</button><button id="mateNext" class="games-btn" aria-label="Mossa successiva">→</button><button id="gameFlip" class="games-btn" type="button">Ruota scacchiera</button></div>
+      <div class="mate-lesson-progress"><div><span>Esempi guidati completati</span><strong id="mateCompletedCount">{{ example_progress.completed }} / {{ example_progress.total }}</strong></div><progress id="mateExamplesProgress" value="{{ example_progress.completed }}" max="{{ example_progress.total }}" aria-label="Esempi guidati completati">{{ example_progress.percent }}%</progress><p id="mateCompletionStatus" role="status">{% if lesson_data.completed %}Questo esempio è già completato.{% else %}Gioca il matto nella prova finale per completare questo esempio.{% endif %}</p></div>
+      {% if example_numbers|length > 1 %}<div class="games-actions mate-example-picker" aria-label="Scegli esempio">{% for number in example_numbers %}<a class="games-btn{% if number == example %} primary{% endif %}{% if number in example_progress.indices %} mate-example-completed{% endif %}" {% if number == example %}aria-current="page" data-current-example{% endif %} href="?esempio={{ number }}">Esempio {{ forloop.counter }}{% if number in example_progress.indices %} ✓{% endif %}</a>{% endfor %}</div>{% endif %}
+    </div>
+    <div>
+      <section class="games-card"><h2>Il piano</h2>{% if lesson.aliases %}<p class="mate-alias">Anche: {{ lesson.aliases|join:", " }}</p>{% endif %}<p>{{ lesson.plan }}</p>{% if lesson.signals %}<h3>Come riconoscerlo</h3><ul class="mate-signals">{% for signal in lesson.signals %}<li>{{ signal }}</li>{% endfor %}</ul>{% endif %}<div class="mate-error"><strong>Attenzione a questo</strong><p>{{ lesson.error }}</p></div></section>
+      <section class="games-card"><h2>Guarda, poi prova</h2><p class="games-muted">Percorri la variante con le frecce. Poi prova a trovare il matto conclusivo: puoi trascinare un pezzo oppure selezionare partenza e arrivo. Ogni mossa che dà matto viene accettata.</p><div class="games-actions"><button id="matePractice" class="games-btn primary">Prova il matto finale</button><button id="mateReset" class="games-btn">Rivedi esempio</button><button id="mateReveal" class="games-btn">Mostra matto</button></div><p id="mateFeedback" class="game-result-message" role="status" aria-live="polite">Segui l’esempio e osserva come si chiudono le case di fuga.</p><div id="mateMoveList" class="mate-move-list" aria-label="Mosse dell’esempio"></div></section>
+      <p id="mateSaveStatus" class="games-muted" role="status" aria-live="polite"></p><button id="mateSaveRetry" class="games-btn" type="button" hidden>Riprova salvataggio</button>
+      <p class="games-muted">{% if lesson_data.source %}<a href="{{ lesson_data.source }}" target="_blank" rel="noopener">Esempio da partita Lichess</a>.{% else %}Posizione didattica originale.{% if lesson.group == 'Matti classici in apertura' %} Le aperture illustrate mostrano una sequenza possibile, non un matto forzato contro ogni difesa.{% endif %}{% endif %}</p>
+    </div>
+  </div>
+</div>
+{{ lesson_data|json_script:"mate-lesson-data" }}
+<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script><script src="{% static 'vendor/chessjs/chess.min.js' %}"></script><script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script><script src="{% static 'repertoire/js/promotion.js' %}?v=20261129"></script><script src="{% static 'repertoire/js/mate-lesson.js' %}?v=progress3"></script>
+{% endblock %}

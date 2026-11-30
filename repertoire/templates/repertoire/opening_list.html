@@ -1,5 +1,7 @@
 {% extends "repertoire/base.html" %}
+{% load static %}
 {% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/opening-progress.css' %}?v=3">
 <style>
 .page {
   max-width: 1200px;
@@ -272,26 +274,6 @@
   font-size: 14px;
   line-height: 1.5;
 }
-.row-progress-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.row-progress {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--surface-alt);
-  overflow: hidden;
-}
-.row-progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: none;
-}
 .card h3 {
   margin: 10px 12px 4px;
   color: var(--text);
@@ -422,9 +404,9 @@
   color: var(--warning);
 }
 
-.card-star-btn.active .ui-icon path,
-.row-star-btn.active .ui-icon path {
-  fill: currentColor;
+.card-star-btn.active .ui-icon,
+.row-star-btn.active .ui-icon {
+  --star-fill: currentColor;
 }
 
 .card-star-btn .ui-icon,
@@ -539,6 +521,7 @@
 </style>
 
 <div class="page">
+  {% for message in messages %}<div class="opening-progress-notice" role="status">{{ message }}</div>{% endfor %}
   <div class="search-bar">
     <form method="get" id="searchForm">
       <input
@@ -581,6 +564,10 @@
           <span class="summary-pill-label">linee allenate</span>
         </div>
       </div>
+      <a href="{% url 'openings_reset_all_progress' %}" class="toolbar-btn opening-reset-all" title="Azzera i progressi di tutte le aperture">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-rotate"></use></svg>
+        Resetta tutte
+      </a>
     </div>
   </div>
 
@@ -595,12 +582,17 @@
             <div class="row-topline">
               <h3 class="row-title">{{ item.obj.nome }}</h3>
               <span class="row-badge">{{ item.num_linee }} linee</span>
-              <button type="button" class="row-star-btn{% if item.obj.preferito %} active{% endif %}" title="Preferito">
+              <div class="opening-study-actions">
+              <button type="button" class="row-star-btn{% if item.obj.preferito %} active{% endif %}" aria-pressed="{{ item.obj.preferito|lower }}" aria-label="Preferito: {{ item.obj.nome }}" title="{% if item.obj.preferito %}Rimuovi dai preferiti{% else %}Aggiungi ai preferiti{% endif %}">
                 <svg class="ui-icon" aria-hidden="true"><use href="#icon-star"></use></svg>
               </button>
               <a href="{% url 'download_opening_lines' item.obj.id %}" class="row-dl-btn" title="Scarica PGN" download>
                 <svg class="ui-icon" aria-hidden="true"><use href="#icon-download"></use></svg>
               </a>
+              <a href="{% url 'opening_reset_progress' item.obj.id %}" class="row-dl-btn opening-reset-btn" title="Resetta progressi" aria-label="Resetta progressi di {{ item.obj.nome }}">
+                <svg class="ui-icon" aria-hidden="true"><use href="#icon-rotate"></use></svg>
+              </a>
+              </div>
             </div>
             <div class="row-meta">
               <span class="meta-pill">{% if item.obj.difesa %}Difesa{% else %}Attacco{% endif %}</span>
@@ -608,13 +600,7 @@
               <span class="meta-pill">{{ item.due_linee }} da ripassare</span>
             </div>
             <p class="row-moves">{{ item.obj.moves|default:"Nessuna sequenza iniziale disponibile." }}</p>
-            <div class="row-progress-meta">
-              <span>{{ item.studied_linee }}/{{ item.num_linee }} linee studiate</span>
-              <span>{% widthratio item.studied_linee item.num_linee 100 %}%</span>
-            </div>
-            <div class="row-progress">
-              <div class="row-progress-fill" style="width:{% widthratio item.studied_linee item.num_linee 100 %}%;"></div>
-            </div>
+            {% include 'repertoire/includes/opening_progress.html' with completed=item.studied_linee total=item.num_linee name=item.obj.nome %}
           </div>
         {% else %}
           <h3>{{ item.obj.nome }}</h3>
@@ -623,15 +609,19 @@
             <div class="card-bottom-row">
               <span class="line-count">{{ item.num_linee }} linee totali</span>
               <div style="display:flex;gap:5px;align-items:center;">
-                <button type="button" class="card-star-btn{% if item.obj.preferito %} active{% endif %}" title="Preferito">
+                <button type="button" class="card-star-btn{% if item.obj.preferito %} active{% endif %}" aria-pressed="{{ item.obj.preferito|lower }}" aria-label="Preferito: {{ item.obj.nome }}" title="{% if item.obj.preferito %}Rimuovi dai preferiti{% else %}Aggiungi ai preferiti{% endif %}">
                   <svg class="ui-icon" aria-hidden="true"><use href="#icon-star"></use></svg>
                 </button>
                 <a href="{% url 'download_opening_lines' item.obj.id %}" class="card-dl-btn" title="Scarica PGN" download>
                   <svg class="ui-icon" aria-hidden="true"><use href="#icon-download"></use></svg>
                 </a>
+                <a href="{% url 'opening_reset_progress' item.obj.id %}" class="card-dl-btn opening-reset-btn" title="Resetta progressi" aria-label="Resetta progressi di {{ item.obj.nome }}">
+                  <svg class="ui-icon" aria-hidden="true"><use href="#icon-rotate"></use></svg>
+                </a>
               </div>
             </div>
             <span class="line-count">{{ item.due_linee }} da ripassare oggi</span>
+            {% include 'repertoire/includes/opening_progress.html' with completed=item.studied_linee total=item.num_linee name=item.obj.nome %}
           </div>
         {% endif %}
       </div>
@@ -641,6 +631,7 @@
   </div>
 </div>
 
+<p id="favoriteStatus" role="status" aria-live="polite" hidden></p>
 {{ all_openings|json_script:"openings-data" }}
 
 <script>
@@ -839,11 +830,13 @@ function sortCards() {
 
 document.querySelectorAll('.card[data-href]').forEach(card => {
   card.addEventListener('click', event => {
+    if (event.target.closest('.opening-reset-btn')) return;
     if (event.target.closest('.card-dl-btn') || event.target.closest('.row-dl-btn')) return;
     if (event.target.closest('.card-star-btn') || event.target.closest('.row-star-btn')) return;
     window.location.href = card.dataset.href;
   });
   card.addEventListener('keydown', event => {
+    if (event.target !== card) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       window.location.href = card.dataset.href;
@@ -854,25 +847,33 @@ document.querySelectorAll('.card[data-href]').forEach(card => {
 });
 
 document.querySelectorAll('.card-star-btn, .row-star-btn').forEach(btn => {
-  btn.addEventListener('click', function(event) {
+  btn.addEventListener('click', async function(event) {
     event.stopPropagation();
     const card = this.closest('.card[data-id]');
-    if (!card) return;
+    if (!card || this.disabled) return;
     const id = card.dataset.id;
-    fetch(`/opening/${id}/favorite/`, {
-      method: 'POST',
-      headers: { 'X-CSRFToken': getCsrfToken() },
-    })
-    .then(r => r.json())
-    .then(data => {
+    const status = document.getElementById('favoriteStatus');
+    this.disabled = true;
+    status.hidden = true;
+    try {
+      const response = await fetch(`/opening/${id}/favorite/`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': getCsrfToken() },
+      });
+      if (!response.ok) throw new Error('Salvataggio non riuscito');
+      const data = await response.json();
+      if (typeof data.preferito !== 'boolean') throw new Error('Risposta non valida');
       card.dataset.preferito = data.preferito ? 'true' : 'false';
-      if (data.preferito) {
-        this.classList.add('active');
-      } else {
-        this.classList.remove('active');
-      }
+      this.classList.toggle('active', data.preferito);
+      this.setAttribute('aria-pressed', String(data.preferito));
+      this.title = data.preferito ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti';
       sortCards();
-    });
+    } catch (error) {
+      status.textContent = 'Non è stato possibile aggiornare il preferito. Riprova.';
+      status.hidden = false;
+    } finally {
+      this.disabled = false;
+    }
   });
 });
 </script>

@@ -1,6 +1,8 @@
 {% extends "repertoire/base.html" %}
+{% load static %}
 {% block title %}{{ opening.nome }} — Chess Repertoire{% endblock %}
 {% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/opening-progress.css' %}?v=3">
 <style>
 .page { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
 
@@ -93,21 +95,15 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
 </style>
 
 <div class="page">
+  {% for message in messages %}<div class="opening-progress-notice" role="status">{{ message }}</div>{% endfor %}
   <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
     <h1 class="page-title">{{ opening.nome }}</h1>
-    <span style="font-size:13px;font-weight:700;color:var(--text-muted);white-space:nowrap;">{{ completed_lines }}/{{ all_lines|length }} linee completate</span>
     <span style="font-size:13px;font-weight:700;color:var(--text-muted);white-space:nowrap;">{{ due_lines }} da ripassare</span>
   </div>
-  {% if all_lines %}
-  {% with pct=completed_lines|stringformat:"s" total=all_lines|length %}
-  <div style="margin:8px 0 16px;display:flex;align-items:center;gap:10px;">
-    <div style="flex:1;height:6px;background:var(--border);border-radius:4px;overflow:hidden;">
-      <div style="height:100%;width:{% widthratio completed_lines all_lines|length 100 %}%;background:var(--accent);border-radius:4px;transition:width .4s;"></div>
-    </div>
-    <span style="font-size:12px;font-weight:700;color:var(--text-muted);min-width:34px;text-align:right;">{% widthratio completed_lines all_lines|length 100 %}%</span>
+  <div class="opening-study-progress">
+    {% include 'repertoire/includes/opening_progress.html' with completed=completed_lines total=all_lines|length name=opening.nome %}
+    <p class="opening-progress-note">Una linea conta una volta dopo aver completato il suo allenamento. I ripassi successivi non aumentano la percentuale.</p>
   </div>
-  {% endwith %}
-  {% endif %}
   {% if opening.descrizione %}
   <p class="page-desc">{{ opening.descrizione }}</p>
   {% endif %}
@@ -117,10 +113,13 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
       <button class="sort-btn active" id="btnLista">Lista</button>
       <button class="sort-btn" id="btnGrafo">Grafo</button>
     </div>
-    <a href="{% url 'download_opening_lines' opening.id %}" class="download-link">
-      <svg class="ui-icon" aria-hidden="true"><use href="#icon-download"></use></svg>
-      <span>Scarica TXT</span>
-    </a>
+    <div class="opening-study-actions">
+      <a href="{% url 'download_opening_lines' opening.id %}" class="download-link">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+        <span>Scarica TXT</span>
+      </a>
+      <a href="{% url 'opening_reset_progress' opening.id %}" class="download-link opening-reset-link">Resetta progressi</a>
+    </div>
   </div>
 
   <div id="sortControls" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px;">

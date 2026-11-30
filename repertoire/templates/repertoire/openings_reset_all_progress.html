@@ -1,0 +1,19 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Resetta tutte le aperture — Chess Repertoire{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=20261130-delete">
+<div class="games-page games-import">
+  <div class="games-head"><div><div class="games-eyebrow"><a href="{% url 'opening_list' %}">Aperture</a> / Progressi</div><h1>Resettare tutte le aperture?</h1></div></div>
+  <section class="games-card">
+    <h2>Tutto il repertorio di aperture</h2>
+    <p>{{ opening_count }} aperture · {{ completed_lines }}/{{ line_count }} linee completate.</p>
+    <p>Il reset azzera i completamenti, l’accuratezza, gli errori e le date di ripasso di <strong>tutte le aperture</strong>, comprese quelle escluse dalla ricerca. Tutte le linee tornano da allenare.</p>
+    <p class="games-muted">Varianti, mosse, note e preferiti restano salvati. I progressi di finali, matti e tattica restano invariati. L’azzeramento dei progressi delle aperture è definitivo.</p>
+    <form method="post" class="games-actions">
+      {% csrf_token %}
+      <a class="games-btn" href="{% url 'opening_list' %}">Annulla</a>
+      <button class="games-btn danger primary" type="submit" name="confirm" value="reset_all">Azzera tutte le aperture</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

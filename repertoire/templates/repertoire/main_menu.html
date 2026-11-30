@@ -1,0 +1,14 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Menu principale — Chess Repertoire{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=menu1">
+<link rel="stylesheet" href="{% static 'repertoire/css/main-menu.css' %}?v=art1">
+{% include 'repertoire/includes/menu_illustrations.html' %}
+<div class="games-page menu-page">
+  <header class="menu-heading"><div class="games-eyebrow">Chess Repertoire</div><h1>Menu principale</h1><p class="games-muted">Scegli cosa vuoi studiare, allenare o analizzare.</p></header>
+  <nav class="main-menu-grid" aria-label="Tutte le funzionalità">
+    {% for item in menu_items %}<a class="main-menu-card" data-function="{{ item.key }}" href="{{ item.url }}"><div class="menu-art" aria-hidden="true"><svg viewBox="0 0 240 140" focusable="false"><use href="#menu-art-{{ item.key }}"></use></svg></div><div class="menu-card-body"><div class="menu-card-top"><span class="menu-card-category">{{ item.category }}</span><svg class="ui-icon menu-card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></div><h2>{{ item.title }}</h2><p>{{ item.description }}</p></div></a>{% endfor %}
+  </nav>
+  <p class="menu-footer">Puoi tornare qui dal logo o dalla voce “Menu principale” nel menu laterale.</p>
+</div>
+{% endblock %}

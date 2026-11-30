@@ -126,6 +126,8 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
   <p class="page-desc">{{ capitolo.descrizione }}</p>
   {% endif %}
 
+  {% if practice_count %}<div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);margin-bottom:20px;"><strong>Metti alla prova il piano</strong><p class="page-desc" style="margin:8px 0;">Studia le linee qui sotto, poi cerca la continuazione in posizioni da partita senza conoscerne la soluzione.</p><a href="{% url 'tattica_allena' %}?raccolta=finali&amp;tema={{ practice_theme }}">Allena i finali pratici · {{ practice_count }} esercizi →</a></div>{% endif %}
+
   {% if linee %}
   <div class="toolbar">
     <div style="display:flex;align-items:center;gap:6px;">
@@ -155,6 +157,7 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
         {% if linea.titolo %}
         <div class="linea-titolo">{{ linea.titolo }}</div>
         {% endif %}
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">{{ linea.get_difficolta_display }} · {% if ' w ' in linea.fen_start %}Muove il Bianco{% else %}Muove il Nero{% endif %}</div>
         <div class="linea-pgn">{{ linea.pgn }}</div>
       </div>
 

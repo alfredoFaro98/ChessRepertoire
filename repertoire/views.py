@@ -3,16 +3,17 @@ import re
 
 import chess
 import chess.svg
+from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core import signing
 from django.db import transaction
 from django.db.models import Count, F, Max, Q, Sum
 from django.db.models.functions import Length
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_http_methods
 from django.views.decorators.csrf import ensure_csrf_cookie
 
 from .models import (
@@ -29,6 +30,8 @@ from .models import (
     PersonalExercise,
 )
 from . import tactics
+from .mate_catalog import MATE_KEYS, PATTERNS
+from .endgame_catalog import ENDGAME_KEYS, ENDGAME_THEMES, study_package
 from .validation import position_board, puzzle_line
 from .utils import (
     due_label,
@@ -132,6 +135,25 @@ def _sort_due_entries(entries):
     return sorted(entries, key=sort_key)
 
 
+def main_menu(request):
+    items = [
+        ('Aperture','opening_list','book','Studio','Costruisci il repertorio e allena le tue varianti.'),
+        ('Le mie partite','games_list','chart','Analisi','Rivedi le partite, confronta le mosse e salva le posizioni utili.'),
+        ('Finali','finali_list','brand','Studio','Tecniche, posizioni teoriche ed esercizi pratici di finale.'),
+        ('Matti','mates_list','brand','Allenamento','Riconosci gli schemi e trova il colpo conclusivo.'),
+        ('Tattica','tattica','target','Allenamento','Allena combinazioni, motivi tattici e riconoscimento.'),
+        ('Ripasso','ripasso','calendar','Allenamento','Ritrova le linee e le posizioni da rivedere.'),
+        ('Prima di muovere','analisi_domande','book','Metodo','Una checklist rapida e le domande per valutare la tua mossa.'),
+        ('Importa PGN o FEN','games_import','upload','Aggiungi materiale','Aggiungi partite da revisionare o una posizione da analizzare.'),
+        ('Importa repertorio','import_pgn','book','Aggiungi materiale','Porta nuove linee PGN nella raccolta delle aperture.'),
+    ]
+    return render(request,'repertoire/main_menu.html',{'menu_items':[
+        {'title':title,'url':reverse(route),'icon':icon,'key':route,'category':category,'description':description}
+        for title,route,icon,category,description in items
+    ]})
+
+
+@ensure_csrf_cookie
 def opening_list(request):
     query = request.GET.get("q", "")
     view_mode = request.GET.get("view", "card")
@@ -229,6 +251,54 @@ def opening_detail(request, opening_id):
     )
 
 
+def _reset_opening_progress(lines):
+    with transaction.atomic():
+        # Keep event receipts: retrying an old saved attempt must not restore reset progress.
+        line_ids = list(lines.select_for_update().order_by('pk').values_list('pk', flat=True))
+        # Bound SQL Server parameters for large repertoires while keeping one atomic reset.
+        for start in range(0, len(line_ids), 500):
+            batch = line_ids[start:start + 500]
+            OpeningLine.objects.filter(pk__in=batch).update(
+                completamenti=0, last_reviewed=None, due_at=None,
+                review_attempts=0, mistakes=0, accuracy=0,
+            )
+            OpeningLineMistake.objects.filter(line_id__in=batch).delete()
+
+
+@require_http_methods(['GET', 'POST'])
+def openings_reset_all_progress(request):
+    lines = OpeningLine.objects.all()
+    if request.method == 'POST':
+        if request.POST.get('confirm') != 'reset_all':
+            return HttpResponse('Conferma il reset di tutte le aperture dalla pagina di riepilogo.', status=400)
+        _reset_opening_progress(lines)
+        messages.success(request, 'Progressi azzerati per tutte le aperture. Puoi ricominciare ad allenarti.')
+        return redirect('opening_list')
+    return render(request, 'repertoire/openings_reset_all_progress.html', {
+        'opening_count': OpeningRoot.objects.count(),
+        'line_count': lines.filter(_numbered_line_filter()).count(),
+        'completed_lines': lines.filter(_numbered_line_filter(), completamenti__gt=0).count(),
+    })
+
+
+@require_http_methods(['GET', 'POST'])
+def opening_reset_progress(request, opening_id):
+    opening = get_object_or_404(OpeningRoot, pk=opening_id)
+    lines = OpeningLine.objects.filter(root=opening)
+    if request.method == 'POST':
+        if request.POST.get('confirm') != 'reset':
+            return HttpResponse('Conferma il reset dalla pagina di riepilogo.', status=400)
+        _reset_opening_progress(lines)
+        messages.success(request, f'Progressi azzerati per {opening.nome}. Puoi ricominciare ad allenarti.')
+        return redirect('opening_detail', opening_id=opening.pk)
+    return render(request, 'repertoire/opening_reset_progress.html', {
+        'opening': opening,
+        'line_count': lines.filter(_numbered_line_filter()).count(),
+        'completed_lines': lines.filter(_numbered_line_filter(), completamenti__gt=0).count(),
+        'mistake_count': OpeningLineMistake.objects.filter(line__root=opening).count(),
+    })
+
+
 def line_detail(request, root_id, line_num):
     root = get_object_or_404(OpeningRoot, id=root_id)
     lines = list(OpeningLine.objects.filter(root=root).filter(_numbered_line_filter()).order_by("numero", "id"))
@@ -253,7 +323,11 @@ def line_detail(request, root_id, line_num):
 
 
 def analisi_domande(request):
-    return render(request, "repertoire/analisi_domande.html")
+    from .thinking import QUESTION_GROUPS, QUICK_CHECKS
+    return render(request, "repertoire/analisi_domande.html", {
+        'quick_checks':QUICK_CHECKS,'question_groups':QUESTION_GROUPS,
+        'question_count':sum(len(group['questions']) for group in QUESTION_GROUPS),
+    })
 
 
 def minigiochi(request):
@@ -515,33 +589,55 @@ def _fen_pieces(fen):
 
 def finali_list(request):
     now = timezone.now()
-    capitoli = FinaleCapitolo.objects.annotate(
-        num_linee=Count("linee", distinct=True),
-        linee_studiate=Count("linee", filter=Q(linee__completamenti__gt=0), distinct=True),
-        due_linee=Count(
-            "linee",
-            filter=_numbered_related_line_filter("linee__") & _finale_due_filter(now),
-            distinct=True,
-        ),
-    ).prefetch_related("linee", "posizioni")
+    query = request.GET.get('q','').strip()[:200]
+    capitoli = FinaleCapitolo.objects.prefetch_related('linee','posizioni')
 
     capitoli_data = []
+    totals = {'chapters':0,'lines':0,'positions':0,'studied':0,'due':0}
+    from django.utils.safestring import mark_safe
+    specs = {item['name']:item for item in study_package()['chapters']}
     for capitolo in capitoli:
-        prefetched_lines = list(capitolo.linee.all())
+        prefetched_lines = [line for line in capitolo.linee.all() if line.parent_id is None and _has_valid_line_number(line)]
+        positions = list(capitolo.posizioni.all())
+        count = len(prefetched_lines)
+        studied = sum(line.completamenti > 0 for line in prefetched_lines)
+        due = sum(is_due(line, now) for line in prefetched_lines)
+        totals['chapters'] += 1
+        totals['lines'] += count
+        totals['positions'] += len(positions)
+        totals['studied'] += studied
+        totals['due'] += due
+        search = ' '.join([capitolo.nome,capitolo.descrizione or '']+[line.titolo or '' for line in prefetched_lines]+[position.titolo for position in positions])
+        if query and query.casefold() not in search.casefold():
+            continue
         first_line = prefetched_lines[0] if prefetched_lines else None
-        fen = capitolo.fen_preview or (first_line.fen_start if first_line else "")
+        fen = capitolo.fen_preview or (first_line.fen_start if first_line else positions[0].fen if positions else '')
         white_pieces, black_pieces = _fen_pieces(fen)
+        preview = mark_safe(chess.svg.board(chess.Board(fen),size=200,coordinates=False,
+                            colors={'square light':'#eeeed2','square dark':'#769656'})) if fen else ''
         capitoli_data.append(
             {
                 "obj": capitolo,
                 "white_pieces": white_pieces,
                 "black_pieces": black_pieces,
-                "num_linee": capitolo.num_linee,
-                "linee_studiate": capitolo.linee_studiate,
-                "due_linee": capitolo.due_linee,
+                "num_linee": count,
+                "num_posizioni": len(positions),
+                "linee_studiate": studied,
+                "due_linee": due,
+                'preview':preview,
+                'description':specs.get(capitolo.nome,{}).get('description') or capitolo.descrizione,
             }
         )
-    return render(request, "repertoire/finali_list.html", {"capitoli": capitoli_data})
+    practical = tactics.puzzle_queryset('finali')
+    practice = {key:0 for key in ENDGAME_THEMES if key != 'endgame'}
+    for tags in practical.values_list('themes',flat=True):
+        for key in set(tags.split()) & practice.keys():
+            practice[key] += 1
+    return render(request, "repertoire/finali_list.html", {
+        'capitoli':capitoli_data,'totals':totals,'query':query,
+        'puzzle_count':practical.count(),'puzzle_due':tactics.due_puzzles(collection='finali').count(),
+        'practice_groups':[{'key':key,'title':ENDGAME_THEMES[key][0],'description':ENDGAME_THEMES[key][1],'count':count} for key,count in practice.items()],
+    })
 
 
 def errori(request):
@@ -637,6 +733,8 @@ def finali_chapter_detail(request, capitolo_id):
     linee = list(capitolo.linee.filter(parent__isnull=True).filter(_numbered_line_filter()).order_by("numero", "id"))
     completed = sum(1 for line in linee if line.completamenti > 0)
     due_count = sum(1 for line in linee if is_due(line))
+    spec = next((item for item in study_package()['chapters'] if item['name'] == capitolo.nome),None)
+    theme = spec['theme'] if spec else 'pawnEndgame' if capitolo.nome == 'Attivazione del re' else ''
     return render(
         request,
         "repertoire/finali_chapter_detail.html",
@@ -646,6 +744,8 @@ def finali_chapter_detail(request, capitolo_id):
             "posizioni": capitolo.posizioni.all(),
             "completed_lines": completed,
             "due_lines": due_count,
+            'practice_theme':theme,
+            'practice_count':tactics.puzzle_queryset('finali').filter(themes__contains=tactics.theme_filter_value(theme)).count() if theme else 0,
         },
     )
 
@@ -853,50 +953,60 @@ def tattica(request):
 
 
 def tattica_allena(request):
+    collection = request.GET.get('raccolta') if request.GET.get('raccolta') in ('matti','finali') else ''
+    allowed = MATE_KEYS if collection == 'matti' else ENDGAME_KEYS if collection == 'finali' else tactics.THEMES
     mode = request.GET.get("mode", "misto")
     if mode not in TATTICA_MODES:
         mode = "misto"
     theme = request.GET.get("tema") or ""
-    if theme not in tactics.THEMES:
+    if theme not in tactics.THEMES or theme not in allowed:
         theme = ""
     puzzle_id = request.GET.get("puzzle") or ""
     return render(
         request,
         "repertoire/tattica_allena.html",
         {
+            'collection': collection,
+            'collection_title': 'Allenamento finali' if collection == 'finali' else 'Allenamento matti',
+            'collection_url': reverse('finali_list' if collection == 'finali' else 'mates_list') if collection else '',
+            'collection_label': 'Finali' if collection == 'finali' else 'Matti',
             "mode": mode,
             "theme": theme,
             "theme_name": tactics.THEMES[theme]["nome"] if theme else "",
             "puzzle_id": puzzle_id if puzzle_id.isdigit() else "",
             "rating": tactics.current_rating(),
-            "themes": [(k, v["nome"]) for k, v in tactics.THEMES.items()],
+            "themes": [(k, v["nome"]) for k, v in tactics.THEMES.items() if k in allowed],
         },
     )
 
 
 def tattica_api_next(request):
+    collection = request.GET.get('raccolta') if request.GET.get('raccolta') in ('matti','finali') else ''
+    allowed = MATE_KEYS if collection == 'matti' else ENDGAME_KEYS if collection == 'finali' else tactics.THEMES
     puzzle_id = request.GET.get("puzzle")
     if puzzle_id and puzzle_id.isdigit():
-        puzzle = Puzzle.objects.filter(pk=int(puzzle_id)).first()
+        puzzle = tactics.puzzle_queryset(collection).filter(pk=int(puzzle_id)).first()
         if puzzle:
-            return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, "singolo")})
+            return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, "singolo", collection)})
+        if collection:
+            return JsonResponse({'ok':True,'puzzle':None,'message':'Il puzzle non appartiene alla raccolta di '+collection+'.'})
 
     mode = request.GET.get("mode", "misto")
     if mode not in TATTICA_MODES:
         mode = "misto"
     theme = request.GET.get("tema") or None
-    if theme not in tactics.THEMES:
+    if theme not in tactics.THEMES or theme not in allowed:
         theme = None
     exclude = [int(x) for x in (request.GET.get("exclude") or "").split(",") if x.isdigit()][-200:]
 
-    puzzle, effective_mode = tactics.select_next_puzzle(mode, theme, exclude)
+    puzzle, effective_mode = tactics.select_next_puzzle(mode, theme, exclude, collection)
     if puzzle is None:
         if mode == "ripasso":
             msg = "Nessun puzzle da ripassare: ottimo lavoro!"
         else:
-            msg = "Hai finito i puzzle disponibili per questa selezione: scaricane altri dalla pagina Tattica."
+            msg = ('Hai completato gli esercizi disponibili per questa selezione. Torna alla raccolta '+('Finali' if collection == 'finali' else 'Matti')+' per scegliere un altro argomento.') if collection else "Hai finito i puzzle disponibili per questa selezione: scaricane altri dalla pagina Tattica."
         return JsonResponse({"ok": True, "puzzle": None, "message": msg})
-    return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, effective_mode)})
+    return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, effective_mode, collection)})
 
 
 def _attempt_response(attempt, replayed=False):
@@ -995,7 +1105,11 @@ def tattica_api_guess(request):
     attempt = get_object_or_404(PuzzleAttempt.objects.select_related("puzzle"), pk=attempt_id)
     guess = payload.get("guess") or ""
     target = payload.get("target") or ""
-    if not isinstance(guess, str) or guess not in tactics.THEMES or target != tactics.quiz_options(attempt.puzzle)[0]:
+    collection = payload.get('collection') if payload.get('collection') in ('matti','finali') else ''
+    if (not isinstance(guess, str) or guess not in tactics.THEMES
+            or (collection == 'matti' and guess not in PATTERNS)
+            or (collection == 'finali' and guess in MATE_KEYS)
+            or target != tactics.quiz_options(attempt.puzzle, collection=collection)[0]):
         return JsonResponse({"ok": False, "error": "Tema sconosciuto."}, status=400)
 
     correct = guess in tactics.theme_keys(attempt.puzzle)

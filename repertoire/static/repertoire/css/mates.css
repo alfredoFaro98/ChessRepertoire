@@ -1,0 +1,66 @@
+.mate-hero { padding:26px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:22px; }
+.mate-hero .games-head { margin-bottom:22px; }
+.mate-hero .games-head p { max-width:650px; margin-bottom:0; }
+.mate-stats { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--border); padding-top:20px; gap:20px; }
+.mate-stats strong { display:block; font-size:26px; color:var(--accent); margin-bottom:5px; }
+.mate-stats span { font-size:12px; color:var(--text-muted); }
+.mate-study { display:grid; gap:18px; }
+.mate-study h2 { margin:0 0 8px; }
+.mate-study p { margin:0; max-width:790px; font-size:13px; }
+.mate-study-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.mate-study-stats strong { display:block; font-size:22px; color:var(--accent); margin-bottom:5px; }
+.mate-study-stats span { color:var(--text-muted); font-size:12px; }
+.mate-study .games-actions .games-muted { font-size:12px; }
+.mate-filter { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.mate-filter label { margin:0; }
+.mate-filter input { flex:1; min-width:210px; }
+.mate-filter p { margin:0; font-size:12px; }
+.mate-sections { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 28px; }
+.mate-sections a { font-size:13px; padding:8px 12px; border:1px solid var(--border); border-radius:999px; color:var(--text-muted); text-decoration:none; }
+.mate-sections a:hover { color:var(--accent); border-color:var(--accent); }
+.mate-group { scroll-margin-top:20px; margin-bottom:32px; }
+.mate-group[hidden], .mate-card[hidden] { display:none; }
+.mate-section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:15px; }
+.mate-section-heading h2 { margin:0; }
+.mate-section-heading span { font-size:12px; }
+.mate-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
+.mate-card { padding:18px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); display:flex; flex-direction:column; gap:16px; }
+.mate-card:hover { border-color:var(--accent-border); }
+.mate-card-head { display:flex; justify-content:space-between; align-items:start; gap:10px; }
+.mate-card-head h3 { margin:0; line-height:1.4; font-size:16px; }
+.mate-card-head a { color:var(--text); text-decoration:none; }
+.mate-card-head a:hover { color:var(--accent); }
+.mate-card-head .games-pill { flex-shrink:0; font-size:10px; }
+.mate-alias { margin:0; font-size:12px; color:var(--text-muted); }
+.mate-card-progress { margin-top:auto; font-size:11px; color:var(--text-muted); }
+.mate-card-progress div { display:flex; justify-content:space-between; gap:10px; }
+.mate-card-progress strong { font-weight:600; color:var(--text); }
+.mate-card-progress progress { display:block; width:100%; height:5px; margin:9px 0; border:0; border-radius:4px; background:var(--surface-alt); accent-color:var(--accent); overflow:hidden; }
+.mate-card-progress progress::-webkit-progress-bar { background:var(--surface-alt); }
+.mate-card-progress progress::-webkit-progress-value { background:var(--accent); border-radius:4px; }
+.mate-card-progress progress::-moz-progress-bar { background:var(--accent); border-radius:4px; }
+.mate-card-body { display:flex; align-items:start; gap:14px; }
+.mate-card-body p { margin:0; color:var(--text-muted); font-size:12px; line-height:1.65; }
+.mate-preview { display:block; width:104px; flex:0 0 104px; line-height:0; border:3px solid var(--board-frame); border-radius:4px; overflow:hidden; }
+.mate-preview svg { width:100%; height:auto; }
+.mate-card-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; }
+.mate-card-actions .games-btn { padding:8px 10px; font-size:12px; }
+.mate-card-actions .games-muted { font-size:11px; }
+.mate-footer { border-top:1px solid var(--border); color:var(--text-muted); font-size:12px; line-height:1.7; padding-top:14px; }
+.mate-signals { padding-left:20px; line-height:1.7; font-size:14px; }
+.mate-error { margin-top:18px; padding:13px 15px; border-left:3px solid var(--warning); background:var(--surface-alt); border-radius:var(--radius); font-size:13px; }
+.mate-error p { margin:6px 0 0; }
+.mate-example-picker { justify-content:center; margin-bottom:20px; }
+.mate-lesson-progress { margin:18px 0; font-size:12px; color:var(--text-muted); }
+.mate-lesson-progress > div { display:flex; justify-content:space-between; gap:12px; }
+.mate-lesson-progress strong { color:var(--accent); }
+.mate-lesson-progress progress { display:block; width:100%; height:6px; margin:9px 0; accent-color:var(--accent); }
+.mate-lesson-progress p { margin:8px 0 0; }
+.mate-example-completed:not(.primary) { border-color:var(--accent); color:var(--accent); }
+#mateSaveRetry[hidden] { display:none; }
+.mate-move-list { display:flex; flex-wrap:wrap; gap:5px; }
+.mate-move-list button { border:1px solid var(--border); color:var(--text); background:var(--surface-alt); border-radius:4px; padding:6px 9px; cursor:pointer; font-size:12px; }
+.mate-move-list button.active { border-color:var(--accent); color:var(--accent); }
+.mate-move-list button:disabled { opacity:.5; cursor:default; }
+#mateBoard .mate-selected { box-shadow:inset 0 0 0 4px var(--accent); }
+@media(max-width:640px) { .mate-hero { padding:18px; } .mate-stats { grid-template-columns:1fr 1fr; gap:16px; } .mate-grid { grid-template-columns:1fr; } .mate-card-body p { font-size:13px; } .mate-study-stats { grid-template-columns:1fr 1fr; } }

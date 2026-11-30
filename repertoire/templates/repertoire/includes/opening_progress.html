@@ -1,0 +1,5 @@
+{% widthratio completed total 100 as percent %}
+<div class="opening-progress">
+  <div class="opening-progress-label"><span>{% if total %}{{ completed }}/{{ total }} linee completate{% else %}Nessuna linea da allenare{% endif %}</span><strong>{{ percent }}%</strong></div>
+  <progress max="100" value="{{ percent }}" aria-label="Avanzamento {{ name }}: {{ completed }} di {{ total }} linee completate">{{ percent }}%</progress>
+</div>

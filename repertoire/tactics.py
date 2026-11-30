@@ -13,15 +13,17 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import chess
-from django.db.models import F
+from django.db.models import F, Q
 from django.core import signing
 from django.core.exceptions import ValidationError
 from django.db.models.functions import Abs
 from django.utils import timezone
 
 from .models import Puzzle, PuzzleAttempt
+from .endgame_catalog import ENDGAME_KEYS, theme_entries as endgame_theme_entries
 from .utils import tokenize_pgn
 from .validation import puzzle_line
+from .mate_catalog import MATE_KEYS, PATTERNS, theme_entries
 
 
 # ---------------------------------------------------------------------------
@@ -306,6 +308,9 @@ THEMES = {
                       "descrizione": "L'unica mossa che salva la posizione o evita di perdere materiale.",
                       "segnali": ["Prima di attaccare, guarda cosa minaccia l'avversario"], "quiz": False},
 }
+
+THEMES.update(theme_entries())
+THEMES.update(endgame_theme_entries())
 
 # Temi proposti per il pacchetto iniziale (i più utili a livello club)
 STARTER_THEMES = [
@@ -610,15 +615,30 @@ def weak_themes(stats, min_attempts=3, limit=3):
 # ---------------------------------------------------------------------------
 
 
-def due_puzzles(theme=None):
-    qs = Puzzle.objects.filter(due_at__isnull=False, due_at__lte=timezone.now())
+def puzzle_queryset(collection=None):
+    qs = Puzzle.objects.all()
+    mate_condition = Q()
+    for key in MATE_KEYS:
+        mate_condition |= Q(themes__contains=theme_filter_value(key))
+    if collection == 'matti':
+        qs = qs.filter(mate_condition)
+    elif collection == 'finali':
+        condition = Q()
+        for key in ENDGAME_KEYS:
+            condition |= Q(themes__contains=theme_filter_value(key))
+        qs = qs.filter(condition).exclude(mate_condition)
+    return qs
+
+
+def due_puzzles(theme=None, collection=None):
+    qs = puzzle_queryset(collection).filter(due_at__isnull=False, due_at__lte=timezone.now())
     if theme:
         qs = qs.filter(themes__contains=theme_filter_value(theme))
     return qs.order_by("due_at", "id")
 
 
-def _closest_unseen(theme, rating, exclude_ids):
-    qs = Puzzle.objects.filter(attempt_count=0).exclude(id__in=exclude_ids)
+def _closest_unseen(theme, rating, exclude_ids, collection=None):
+    qs = puzzle_queryset(collection).filter(attempt_count=0).exclude(id__in=exclude_ids)
     if theme:
         qs = qs.filter(themes__contains=theme_filter_value(theme))
     pool = list(qs.annotate(dist=Abs(F("rating") - rating)).order_by("dist", "id")[:15])
@@ -641,40 +661,52 @@ def _weighted_weak_theme(stats):
     return random.choices(keys, weights=weights, k=1)[0]
 
 
-def select_next_puzzle(mode="misto", theme=None, exclude_ids=()):
+def select_next_puzzle(mode="misto", theme=None, exclude_ids=(), collection=None):
     """Restituisce (puzzle, mode_effettivo)."""
     exclude_ids = [i for i in exclude_ids if i]
     if mode == "ripasso":
-        puzzle = due_puzzles(theme).exclude(id__in=exclude_ids).first()
+        puzzle = due_puzzles(theme, collection).exclude(id__in=exclude_ids).first()
         return puzzle, "ripasso"
 
     rating = current_rating()
     if mode == "deboli" and not theme:
         stats, _ = theme_stats()
+        if collection == 'matti':
+            stats = {key: value for key, value in stats.items() if key in MATE_KEYS}
+        elif collection == 'finali':
+            # Availability must come from this collection: mating puzzles also
+            # carry endgame tags and must not drive the weak-theme selection.
+            available = {key:0 for key in ENDGAME_KEYS}
+            for tags in puzzle_queryset(collection).filter(attempt_count=0).values_list('themes',flat=True):
+                for key in set(tags.split()) & ENDGAME_KEYS:
+                    available[key] += 1
+            stats = {key:dict(value,nuovi=available[key]) for key,value in stats.items() if key in ENDGAME_KEYS}
         chosen = _weighted_weak_theme(stats)
-        puzzle = _closest_unseen(chosen, rating, exclude_ids) if chosen else None
+        puzzle = _closest_unseen(chosen, rating, exclude_ids, collection) if chosen else None
         if puzzle:
             return puzzle, "deboli"
 
-    puzzle = _closest_unseen(theme, rating, exclude_ids)
+    puzzle = _closest_unseen(theme, rating, exclude_ids, collection)
     if puzzle:
         return puzzle, mode
-    puzzle = due_puzzles(theme).exclude(id__in=exclude_ids).first()
+    puzzle = due_puzzles(theme, collection).exclude(id__in=exclude_ids).first()
     if puzzle:
         return puzzle, "ripasso"
     return None, mode
 
 
-def quiz_options(puzzle, n_options=4):
+def quiz_options(puzzle, n_options=4, collection=None):
     """Opzioni per il quiz "che tema è?": (target, [chiavi]) oppure (None, [])."""
     present = set(theme_keys(puzzle))
-    candidates = [k for k in THEMES if THEMES[k]["quiz"] and k in present]
+    catalog = {key:value for key,value in THEMES.items()
+               if (collection != 'matti' or key in PATTERNS) and (collection != 'finali' or key not in MATE_KEYS)}
+    candidates = [k for k in catalog if catalog[k]["quiz"] and k in present]
     if not candidates:
         return None, []
     target = candidates[0]
     group = THEMES[target]["gruppo"]
-    same_group = [k for k, v in THEMES.items() if v["quiz"] and k not in present and v["gruppo"] == group]
-    other = [k for k, v in THEMES.items() if v["quiz"] and k not in present and v["gruppo"] != group]
+    same_group = [k for k, v in catalog.items() if v["quiz"] and k not in present and v["gruppo"] == group]
+    other = [k for k, v in catalog.items() if v["quiz"] and k not in present and v["gruppo"] != group]
     random.shuffle(same_group)
     random.shuffle(other)
     distractors = (same_group + other)[: n_options - 1]
@@ -699,10 +731,10 @@ def apply_review_schedule(puzzle, success, now=None):
     puzzle.review_streak += 1
 
 
-def serialize_puzzle(puzzle, mode):
+def serialize_puzzle(puzzle, mode, collection=None):
     board = chess.Board(puzzle.fen)
     moves = puzzle.moves.split()
-    target, options = quiz_options(puzzle)
+    target, options = quiz_options(puzzle, collection=collection)
     player_color = "b" if board.turn == chess.WHITE else "w"
     return {
         "id": puzzle.id,

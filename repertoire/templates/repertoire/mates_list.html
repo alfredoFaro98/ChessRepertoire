@@ -1,0 +1,32 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Raccolta di matti — Chess Repertoire{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=mates1">
+<link rel="stylesheet" href="{% static 'repertoire/css/mates.css' %}?v=progress3">
+<div class="games-page mate-page">
+  <header class="mate-hero">
+    <div class="games-eyebrow">Riconosci la rete. Trova il colpo finale.</div>
+    <div class="games-head"><div><h1>Raccolta di matti</h1><p class="games-muted">Dal corridoio ai matti con più pezzi: studia lo schema, segui un esempio e allenati a riconoscerlo in partita.</p></div><div class="games-actions"><a class="games-btn primary" href="{% url 'tattica_allena' %}?raccolta=matti">Allenamento misto</a><a class="games-btn" href="{% url 'tattica_allena' %}?raccolta=matti&amp;mode=ripasso">Ripassa errori{% if due_count %} · {{ due_count }}{% endif %}</a></div></div>
+    <div class="mate-stats"><div><strong>{{ pattern_count }}</strong><span>schemi di matto</span></div><div><strong>{{ topic_count }}</strong><span>argomenti da esplorare</span></div><div><strong>{{ example_count }}</strong><span>esempi sulla scacchiera</span></div><div><strong>{{ puzzle_count }}</strong><span>puzzle disponibili</span></div></div>
+  </header>
+  <section class="games-card mate-study" aria-labelledby="mateStudyHeading">
+    <div><h2 id="mateStudyHeading">Il tuo studio</h2><p class="games-muted">Un puzzle conta come risolto se l’ultimo tentativo è corretto, senza suggerimenti e senza mostrare la soluzione. Un esempio guidato si completa giocando il matto nella prova finale, anche dopo aver studiato la soluzione. Ogni esempio conta una sola volta.</p></div>
+    <div class="mate-study-stats"><div><strong>{{ progress.solved }} / {{ progress.total }}</strong><span>puzzle risolti senza aiuti</span></div><div><strong>{{ completed_example_count }} / {{ example_count }}</strong><span>esempi guidati completati</span></div><div><strong>{{ progress.seen }}</strong><span>puzzle provati</span></div><div><strong>{% if progress.mean_seconds != None %}{{ progress.mean_seconds }} s{% else %}—{% endif %}</strong><span>tempo medio delle ultime soluzioni senza aiuti</span></div></div>
+    <div class="games-actions"><a class="games-btn" href="{% url 'tattica_allena' %}?raccolta=matti&amp;mode=deboli">Allena i punti deboli</a>{% if not progress.seen %}<span class="games-muted">Inizia un allenamento per registrare i progressi.</span>{% endif %}</div>
+  </section>
+  <div class="mate-filter"><label for="mateSearch">Cerca un matto</label><input id="mateSearch" type="search" placeholder="Corridoio, cavallo, donna, Légal…" aria-describedby="mateSearchStatus"><p id="mateSearchStatus" class="games-muted" role="status"></p></div>
+  <nav class="mate-sections" aria-label="Categorie di matti">{% for group in groups %}<a href="#mate-group-{{ forloop.counter }}">{{ group.title }}</a>{% endfor %}</nav>
+  {% for group in groups %}<section class="mate-group" id="mate-group-{{ forloop.counter }}" data-mate-group><div class="mate-section-heading"><h2>{{ group.title }}</h2><span class="games-muted">{{ group.items|length }} argomenti</span></div><div class="mate-grid">
+    {% for item in group.items %}<article class="mate-card" data-mate-card data-search="{{ item.title }} {{ item.aliases|join:' ' }} {{ item.plan }} {{ item.group }}">
+      <div class="mate-card-head"><h3><a href="{% url 'mate_detail' item.key %}">{{ item.title }}</a></h3><span class="games-pill">{{ item.level }}</span></div>
+      {% if item.aliases %}<p class="mate-alias">Anche: {{ item.aliases|join:", " }}</p>{% endif %}
+      <div class="mate-card-body"><a class="mate-preview" href="{% url 'mate_detail' item.key %}" aria-label="Studia {{ item.title }}">{{ item.preview }}</a><p>{{ item.plan }}</p></div>
+      <div class="mate-card-progress">{% if item.count %}<div><span>Puzzle risolti senza aiuti</span><strong>{{ item.progress.solved }} / {{ item.count }}</strong></div><progress value="{{ item.progress.solved }}" max="{{ item.count }}" aria-label="{{ item.title }}: {{ item.progress.percent }}% dei puzzle risolti senza aiuti">{{ item.progress.percent }}%</progress><div><span>Esempi guidati: {{ item.example_progress.completed }}/{{ item.examples }}</span>{% if item.progress.due %}<span>{{ item.progress.due }} da ripassare</span>{% endif %}</div>{% else %}<div><span>Esempi guidati completati</span><strong>{{ item.example_progress.completed }} / {{ item.examples }}</strong></div><progress value="{{ item.example_progress.completed }}" max="{{ item.examples }}" aria-label="{{ item.title }}: {{ item.example_progress.percent }}% degli esempi guidati completati">{{ item.example_progress.percent }}%</progress>{% endif %}</div>
+      <div class="mate-card-actions"><a class="games-btn" href="{% url 'mate_detail' item.key %}">Studia e prova</a>{% if item.theme and item.count %}<a class="games-btn primary" href="{% url 'tattica_allena' %}?raccolta=matti&amp;tema={{ item.theme }}">Allena · {{ item.count }}</a>{% else %}<span class="games-muted">{{ item.examples }} {% if item.examples == 1 %}esempio guidato{% else %}esempi guidati{% endif %}</span>{% endif %}</div>
+    </article>{% endfor %}
+  </div></section>{% endfor %}
+  <p id="mateSearchEmpty" class="games-card games-empty" hidden>Nessun argomento corrisponde alla ricerca.</p>
+  <footer class="mate-footer"><p>Gli esempi guidati terminano tutti in scacco matto. I puzzle da partita provengono dal <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">database Lichess, CC0</a>. Ai 19 schemi del suo <a href="https://lichess.org/training/themes" target="_blank" rel="noopener">catalogo dei temi</a> si aggiungono sei schemi classici con posizioni didattiche originali. Le denominazioni sono confrontate con <a href="https://www.chess.com/lessons/essential-checkmate-patterns" target="_blank" rel="noopener">Chess.com</a> e <a href="https://chessmood.com/blog/checkmate-patterns" target="_blank" rel="noopener">ChessMood</a>. Uno stesso puzzle può allenare più schemi.</p></footer>
+</div>
+<script src="{% static 'repertoire/js/mates-list.js' %}?v=mates2"></script>
+{% endblock %}

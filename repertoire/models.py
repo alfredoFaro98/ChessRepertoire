@@ -404,3 +404,15 @@ class PersonalExerciseAttempt(models.Model):
     success = models.BooleanField(default=False)
     assisted = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class MateExampleCompletion(models.Model):
+    lesson_key = models.CharField(max_length=40)
+    example_hash = models.CharField(max_length=64)
+    completed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['lesson_key','example_hash'],name='uniq_mate_example_completion')]
+
+    def __str__(self):
+        return f'{self.lesson_key} — {self.example_hash[:12]}'

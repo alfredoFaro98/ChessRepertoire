@@ -86,7 +86,7 @@
       <div class="tt-stat"><div class="num">{{ puzzle_nuovi }}</div><div class="lbl">Puzzle nuovi (su {{ puzzle_total }})</div></div>
     </div>
 
-    <div class="tt-cta">
+    <div class="tt-cta"><a class="tt-btn" href="{% url 'mates_list' %}">Raccolta completa dei matti</a>
       <a class="tt-btn primary {% if not puzzle_total %}disabled{% endif %}" href="{% url 'tattica_allena' %}">
         <svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>Allenamento misto</span>
       </a>
@@ -102,6 +102,7 @@
   <section class="tt-panel" style="margin-bottom:20px;">
     <details>
       <summary style="color:var(--accent);cursor:pointer;font-weight:600;">Prima di muovere: scacchi, catture, minacce</summary>
+      <p><a href="{% url 'analisi_domande' %}">Apri la checklist completa “Prima di muovere” →</a></p>
       <p class="tt-muted">Cerca prima gli scacchi, poi le catture e le minacce concrete. Controlla anche le risposte avversarie: pezzi indifesi, allineamenti e difensori sovraccarichi sono i segnali principali.</p>
       <p class="tt-muted">Il rating cambia soltanto al primo tentativo autonomo. Suggerimenti e soluzione lasciano il rating invariato e inseriscono il puzzle nel ripasso. Dopo aver concluso puoi confrontare la posizione iniziale con il tuo errore usando Stockfish.</p>
     </details>

@@ -1,8 +1,12 @@
 from django.urls import path
 from . import views
 from . import game_views
+from . import mate_views
 
 urlpatterns = [
+    path('matti/', mate_views.mates_list, name='mates_list'),
+    path('matti/<slug:key>/esempi/<int:example>/completato/', mate_views.mate_example_complete, name='mate_example_complete'),
+    path('matti/<slug:key>/', mate_views.mate_detail, name='mate_detail'),
     path('partite/', game_views.games_list, name='games_list'),
     path('partite/importa/', game_views.games_import, name='games_import'),
     path('partite/esercizi/', game_views.personal_exercises, name='personal_exercises'),
@@ -13,10 +17,12 @@ urlpatterns = [
     path('partite/<int:pk>/impostazioni/', game_views.game_settings, name='game_settings'),
     path('partite/<int:pk>/analisi/', game_views.game_analysis, name='game_analysis'),
     path('partite/<int:pk>/esercizio/', game_views.game_save_exercise, name='game_save_exercise'),
-    path('', views.opening_list, name='home'),
+    path('', views.main_menu, name='home'),
     path('ripasso/', views.home, name='ripasso'),
     path('openings/', views.opening_list, name='opening_list'),
+    path('openings/reset-progress/', views.openings_reset_all_progress, name='openings_reset_all_progress'),
     path('opening/<int:opening_id>/', views.opening_detail, name='opening_detail'),
+    path('opening/<int:opening_id>/reset-progress/', views.opening_reset_progress, name='opening_reset_progress'),
     path('opening/<int:root_id>/line/<int:line_num>/', views.line_detail, name='line_detail'),
     path('analisi-domande/', views.analisi_domande, name='analisi_domande'),
     path('minigiochi/', views.minigiochi, name='minigiochi'),

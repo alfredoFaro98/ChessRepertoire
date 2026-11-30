@@ -232,6 +232,55 @@ class GameAnalysisTests(TestCase):
         self.assertIn('csrftoken',self.client.get(reverse('game_detail',args=[self.game.pk])).cookies)
 
 
+class GameArchiveCardTests(TestCase):
+    def test_preview_uses_the_actual_final_position_including_captures(self):
+        from .game_archive import archive_preview
+        game=make_game('1. e4 d5 2. exd5 Qxd5 *')
+        preview=archive_preview(game,[])
+        board=chess.Board(preview['final_fen'])
+        self.assertEqual(board.piece_at(chess.D5),chess.Piece(chess.QUEEN,chess.BLACK))
+        self.assertIsNone(board.piece_at(chess.D8))
+        self.assertIsNone(board.piece_at(chess.E4))
+        self.assertIn('<svg',preview['svg'])
+        self.assertFalse(preview['has_chart'])
+        self.assertEqual(preview['chart_empty'],'Analisi da avviare')
+
+    def test_graph_uses_white_perspective_and_breaks_at_missing_positions_or_engine_changes(self):
+        from types import SimpleNamespace
+        from .game_archive import archive_preview
+        game=make_game()
+        rows=[SimpleNamespace(ply=ply,cp=cp,mate=None,engine=engine) for ply,cp,engine in [
+            (0,100,'Old'),(1,-100,'Old'),(3,600,'Old'),(4,-600,'New'),
+        ]]
+        preview=archive_preview(game,rows)
+        self.assertTrue(preview['has_chart'])
+        self.assertLess(float(preview['chart_dots'][0]['y']),30)
+        self.assertGreater(float(preview['chart_dots'][1]['y']),30)
+        self.assertEqual(preview['chart_path'].count('M'),3)
+        self.assertEqual(preview['chart_path'].count('L'),1)
+        terminal=make_game('1. f3 e5 2. g4 Qh4# 0-1')
+        preview=archive_preview(terminal,[SimpleNamespace(ply=4,cp=None,mate=0,engine='Posizione conclusa')])
+        self.assertEqual(preview['chart_dots'][0]['y'],'56.00')
+
+    def test_archive_cards_keep_review_delete_and_filters_and_do_not_invent_a_fen_graph(self):
+        from .game_archive import archive_preview
+        game=make_game()
+        position=PlayedGame.objects.create(**games.parse_import(FEN,'Posizione da studiare')[0])
+        self.assertEqual(archive_preview(position,[])['final_fen'],chess.Board(FEN).fen())
+        self.assertEqual(position.start_fen,FEN)
+        self.assertFalse(archive_preview(position,[])['has_chart'])
+        response=self.client.get(reverse('games_list'))
+        self.assertContains(response,'game-archive-card',count=2)
+        self.assertContains(response,'Posizione finale')
+        self.assertContains(response,'Posizione singola · nessun andamento')
+        self.assertContains(response,reverse('game_detail',args=[game.pk]))
+        self.assertContains(response,reverse('game_delete',args=[game.pk]))
+        self.assertContains(response,'aria-label="Elimina Alice — Bob"')
+        response=self.client.get(reverse('games_list'),{'q':'Alice','result':'*'})
+        self.assertContains(response,'game-archive-card',count=1)
+        self.assertEqual(response.context['page'][0].pk,game.pk)
+
+
 class RepertoireComparisonTests(TestCase):
     def test_an_unrelated_root_does_not_win_because_of_a_misfiled_line(self):
         correct=OpeningRoot.objects.create(nome='Caro-Kann',moves='1.e4 c6')

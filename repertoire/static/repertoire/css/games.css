@@ -51,13 +51,21 @@
 .game-board .white-1e1d7 { background:#eeeed2; color:#769656; }
 .game-board .black-3c85d { background:#769656; color:#eeeed2; }
 .game-board .selected-square { box-shadow:inset 0 0 0 4px #e5c058; }
-.game-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.game-controls { display:flex; justify-content:center; gap:0; width:fit-content; max-width:100%; margin:14px auto 18px; padding:4px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); }
+.game-controls .games-btn { border:0; background:transparent; border-radius:calc(var(--radius) - 3px); }
+.game-controls .game-control-icon { width:40px; min-width:28px; height:40px; padding:8px; flex-shrink:1; }
+.game-controls #gameFlip { margin-left:4px; padding:8px 12px; border-left:1px solid var(--border); border-radius:0 calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0; font-size:13px; white-space:nowrap; }
+.game-controls svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.game-controls .games-btn:not(:disabled):hover { background:var(--accent-soft); }
 .game-position-label { text-align:center; font-size:14px; font-weight:600; min-height:22px; margin:12px 0; }
 .review-board-stage { position:relative; }
-.review-best-arrow { position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); pointer-events:none; z-index:5; overflow:visible; }
+.review-best-arrow { --arrow-color:#68d6ac; position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); pointer-events:none; z-index:5; overflow:visible; filter:drop-shadow(0 1px 2px #11271f55); }
 .review-best-arrow[hidden] { display:none; }
-.review-best-arrow > path { fill:none; stroke:#30b8e0; stroke-width:.16; stroke-linecap:round; opacity:.9; }
-.review-best-arrow marker path { fill:#30b8e0; }
+.review-best-arrow .review-arrow-line { fill:none; stroke:var(--arrow-color); stroke-width:.13; stroke-linecap:round; opacity:.9; }
+.review-best-arrow .review-arrow-outline { fill:none; stroke:#173e30; stroke-width:.19; stroke-linecap:round; opacity:.4; }
+.review-best-arrow marker path { fill:var(--arrow-color); stroke:var(--arrow-color); stroke-width:.5; stroke-linejoin:round; }
+.review-best-arrow .review-arrow-origin { fill:var(--arrow-color); stroke:#173e30; stroke-width:.025; }
+.review-best-arrow .review-arrow-target { fill:var(--arrow-color); fill-opacity:.12; stroke:var(--arrow-color); stroke-opacity:.75; stroke-width:.035; }
 .review-board-options { margin:0 0 18px; padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); }
 .games-page .review-best-toggle { display:flex; align-items:center; gap:9px; margin:0; cursor:pointer; }
 .review-best-toggle input { width:18px; height:18px; margin:0; accent-color:var(--accent); flex-shrink:0; }
@@ -74,7 +82,7 @@
 .review-quality-blunder { --move-color:#d94a4a; --move-ink:#fff; }
 .review-legend-item { border-left:4px solid var(--move-color); padding-left:6px; }
 .game-board .review-played-square { box-shadow:inset 0 0 0 100px color-mix(in srgb, var(--move-color) 58%, transparent); }
-.game-board .review-played-square::after { content:attr(data-review-symbol); position:absolute; top:2px; right:2px; min-width:18px; height:20px; padding:0 3px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--move-color); color:var(--move-ink); font:700 clamp(10px, 2vw, 13px)/1 system-ui, sans-serif; box-shadow:0 1px 4px #0006; z-index:3; pointer-events:none; }
+.game-board .review-played-square::after { content:attr(data-review-symbol); position:absolute; top:2px; right:2px; min-width:18px; height:20px; padding:0 3px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--move-color); color:var(--move-ink); font:700 clamp(10px, 2vw, 13px)/1 system-ui, sans-serif; box-shadow:0 1px 4px #0006; z-index:6; pointer-events:none; }
 .review-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .review-progress { width:100%; height:7px; accent-color:var(--accent); margin:14px 0 4px; }
 .review-status { min-height:24px; font-size:14px; margin:8px 0; }

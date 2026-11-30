@@ -1,144 +1,26 @@
-{% extends "repertoire/base.html" %}
-
-{% block title %}Domande di Analisi - Chess Trainer{% endblock %}
-
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Prima di muovere — Chess Repertoire{% endblock %}
 {% block content %}
-<style>
-  body {
-    background: var(--bg);
-    font-family: var(--font-family);
-  }
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=thinking1">
+<link rel="stylesheet" href="{% static 'repertoire/css/thinking.css' %}?v=thinking1">
+<div class="games-page thinking-page">
+  <header class="thinking-hero"><div class="games-eyebrow">Osserva · confronta · verifica</div><h1>Prima di muovere</h1><p class="games-muted">Una routine breve per controllare la tua idea prima di toccare un pezzo. Le domande più approfondite ti aiutano a costruire il metodo durante lo studio.</p><div class="games-actions"><a class="games-btn primary" href="#quickRoutine">Fai il controllo rapido</a><a class="games-btn" href="#questionLibrary">Esplora {{ question_count }} domande</a></div></header>
 
-  .container {
-    max-width: 900px;
-    margin: 40px auto;
-    background: var(--bg-card);
-    border-radius: var(--radius);
-    box-shadow: none;
-    padding: 30px 40px;
-  }
+  <section class="games-card thinking-quick" id="quickRoutine" aria-labelledby="quickTitle">
+    <div class="thinking-heading"><div><h2 id="quickTitle">Il giro rapido</h2><p class="games-muted">Spunta i controlli che hai davvero fatto. Per una nuova posizione, ricomincia da zero.</p></div><button id="thinkingReset" class="games-btn" type="button">Nuova posizione</button></div>
+    <div class="thinking-checks">{% for key,question,hint in quick_checks %}<label class="thinking-check"><input type="checkbox" data-thinking-check id="thinking-{{ key }}"><span class="thinking-check-number" aria-hidden="true">{{ forloop.counter }}</span><span><strong>{{ question }}</strong><small>{{ hint }}</small></span></label>{% endfor %}</div>
+    <div class="thinking-progress"><progress id="thinkingProgress" value="0" max="{{ quick_checks|length }}" aria-label="Controlli rapidi completati"></progress><span id="thinkingStatus" role="status" aria-live="polite">0/{{ quick_checks|length }} controlli completati</span></div>
+    <p class="thinking-caution">Completare la checklist non garantisce che una mossa sia corretta: serve a rendere il controllo più ordinato. Le spunte si azzerano quando ricarichi la pagina.</p>
+  </section>
 
-  h1 {
-    text-align: center;
-    margin-bottom: 10px;
-    font-weight: 700;
-    color: var(--text);
-  }
+  <section id="questionLibrary" aria-labelledby="libraryTitle"><div class="thinking-heading"><div><h2 id="libraryTitle">Le domande, per situazione</h2><p class="games-muted">Non occorre ripeterle tutte a ogni mossa. Apri quelle pertinenti alla posizione; quando hai poco tempo, usa il giro rapido.</p></div></div>
+    <div class="thinking-search"><label for="thinkingSearch">Cerca una domanda</label><input id="thinkingSearch" type="search" placeholder="Forchetta, scambio, pedone, tempo…" aria-describedby="thinkingSearchStatus"><p id="thinkingSearchStatus" class="games-muted" role="status"></p></div>
+    <nav class="thinking-filters" aria-label="Argomenti delle domande"><button class="games-btn primary" type="button" data-thinking-filter="all" aria-pressed="true">Tutte</button>{% for group in question_groups %}<button class="games-btn" type="button" data-thinking-filter="{{ group.key }}" aria-pressed="false">{{ group.title }}</button>{% endfor %}</nav>
+    <div class="thinking-library">{% for group in question_groups %}<section class="games-card thinking-group" data-thinking-group="{{ group.key }}" aria-labelledby="thinking-group-{{ group.key }}"><div class="thinking-group-title"><span aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span><h3 id="thinking-group-{{ group.key }}">{{ group.title }}</h3></div><p class="games-muted">{{ group.intro }}</p><div>{% for question,explanation in group.questions %}<details class="thinking-question" data-thinking-question><summary>{{ question }}</summary><p>{{ explanation }}</p></details>{% endfor %}</div></section>{% endfor %}</div>
+    <p id="thinkingSearchEmpty" class="games-card games-empty" hidden>Nessuna domanda corrisponde alla ricerca. Cambia parola o scegli “Tutte”.</p>
+  </section>
 
-  .section {
-    margin-top: 30px;
-    padding: 20px;
-    border-left: 6px solid var(--accent-border);
-    border-radius: 6px;
-    background: var(--surface-alt);
-  }
-
-  .section h2 {
-    color: var(--accent);
-    font-size: 20px;
-    margin-bottom: 10px;
-  }
-
-  .question {
-    margin-bottom: 10px;
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .explain {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-left: 15px;
-  }
-
-  .tactical { border-left-color: var(--danger); }
-  .gm { border-left-color: var(--accent-border); }
-
-  .note {
-    margin-top: 20px;
-    font-style: italic;
-    font-size: 14px;
-    text-align: center;
-    color: var(--text-muted);
-  }
-</style>
-
-<div class="container">
-  <div class="section" style="border-left-color:var(--accent-border);">
-    <h2>Domande che devo farmi</h2>
-    <ul style="margin-left:20px; color:var(--text); line-height:1.6;">
-      <li>Puo farmi scacco?</li>
-      <li>Puo farmi una forchetta se muovo cosi?</li>
-      <li>Puo farmi un sovraccarico se muovo cosi?</li>
-      <li>Esiste un sacrificio che puo portarmi in vantaggio?</li>
-      <li>E uno scambio che mi porta in vantaggio? Che posizione ne deriva successivamente?</li>
-    </ul>
-  </div>
-
-  <div class="section" style="border-left-color:var(--warning);">
-    <h2>Errori che faccio piu spesso</h2>
-    <ul style="margin-left:20px; color:var(--text); line-height:1.6;">
-      <li>Non controllo le <b>forchette</b> quando muovo</li>
-      <li>Non ho <b>attivato</b> il pezzo giusto</li>
-      <li>Non do scacco quando posso</li>
-      <li>Non ho sfruttato un tatticismo</li>
-      <li>Lascio i pezzi in presa</li>
-      <li>Non valuto il tempo</li>
-      <li>Non sfrutto il vantaggio che ho</li>
-      <li>Non attacco o difendo con il pezzo giusto</li>
-      <li>Non ho visto un sovraccarico</li>
-      <li>Gioco mosse impulsive senza chiedermi quale e il piano dell'avversario.</li>
-    </ul>
-  </div>
-
-  <h1>Domande di Analisi Scacchistica</h1>
-  <p style="text-align:center;color:var(--text-muted);">Checklist mentale per analizzare qualunque posizione: strategia, tattica e gestione del tempo.</p>
-
-  <div class="section">
-    <h2>Le 4 Domande di Kramnik</h2>
-
-    <div class="question">1. Ho una combinazione diretta per ottenere qualcosa?</div>
-    <div class="explain">Controlla se esistono tattiche immediate come matto, guadagno di materiale o scoperta.</div>
-
-    <div class="question">2. Il mio avversario ha una combinazione con cui minaccia qualcosa?</div>
-    <div class="explain">Scansiona le minacce avversarie prima di tutto: tattiche e pezzi in presa.</div>
-
-    <div class="question">3. Qual e il piano del mio avversario?</div>
-    <div class="explain">Pensa in modo profilattico: cosa vuole fare e come puoi impedirlo.</div>
-
-    <div class="question">4. Qual e il mio piano o come miglioro la mia posizione?</div>
-    <div class="explain">Solo dopo aver neutralizzato le minacce, costruisci il tuo piano.</div>
-  </div>
-
-  <div class="section tactical">
-    <h2>L'algoritmo SCACK</h2>
-
-    <div class="question">S - Scacchi</div>
-    <div class="explain">Posso dare scacco? Anche quelli deboli vanno considerati e poi scartati.</div>
-
-    <div class="question">C - Catture</div>
-    <div class="explain">Posso catturare qualcosa? Anche le catture sbagliate vanno visualizzate, poi valutate.</div>
-
-    <div class="question">A - Attacchi diretti</div>
-    <div class="explain">Posso creare una minaccia o doppia minaccia?</div>
-
-    <div class="question">C - Contatti pedonali</div>
-    <div class="explain">Posso spingere un pedone per aprire linee, creare tensione o rompere il centro?</div>
-  </div>
-
-  <div class="section gm">
-    <h2>Come pensa un Grande Maestro</h2>
-
-    <div class="question">Blitz (5-10 secondi)</div>
-    <div class="explain">1. C'e una minaccia? 2. Posso catturare qualcosa? 3. Gioca una mossa logica e sicura.</div>
-
-    <div class="question">Rapid (1 minuto)</div>
-    <div class="explain">Stesso processo, ma verifica il piano dell'avversario e le conseguenze della tua mossa.</div>
-
-    <div class="question">Classica (fino a 10 minuti per mossa)</div>
-    <div class="explain">Espandi ogni step: valuta piani posizionali, confronta linee, scarta mosse peggiori e poi calcola a fondo.</div>
-  </div>
-
-  <p class="note">Il processo non cambia, cambia solo la profondita. Pensa con ordine, chiarezza e calma.</p>
+  <section class="thinking-reminder games-card"><h2>L’ultimo controllo</h2><p>«Ho fatto questa mossa: adesso che cosa può fare il mio avversario?»</p><span class="games-muted">Riguarda scacchi, catture e minacce sulla posizione che stai per lasciare sulla scacchiera.</span><div class="games-actions"><a class="games-btn" href="{% url 'tattica_allena' %}">Applica il metodo in Tattica</a><a class="games-btn" href="{% url 'games_list' %}">Rivedi le tue decisioni</a></div></section>
 </div>
+<script src="{% static 'repertoire/js/thinking.js' %}?v=thinking1"></script>
 {% endblock %}

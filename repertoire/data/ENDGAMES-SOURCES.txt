@@ -1,0 +1,52 @@
+Endgame collection — 30 November 2026
+
+endgames-lessons.json
+32 teaching topics in nine categories; each has a rank-and-colour mirrored
+version (64 trainable lines) and one recognition position (32 diagrams).
+The chapter names Re e Pedone and Finali di torre reuse the existing chapters.
+Other existing content is preserved, including study attempts and due dates.
+
+Teaching notes and sparse examples were prepared for ChessRepertoire. Named
+classical ideas include Lucena's bridge, Philidor's third-rank defence, Reti's
+1921 king-and-pawn manoeuvre, and the final underpromotion idea of the
+Barbier/Saavedra study (1895). These are positions/ideas, not copied lesson text.
+The material does not add elementary king-mating drills from the Matti section.
+
+Every starting position and every move was probed using the public Lichess
+Syzygy tablebase service. The JSON preserves FEN, category, DTZ, chosen UCI move
+and child category for every ply, plus the final FEN and category. All results
+are definite win/draw/loss, and each line keeps the same absolute outcome.
+The mirrored version swaps ranks AND colours, retaining pawn direction and
+the game-theoretic result. It is not a second independent tablebase query.
+
+API and outcome semantics:
+https://github.com/lichess-org/lila-tablebase
+https://tablebase.lichess.ovh/standard
+Important: category and DTZ are relative to the side to move. A line is an
+illustration, not necessarily a unique move sequence or the fastest mate.
+Some examples stop after a capture, promotion, defensive mechanism or ten
+plies instead of reaching a terminal game. A drawn line may trade material;
+its purpose is to preserve the draw. Training reproduces the stored line and
+does not claim every alternative move is wrong.
+
+Concept references:
+https://www.chess.com/terms/philidor-position-chess
+https://lichess.org/practice/rook-endgames/practicestnambasicrookendgames/pqUSUw8Y/CvqYotss
+https://en.wikipedia.org/wiki/Saavedra_position
+https://en.wikipedia.org/wiki/Queen_versus_pawn_endgame
+
+endgames-puzzles.json
+240 records selected from the official Lichess puzzle database (CC0):
+https://database.lichess.org/lichess_db_puzzle.csv.zst
+https://database.lichess.org/#puzzles
+40 records each: pawnEndgame, rookEndgame, bishopEndgame, knightEndgame,
+queenEndgame and queenRookEndgame. Selection: rating 800–2300, popularity >=75,
+at least 100 plays, no more than 14 pieces at the start. All FENs and UCI lines
+were checked with python-chess. No mate tags and no line ending in checkmate.
+These are practical tactical endings, not exhaustive theoretical tablebases;
+they do not all finish the game. Original IDs and game links are preserved.
+
+Install/restore: python manage.py seed_endgames
+The command is additive and repeatable: it preserves existing puzzle ratings,
+attempts, chapter descriptions, lesson notes, completions and review dates.
+It requires no network; validation uses the bundled verification records.

@@ -1,0 +1,19 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Resetta progressi — {{ opening.nome }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=20261130-delete">
+<div class="games-page games-import">
+  <div class="games-head"><div><div class="games-eyebrow"><a href="{% url 'opening_detail' opening.id %}">{{ opening.nome }}</a> / Progressi</div><h1>Ricominciare questa apertura?</h1></div></div>
+  <section class="games-card">
+    <h2>{{ opening.nome }}</h2>
+    <p>{{ completed_lines }}/{{ line_count }} linee completate · {{ mistake_count }} posizioni con errori registrati.</p>
+    <p>Il reset azzera i completamenti, l’accuratezza, gli errori e le date di ripasso di questa apertura. Tutte le sue linee tornano da allenare.</p>
+    <p class="games-muted">Varianti, mosse, note e preferiti restano salvati. L’azzeramento dei progressi è definitivo.</p>
+    <form method="post" class="games-actions">
+      {% csrf_token %}
+      <a class="games-btn" href="{% url 'opening_detail' opening.id %}">Annulla</a>
+      <button class="games-btn danger primary" type="submit" name="confirm" value="reset">Azzera i progressi</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

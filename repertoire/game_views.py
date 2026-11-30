@@ -10,7 +10,7 @@ from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Prefetch, Q
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
@@ -57,8 +57,10 @@ def error_response(exc):
 
 
 def games_list(request):
+    from .game_archive import archive_preview
     query = request.GET.get('q','').strip()[:200]
-    items = PlayedGame.objects.annotate(position_count=Count('analyses', distinct=True), exercise_count=Count('exercises', distinct=True)).order_by('-created_at','-id')
+    items = PlayedGame.objects.annotate(position_count=Count('analyses', distinct=True), exercise_count=Count('exercises', distinct=True)).order_by('-created_at','-id').prefetch_related(
+        Prefetch('analyses',queryset=GamePositionAnalysis.objects.only('game_id','ply','cp','mate','engine'),to_attr='archive_analyses'))
     if query: items = items.filter(Q(white__icontains=query) | Q(black__icontains=query) | Q(notes__icontains=query) | Q(pgn__icontains=query))
     result = request.GET.get('result','')
     if result in {'1-0','0-1','1/2-1/2','*'}: items = items.filter(result=result)
@@ -66,6 +68,7 @@ def games_list(request):
     for game in page:
         game.position_total = len(game.moves)+1
         game.progress = round(100*game.position_count/game.position_total)
+        game.archive=archive_preview(game,game.archive_analyses)
     return render(request,'repertoire/games_list.html',{'page':page,'query':query,'result':result,
         'total_games':PlayedGame.objects.count(),'exercise_count':PersonalExercise.objects.count(),
         'due_exercises':PersonalExercise.objects.filter(due_at__lte=timezone.now()).count()})

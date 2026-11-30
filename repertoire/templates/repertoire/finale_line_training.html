@@ -1044,7 +1044,7 @@
         move_index: idx,
         side_to_train: sideToTrain,
       });
-      setFeedback(`Sbagliato: dovevi giocare ${expected || '-'}`, 'wrong');
+      setFeedback(`Fuori dalla variante: qui alleniamo ${expected || '-'}. Altre mosse possono essere valide.`, 'wrong');
       board.position(game.fen());
       try {
         const tempGame = new Chess(game.fen());

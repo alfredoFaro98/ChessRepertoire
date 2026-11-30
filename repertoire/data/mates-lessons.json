@@ -1,0 +1,421 @@
+[
+  {
+    "key": "kingQueen",
+    "title": "Re e donna contro re",
+    "group": "Tecniche elementari",
+    "plan": "Restringi lo spazio con la donna, avvicina il re e concludi sul bordo. Mantieni una mossa legale al difensore fino allo scacco finale.",
+    "error": "Non togliere l’ultima casa senza dare scacco: sarebbe stallo.",
+    "drills": [
+      {
+        "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+        "moves": [
+          "g6g7"
+        ]
+      },
+      {
+        "fen": "k7/8/1QK5/8/8/8/8/8 w - - 0 1",
+        "moves": [
+          "b6b7"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/8/5KQ1/8/7k w - - 0 1",
+        "moves": [
+          "g3g2"
+        ]
+      },
+      {
+        "fen": "7k/5Q2/5K2/8/8/8/8/8 w - - 0 1",
+        "moves": [
+          "f7g7"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kingRook",
+    "title": "Re e torre contro re",
+    "group": "Tecniche elementari",
+    "plan": "Il re sostiene la torre: restringi lo spazio, prendi l’opposizione e spingi il difensore sul bordo.",
+    "error": "La torre da sola non controlla tutte le fughe: serve il re.",
+    "drills": [
+      {
+        "fen": "7k/8/6K1/8/8/8/8/R7 w - - 0 1",
+        "moves": [
+          "a1a8"
+        ]
+      },
+      {
+        "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+        "moves": [
+          "h1h8"
+        ]
+      },
+      {
+        "fen": "R7/8/8/8/8/6K1/8/7k w - - 0 1",
+        "moves": [
+          "a8a1"
+        ]
+      },
+      {
+        "fen": "7k/5K2/8/8/8/8/8/R7 w - - 0 1",
+        "moves": [
+          "a1h1"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "twoRooks",
+    "title": "Matto a scaletta con due torri",
+    "group": "Tecniche elementari",
+    "plan": "Le torri si alternano: una chiude una traversa, l’altra dà scacco da quella successiva.",
+    "error": "Evita di mettere una torre indifesa a portata del re avversario.",
+    "drills": [
+      {
+        "fen": "7k/R7/1R6/8/8/8/8/K7 w - - 0 1",
+        "moves": [
+          "b6b8"
+        ]
+      },
+      {
+        "fen": "k7/7R/6R1/8/8/8/8/7K w - - 0 1",
+        "moves": [
+          "g6g8"
+        ]
+      },
+      {
+        "fen": "K7/8/8/8/8/1R6/R7/7k w - - 0 1",
+        "moves": [
+          "b3b1"
+        ]
+      },
+      {
+        "fen": "7k/8/8/8/8/8/5R2/K5R1 w - - 0 1",
+        "moves": [
+          "f2h2"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bishopPair",
+    "title": "Re e due alfieri contro re",
+    "group": "Tecniche elementari",
+    "plan": "Gli alfieri controllano entrambi i colori. Restringi lo spazio con il re e concludi sul bordo.",
+    "error": "Un alfiere controlla un solo colore: coordina i due pezzi e il re.",
+    "drills": [
+      {
+        "fen": "7k/8/3B2K1/8/2B5/8/8/8 w - - 0 1",
+        "moves": [
+          "d6e5"
+        ]
+      },
+      {
+        "fen": "k7/8/1K2B3/8/5B2/8/8/8 w - - 0 1",
+        "moves": [
+          "e6d5"
+        ]
+      },
+      {
+        "fen": "8/8/8/2B5/8/3B2K1/8/7k w - - 0 1",
+        "moves": [
+          "d3e4"
+        ]
+      },
+      {
+        "fen": "7k/5K2/8/8/5B2/3B4/8/8 w - - 0 1",
+        "moves": [
+          "f4e5"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bishopKnight",
+    "title": "Re, alfiere e cavallo contro re",
+    "group": "Tecniche elementari",
+    "plan": "Guida il re verso un angolo del colore dell’alfiere, usando re e cavallo per chiudere le fughe. L’esempio mostra la rete conclusiva.",
+    "error": "Per forzare il matto guida il re verso un angolo del colore dell’alfiere.",
+    "drills": [
+      {
+        "fen": "7k/5K2/5N1B/8/8/8/8/8 w - - 0 1",
+        "moves": [
+          "h6g7"
+        ]
+      },
+      {
+        "fen": "k7/2K5/B1N5/8/8/8/8/8 w - - 0 1",
+        "moves": [
+          "a6b7"
+        ]
+      },
+      {
+        "fen": "8/8/8/8/8/5N1B/5K2/7k w - - 0 1",
+        "moves": [
+          "h3g2"
+        ]
+      },
+      {
+        "fen": "5B1k/8/5NK1/8/8/8/8/8 w - - 0 1",
+        "moves": [
+          "f8g7"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "foolsMate",
+    "title": "Matto dell’imbecille",
+    "group": "Matti classici in apertura",
+    "plan": "La diagonale verso il re si apre quando avanzano i pedoni f e g senza sviluppo. La donna sfrutta questa debolezza.",
+    "error": "Avanzare entrambi i pedoni davanti al re può aprire una diagonale decisiva.",
+    "drills": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "f2f3",
+          "e7e5",
+          "g2g4",
+          "d8h4"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "scholarsMate",
+    "title": "Matto del barbiere",
+    "group": "Matti classici in apertura",
+    "plan": "Donna e alfiere concentrano l’attacco su f7, inizialmente difesa soltanto dal re. L’esempio mostra una difesa che ignora la minaccia.",
+    "error": "Sviluppare un pezzo senza controllare la minaccia su f7 può perdere subito.",
+    "drills": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "e2e4",
+          "e7e5",
+          "f1c4",
+          "b8c6",
+          "d1h5",
+          "g8f6",
+          "h5f7"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "legalMate",
+    "title": "Matto di Légal",
+    "group": "Matti classici in apertura",
+    "plan": "Alfiere e cavalli costruiscono il matto mentre il difensore si distrae catturando la donna. La sequenza funziona nella posizione illustrata, non contro qualunque difesa.",
+    "error": "Prima di catturare la donna, controlla gli scacchi forzanti dell’avversario.",
+    "drills": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "f1c4",
+          "c8g4",
+          "b1c3",
+          "g7g6",
+          "f3e5",
+          "g4d1",
+          "c4f7",
+          "e8e7",
+          "c3d5"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "blackburneMate",
+    "group": "Schemi di matto",
+    "drills": [
+      {
+        "fen": "5rk1/8/8/6N1/8/3B4/1B6/2K5 w - - 0 1",
+        "moves": [
+          "d3h7"
+        ]
+      },
+      {
+        "fen": "1kr5/8/8/1N6/8/4B3/6B1/5K2 w - - 0 1",
+        "moves": [
+          "e3a7"
+        ]
+      },
+      {
+        "fen": "2k5/1b6/3b4/8/6n1/8/8/5RK1 b - - 0 1",
+        "moves": [
+          "d6h2"
+        ]
+      },
+      {
+        "fen": "5k2/6b1/4b3/8/1n6/8/8/1KR5 b - - 0 1",
+        "moves": [
+          "e6a2"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "damianoMate",
+    "group": "Schemi di matto",
+    "drills": [
+      {
+        "fen": "5rk1/6p1/6P1/7Q/8/8/8/2K5 w - - 0 1",
+        "moves": [
+          "h5h7"
+        ]
+      },
+      {
+        "fen": "1kr5/1p6/1P6/Q7/8/8/8/5K2 w - - 0 1",
+        "moves": [
+          "a5a7"
+        ]
+      },
+      {
+        "fen": "2k5/8/8/8/7q/6p1/6P1/5RK1 b - - 0 1",
+        "moves": [
+          "h4h2"
+        ]
+      },
+      {
+        "fen": "5k2/8/8/8/q7/1p6/1P6/1KR5 b - - 0 1",
+        "moves": [
+          "a4a2"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "lolliMate",
+    "group": "Schemi di matto",
+    "drills": [
+      {
+        "fen": "6k1/5p2/5PpQ/8/8/8/8/2K5 w - - 0 1",
+        "moves": [
+          "h6g7"
+        ]
+      },
+      {
+        "fen": "1k6/2p5/QpP5/8/8/8/8/5K2 w - - 0 1",
+        "moves": [
+          "a6b7"
+        ]
+      },
+      {
+        "fen": "2k5/8/8/8/8/5pPq/5P2/6K1 b - - 0 1",
+        "moves": [
+          "h3g2"
+        ]
+      },
+      {
+        "fen": "5k2/8/8/8/8/qPp5/2P5/1K6 b - - 0 1",
+        "moves": [
+          "a3b2"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "anderssenMate",
+    "group": "Schemi di matto",
+    "drills": [
+      {
+        "fen": "6k1/6P1/5K2/8/8/7R/8/8 w - - 0 1",
+        "moves": [
+          "h3h8"
+        ]
+      },
+      {
+        "fen": "1k6/1P6/2K5/8/8/R7/8/8 w - - 0 1",
+        "moves": [
+          "a3a8"
+        ]
+      },
+      {
+        "fen": "8/8/7r/8/8/5k2/6p1/6K1 b - - 0 1",
+        "moves": [
+          "h6h1"
+        ]
+      },
+      {
+        "fen": "8/8/r7/8/8/2k5/1p6/1K6 b - - 0 1",
+        "moves": [
+          "a6a1"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "grecoMate",
+    "group": "Schemi di matto",
+    "drills": [
+      {
+        "fen": "7k/6p1/8/8/2B5/8/2K5/R7 w - - 0 1",
+        "moves": [
+          "a1h1"
+        ]
+      },
+      {
+        "fen": "k7/1p6/8/8/5B2/8/5K2/7R w - - 0 1",
+        "moves": [
+          "h1a1"
+        ]
+      },
+      {
+        "fen": "r7/2k5/8/2b5/8/8/6P1/7K b - - 0 1",
+        "moves": [
+          "a8h8"
+        ]
+      },
+      {
+        "fen": "7r/5k2/8/5b2/8/8/1P6/K7 b - - 0 1",
+        "moves": [
+          "h8a8"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "retiMate",
+    "group": "Schemi di matto",
+    "drills": [
+      {
+        "fen": "1nbk4/1p6/2p5/8/8/8/3B4/K2R4 w - - 0 1",
+        "moves": [
+          "d2g5",
+          "d8c7",
+          "g5d8"
+        ]
+      },
+      {
+        "fen": "4kbn1/6p1/5p2/8/8/8/4B3/4R2K w - - 0 1",
+        "moves": [
+          "e2b5",
+          "e8f7",
+          "b5e8"
+        ]
+      },
+      {
+        "fen": "k2r4/3b4/8/8/8/2P5/1P6/1NBK4 b - - 0 1",
+        "moves": [
+          "d7g4",
+          "d1c2",
+          "g4d1"
+        ]
+      },
+      {
+        "fen": "4r2k/4b3/8/8/8/5P2/6P1/4KBN1 b - - 0 1",
+        "moves": [
+          "e7b4",
+          "e1f2",
+          "b4e1"
+        ]
+      }
+    ]
+  }
+]

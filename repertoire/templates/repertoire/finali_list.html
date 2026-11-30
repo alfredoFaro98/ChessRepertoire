@@ -1,173 +1,29 @@
-{% extends "repertoire/base.html" %}
+{% extends "repertoire/base.html" %}{% load static %}
 {% block title %}Finali — Chess Repertoire{% endblock %}
 {% block content %}
-<style>
-.page { max-width: 1200px; margin: 0 auto; padding: 20px; }
-.page-title { font-size: 26px; font-weight: 800; color: var(--text); margin: 0 0 6px; }
-.page-subtitle { color: var(--text-muted); font-size: 14px; margin: 0 0 24px; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  box-shadow: none;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  text-align: center;
-  padding-bottom: 10px;
-  border: 1px solid var(--border);
-  text-decoration: none;
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-}
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: none;
-  border-color: var(--accent-border);
-  color: var(--text);
-}
-
-.pieces-preview {
-  padding: 20px 12px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-alt, var(--bg-card));
-  border-bottom: 1px solid var(--border);
-  min-height: 110px;
-  justify-content: center;
-}
-.pieces-row {
-  font-size: 26px;
-  letter-spacing: 3px;
-  line-height: 1;
-}
-.pieces-row.white { color: #f0ece0; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); }
-.pieces-row.black { color: #4a7c59; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4)); }
-.pieces-vs {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.card h3 {
-  margin: 10px 8px 4px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.card-meta {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin: 4px 8px 8px;
-  flex-wrap: wrap;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
-}
-
-.card-desc {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin: 0 10px 8px;
-  flex: 1;
-}
-
-.progress-wrap {
-  margin: 4px 10px 6px;
-}
-.progress-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-bottom: 3px;
-}
-.progress-bar {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--surface-alt);
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--accent);
-}
-
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--text-muted);
-}
-.empty-state h2 { font-size: 20px; margin-bottom: 10px; }
-.empty-state p { font-size: 14px; }
-
-@media (max-width: 640px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-}
-</style>
-
-<div class="page">
-  <h1 class="page-title">Finali</h1>
-  <p class="page-subtitle">Studia i finali per capitolo — ogni capitolo mostra la posizione caratteristica.</p>
-
-  {% if capitoli %}
-  <div class="grid">
-    {% for item in capitoli %}
-    <a href="{% url 'finali_chapter_detail' item.obj.id %}" class="card">
-      <div class="pieces-preview">
-        <span class="pieces-row white">{% for p in item.white_pieces %}{{ p }}{% endfor %}</span>
-        <div class="pieces-vs">vs</div>
-        <span class="pieces-row black">{% for p in item.black_pieces %}{{ p }}{% endfor %}</span>
-      </div>
-      <h3>{{ item.obj.nome }}</h3>
-      {% if item.obj.descrizione %}
-      <div class="card-desc">{{ item.obj.descrizione|truncatechars:80 }}</div>
-      {% endif %}
-      <div class="card-meta">
-        <span class="badge">{{ item.num_linee }} linee</span>
-        <span class="badge">{{ item.due_linee }} da ripassare</span>
-      </div>
-      {% if item.num_linee %}
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span>{{ item.linee_studiate }}/{{ item.num_linee }} studiate</span>
-          <span>{% widthratio item.linee_studiate item.num_linee 100 %}%</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width:{% widthratio item.linee_studiate item.num_linee 100 %}%;"></div>
-        </div>
-      </div>
-      {% endif %}
-    </a>
-    {% endfor %}
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=endgames1">
+<link rel="stylesheet" href="{% static 'repertoire/css/endgames.css' %}?v=endgames1">
+<div class="games-page endgames-page">
+  <header class="endgame-hero">
+    <div class="games-eyebrow">Attiva il re. Calcola i tempi. Conosci l’esito.</div>
+    <div class="games-head"><div><h1>Banca dati dei finali</h1><p class="games-muted">Dall’opposizione alla difesa di Philidor: studia la tecnica, riconosci la posizione e applicala in partita.</p></div><div class="games-actions"><a class="games-btn primary" href="{% url 'tattica_allena' %}?raccolta=finali">Allenamento pratico misto</a><a class="games-btn" href="{% url 'ripasso' %}#finali-in-coda">Ripasso delle linee</a></div></div>
+    <div class="endgame-stats"><div><strong>{{ totals.chapters }}</strong><span>capitoli di studio</span></div><div><strong>{{ totals.lines }}</strong><span>linee allenabili</span></div><div><strong>{{ totals.positions }}</strong><span>posizioni da riconoscere</span></div><div><strong>{{ puzzle_count }}</strong><span>esercizi pratici disponibili</span></div></div>
+  </header>
+  <section class="endgame-guide games-card" aria-labelledby="endgameMethod"><div><h2 id="endgameMethod">Studia, poi metti alla prova il piano</h2><p class="games-muted">Le lezioni spiegano vittoria e patta, con esempi anche a colori invertiti. L’allenamento delle linee serve a riprodurre una variante guidata; gli esercizi pratici richiedono di trovare la continuazione senza anticipare il tema.</p></div><div class="endgame-study-count"><strong>{{ totals.studied }} / {{ totals.lines }}</strong><span>linee studiate</span><span>{{ totals.due }} nuove o da ripassare</span></div></section>
+  <div class="endgame-section-heading"><h2>Biblioteca delle tecniche</h2><a href="#endgamePractice">Vai agli esercizi pratici ↓</a></div>
+  <form class="endgame-search" method="get"><label for="endgameSearch">Cerca un finale</label><input id="endgameSearch" name="q" type="search" value="{{ query }}" placeholder="Opposizione, Lucena, Philidor, alfiere…"><button class="games-btn" type="submit">Cerca</button>{% if query %}<a class="games-btn" href="{% url 'finali_list' %}">Tutti i capitoli</a>{% endif %}</form>
+  {% if query %}<p class="games-muted" role="status">{{ capitoli|length }} capitoli trovati per “{{ query }}”.</p>{% endif %}
+  <div class="endgame-grid">
+    {% for item in capitoli %}<article class="endgame-card">
+      <a class="endgame-card-top" href="{% url 'finali_chapter_detail' item.obj.id %}"><div class="endgame-preview" aria-hidden="true">{{ item.preview }}</div><div><h3>{{ item.obj.nome }}</h3><span>{{ item.num_linee }} linee · {{ item.num_posizioni }} posizioni</span></div></a>
+      <p class="games-muted">{{ item.description }}</p>
+      <div class="endgame-progress"><span>{{ item.linee_studiate }}/{{ item.num_linee }} studiate</span><span>{{ item.due_linee }} nuove o da ripassare</span></div>{% if item.num_linee %}<progress value="{{ item.linee_studiate }}" max="{{ item.num_linee }}" aria-label="Linee studiate in {{ item.obj.nome }}">{{ item.linee_studiate }}</progress>{% endif %}
+      <a class="games-btn" href="{% url 'finali_chapter_detail' item.obj.id %}">Studia e allena →</a>
+    </article>{% empty %}<p class="games-card games-empty">{% if query %}Nessun capitolo corrisponde alla ricerca.{% else %}Non ci sono ancora capitoli di finale.{% endif %}</p>{% endfor %}
   </div>
-  {% else %}
-  <div class="empty-state">
-    <h2>Nessun capitolo ancora</h2>
-    <p>Aggiungi i primi capitoli dall'<a href="/admin/repertoire/finalecapitolo/add/">area di amministrazione</a>.</p>
-  </div>
-  {% endif %}
+  <section class="endgame-practice" id="endgamePractice" aria-labelledby="endgamePracticeTitle"><div class="endgame-section-heading"><div><h2 id="endgamePracticeTitle">Finali da partite reali</h2><p class="games-muted">Promozioni, guadagno di materiale e difesa. Gli esercizi di matto sono nella raccolta Matti.</p></div><div class="games-actions"><a class="games-btn" href="{% url 'tattica_allena' %}?raccolta=finali&amp;mode=deboli">Punti deboli</a><a class="games-btn" href="{% url 'tattica_allena' %}?raccolta=finali&amp;mode=ripasso">Ripassa errori{% if puzzle_due %} · {{ puzzle_due }}{% endif %}</a></div></div>
+    <div class="endgame-practice-grid">{% for group in practice_groups %}<article class="games-card"><h3>{{ group.title }}</h3><p class="games-muted">{{ group.description }}</p><a class="games-btn primary" href="{% url 'tattica_allena' %}?raccolta=finali&amp;tema={{ group.key }}">Allena · {{ group.count }}</a></article>{% endfor %}</div>
+  </section>
+  <footer class="endgame-footer"><p>Le nuove lezioni hanno una verifica dell’esito e di ogni mossa tramite le <a href="https://github.com/lichess-org/lila-tablebase" target="_blank" rel="noopener">tablebase Syzygy di Lichess</a>, conservata con il materiale. Una dimostrazione può fermarsi prima della conclusione della partita; più mosse possono mantenere lo stesso esito. Gli esercizi pratici provengono dal <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">database Lichess, CC0</a>: la loro variante è verificata come legale, ma non costituisce una prova tablebase dell’intera partita.</p></footer>
 </div>
 {% endblock %}

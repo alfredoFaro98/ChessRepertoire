@@ -1,6 +1,6 @@
 {% extends "repertoire/base.html" %}
 {% load static %}
-{% block title %}Allenamento tattico - Chess Repertoire{% endblock %}
+{% block title %}{% if collection %}{{ collection_title }}{% else %}Allenamento tattico{% endif %} - Chess Repertoire{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 <style>
@@ -100,12 +100,13 @@
     </div>
 
     <aside class="ta-side">
+      {% if collection %}<div class="ta-card"><a class="ta-link" href="{{ collection_url }}">← Raccolta di {{ collection }}</a><h2 style="margin:10px 0 0">{% if theme_name %}{{ theme_name }}{% else %}{{ collection_title }}{% endif %}</h2><p class="ta-muted">{% if collection == 'finali' %}Trova la continuazione nel finale: promozione, vantaggio o risorsa difensiva.{% else %}Trova il matto e riconosci lo schema.{% endif %} Gli errori entrano nel ripasso.</p></div>{% endif %}
       <div class="ta-card ta-filters">
-        <a class="ta-chip {% if mode == 'misto' and not puzzle_id %}active{% endif %}" href="?mode=misto{% if theme %}&tema={{ theme }}{% endif %}">Misto</a>
-        <a class="ta-chip {% if mode == 'deboli' %}active{% endif %}" href="?mode=deboli">Punti deboli</a>
-        <a class="ta-chip {% if mode == 'ripasso' %}active{% endif %}" href="?mode=ripasso{% if theme %}&tema={{ theme }}{% endif %}">Ripasso errori</a>
+        <a class="ta-chip {% if mode == 'misto' and not puzzle_id %}active{% endif %}" href="?mode=misto{% if collection %}&amp;raccolta={{ collection }}{% endif %}{% if theme %}&tema={{ theme }}{% endif %}">Misto</a>
+        <a class="ta-chip {% if mode == 'deboli' %}active{% endif %}" href="?mode=deboli{% if collection %}&amp;raccolta={{ collection }}{% endif %}">Punti deboli</a>
+        <a class="ta-chip {% if mode == 'ripasso' %}active{% endif %}" href="?mode=ripasso{% if collection %}&amp;raccolta={{ collection }}{% endif %}{% if theme %}&tema={{ theme }}{% endif %}">Ripasso errori</a>
         <select id="themeSelect" aria-label="Tema">
-          <option value="">Tutti i temi</option>
+          <option value="">{% if collection == 'matti' %}Tutti i matti{% elif collection == 'finali' %}Tutti i finali{% else %}Tutti i temi{% endif %}</option>
           {% for key, nome in themes %}
             <option value="{{ key }}" {% if key == theme %}selected{% endif %}>{{ nome }}</option>
           {% endfor %}
@@ -147,7 +148,7 @@
 
       <div class="ta-card ta-empty" id="emptyCard" hidden>
         <p id="emptyMsg"></p>
-        <a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Tattica</a>
+        {% if collection %}<a class="ta-btn primary" href="{{ collection_url }}">Torna alla raccolta {{ collection_label }}</a>{% else %}<a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Tattica</a>{% endif %}
       </div>
 
       <div class="ta-card" id="analysisCard" hidden>
@@ -177,6 +178,7 @@
   const URL_NEXT = "{% url 'tattica_api_next' %}";
   const URL_RESULT = "{% url 'tattica_api_result' %}";
   const URL_GUESS = "{% url 'tattica_api_guess' %}";
+  const COLLECTION = "{{ collection|escapejs }}";
   const MODE = "{{ mode }}";
   const THEME = "{{ theme }}";
   let initialPuzzleId = "{{ puzzle_id }}";
@@ -496,7 +498,7 @@
       fetch(URL_GUESS, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
-        body: JSON.stringify({ attempt_id: resultData.attempt_id, guess: key, target: puzzle.quiz_target }),
+        body: JSON.stringify({ attempt_id: resultData.attempt_id, guess: key, target: puzzle.quiz_target, collection: COLLECTION }),
       }).catch(() => {});
     }
     showThemes();
@@ -624,6 +626,7 @@
     loading = true;
     if (puzzle) seen.push(puzzle.id);
     const params = new URLSearchParams({ mode: MODE });
+    if (COLLECTION) params.set('raccolta', COLLECTION);
     if (THEME) params.set('tema', THEME);
     if (seen.length) params.set('exclude', seen.slice(-200).join(','));
     if (initialPuzzleId) { params.set('puzzle', initialPuzzleId); initialPuzzleId = ''; }
@@ -652,6 +655,7 @@
   $('quizSkip').addEventListener('click', () => { quizCard.hidden = true; showThemes(); });
   $('themeSelect').addEventListener('change', e => {
     const params = new URLSearchParams({ mode: MODE === 'deboli' ? 'misto' : MODE });
+    if (COLLECTION) params.set('raccolta', COLLECTION);
     if (e.target.value) params.set('tema', e.target.value);
     window.location.search = params.toString();
   });

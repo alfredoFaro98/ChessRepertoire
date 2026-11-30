@@ -40,27 +40,30 @@
   function renderBoard() {
     const move=index ? data.moves[index-1] : null;
     const best=bestMoveContext(), showing=$('showBestMove').checked && best;
-    // An alternative belongs to the position BEFORE the selected move, including
-    // captures, castling and promotions. Never draw it over the resulting board.
+    // Navigation always shows the actual position AFTER the selected move.
+    // The arrow is a comparison with the engine's suggestion before that move;
+    // enabling it must never move pieces back or change the displayed score.
     $('reviewBoard').querySelectorAll('.review-played-square').forEach(square=>{
       square.classList.remove('review-played-square',...Object.keys(qualitySymbols).map(key=>'review-quality-'+key));
       square.removeAttribute('data-review-symbol'); square.removeAttribute('title');
     });
-    const fen=showing ? best.fen : data.frames[index].fen;
+    const fen=data.frames[index].fen;
     board.position(fen,false);
-    const analysis=analyses.get(showing && move ? index-1 : index);
+    const analysis=analyses.get(index);
     $('positionScore').textContent=analysis ? ChessEngine.label(analysis) : '—';
     const turn=new Chess(fen).turn()==='w'?'Bianco':'Nero';
-    $('positionLabel').textContent=(showing && move ? 'Prima di '+move.label : index ? 'Dopo '+move.label : data.is_position ? 'Posizione FEN · mossa '+fen.split(' ')[5] : 'Posizione iniziale')+' · muove il '+turn;
+    $('positionLabel').textContent=(index ? 'Dopo '+move.label : data.is_position ? 'Posizione FEN · mossa '+fen.split(' ')[5] : 'Posizione iniziale')+' · muove il '+turn;
     $('showBestMove').disabled=!best;
-    $('bestMoveStatus').textContent=!best ? 'Mossa migliore non disponibile: analizza questo momento.' : !showing ? 'Attiva per vedere la proposta del motore.' : move ? (move.uci===best.uci ? 'Hai giocato la migliore: ' : 'Era meglio: ')+best.label+' · posizione prima della mossa giocata.' : 'Mossa migliore: '+best.label;
-    $('boardMoveQuality').textContent=move ? (qualitySymbols[move.category] || '…')+' '+move.label+' · '+move.quality+(showing?' · mossa giocata':'') : '';
-    if(move && !showing && qualitySymbols[move.category]) {
+    $('bestMoveStatus').textContent=!best ? 'Mossa migliore non disponibile: analizza questo momento.' : !showing ? 'Attiva per vedere la proposta del motore.' : move ? (move.uci===best.uci ? 'Hai giocato la migliore: '+best.label : 'Era meglio: '+best.label+' · la freccia confronta la proposta con la mossa giocata.') : 'Mossa migliore: '+best.label;
+    $('boardMoveQuality').textContent=move ? (qualitySymbols[move.category] || '…')+' '+move.label+' · '+move.quality : '';
+    // Keep the verdict on the played piece's real destination, independently
+    // of the comparison arrow and of board orientation.
+    if(move && qualitySymbols[move.category]) {
       const square=$('reviewBoard').querySelector('[data-square="'+move.uci.slice(2,4)+'"]');
       if(square) {
         square.classList.add('review-played-square','review-quality-'+move.category);
         square.setAttribute('data-review-symbol',qualitySymbols[move.category]);
-        square.setAttribute('title',move.label+' · '+move.quality);
+        square.setAttribute('title','Mossa giocata: '+move.label+' · '+move.quality);
       }
     }
     // SVG elements do not reflect the HTMLElement.hidden property.
@@ -70,9 +73,15 @@
       const black=board.orientation()==='black';
       function point(square) {
         const file=square.charCodeAt(0)-97, rank=Number(square[1])-1;
-        return (black?7-file:file)+.5+' '+((black?rank:7-rank)+.5);
+        return [(black?7-file:file)+.5,(black?rank:7-rank)+.5];
       }
-      $('bestMoveArrowPath').setAttribute('d','M '+point(best.uci.slice(0,2))+' L '+point(best.uci.slice(2,4)));
+      const from=point(best.uci.slice(0,2)), to=point(best.uci.slice(2,4));
+      const arrowPath='M '+from.join(' ')+' L '+to.join(' ');
+      $('bestMoveArrowPath').setAttribute('d',arrowPath);
+      $('bestMoveArrowOutline').setAttribute('d',arrowPath);
+      for(const [id,coordinates] of [['bestMoveArrowOrigin',from],['bestMoveArrowTarget',to]]) {
+        $(id).setAttribute('cx',coordinates[0]); $(id).setAttribute('cy',coordinates[1]);
+      }
     }
   }
   const moveButtons = data.moves.map((move, i) => {

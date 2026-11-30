@@ -1,0 +1,62 @@
+.menu-page { max-width:1180px; }
+.menu-heading { margin:5px 0 28px; }
+.menu-heading .games-muted { margin:12px 0 0; }
+.main-menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+.main-menu-card { --menu-tint:var(--accent); display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:10px; background:var(--bg-card); color:var(--text); text-decoration:none; transition:border-color .18s,transform .18s,box-shadow .18s; }
+.main-menu-card:hover { border-color:var(--menu-tint); transform:translateY(-3px); box-shadow:0 6px 18px #10251b12; }
+.main-menu-card:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.menu-card-body { padding:15px 18px 19px; }
+.menu-card-top { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.menu-card-category { color:var(--text-muted); font-size:9px; text-transform:uppercase; font-weight:600; letter-spacing:.8px; }
+.menu-card-arrow { margin-left:auto; width:16px; height:16px; color:var(--text-muted); flex-shrink:0; }
+.main-menu-card:hover .menu-card-arrow { color:var(--menu-tint); }
+.menu-page .main-menu-card h2 { font-size:17px; line-height:1.4; margin:0 0 8px; }
+.main-menu-card p { color:var(--text-muted); font-size:12px; line-height:1.7; margin:0; }
+.menu-footer { margin:24px 0 0; color:var(--text-muted); font-size:12px; }
+.menu-art-definitions { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
+.menu-art { --art-paper:#f0f3e7; --art-ink:#2a4038; position:relative; height:112px; display:flex; align-items:center; justify-content:center; color:var(--menu-tint); background:linear-gradient(130deg,color-mix(in srgb,var(--menu-tint) 14%,var(--bg-card)),color-mix(in srgb,var(--menu-tint) 5%,var(--bg-card))); border-bottom:1px solid color-mix(in srgb,var(--menu-tint) 16%,var(--border)); }
+.menu-art > svg { width:200px; max-width:100%; height:100%; transition:transform .25s; }
+.main-menu-card:hover .menu-art > svg { transform:scale(1.04); }
+.art-paper { fill:var(--art-paper); }
+.art-ink { color:var(--art-ink); }
+.art-hero-piece { color:var(--menu-tint); }
+html.dark .art-hero-piece { color:#dfebdd; }
+.art-board-squares { fill:currentColor; opacity:.55; }
+.art-glow { fill:currentColor; opacity:.12; }
+.art-glow-strong { fill:currentColor; opacity:.35; }
+.art-outline { fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; opacity:.65; }
+.art-route { fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.art-piece-detail { fill:none; stroke:var(--art-paper); stroke-width:2; stroke-linecap:round; opacity:.7; }
+.art-node { fill:var(--art-paper); stroke:currentColor; stroke-width:2.5; }
+.art-sheet { fill:var(--art-paper); stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
+.art-back-sheet { fill:currentColor; opacity:.2; }
+.art-muted-lines { fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; opacity:.35; }
+.art-chart-axis { fill:none; stroke:currentColor; stroke-width:1.5; opacity:.3; }
+.art-small-check { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.art-ghost-crown { fill:currentColor; opacity:.3; }
+.art-target-tile { fill:currentColor; opacity:.3; stroke:currentColor; stroke-width:2; }
+.art-spark { fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; }
+.art-badge { fill:currentColor; stroke:var(--art-paper); stroke-width:3; }
+.art-badge-check { fill:none; stroke:var(--art-paper); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.art-target-ring { fill:none; stroke:currentColor; stroke-width:2; }
+.art-badge-star { fill:var(--art-paper); }
+.art-faded-piece { color:currentColor; opacity:.35; }
+.art-cross { fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; }
+.art-coordinate { fill:currentColor; font:600 13px Arial,sans-serif; }
+.art-file-label { fill:currentColor; font:700 19px Arial,sans-serif; letter-spacing:1px; }
+.art-file-sub { fill:currentColor; font:600 12px Arial,sans-serif; opacity:.65; }
+.main-menu-card[data-function="opening_list"] { --menu-tint:#69ae91; }
+.main-menu-card[data-function="games_list"] { --menu-tint:#78a7d2; }
+.main-menu-card[data-function="finali_list"] { --menu-tint:#c4aa65; }
+.main-menu-card[data-function="mates_list"] { --menu-tint:#b58fc9; }
+.main-menu-card[data-function="tattica"] { --menu-tint:#d39c69; }
+.main-menu-card[data-function="ripasso"] { --menu-tint:#6cafaa; }
+.main-menu-card[data-function="personal_exercises"] { --menu-tint:#a49acb; }
+.main-menu-card[data-function="analisi_domande"] { --menu-tint:#8eb379; }
+.main-menu-card[data-function="errori"] { --menu-tint:#ce8c83; }
+.main-menu-card[data-function="minigiochi"] { --menu-tint:#76afc2; }
+.main-menu-card[data-function="games_import"] { --menu-tint:#93a5c5; }
+.main-menu-card[data-function="import_pgn"] { --menu-tint:#a3b478; }
+@media(max-width:640px) { .main-menu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .menu-card-body { padding:13px 14px 16px; } .menu-art { height:98px; } .menu-card-top { gap:7px; } .menu-card-category { font-size:8px; } .menu-card-arrow { width:14px; height:14px; } .menu-page .main-menu-card h2 { font-size:15px; } }
+@media(max-width:370px) { .main-menu-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .main-menu-card, .menu-art > svg { transition:none; } .main-menu-card:hover, .main-menu-card:hover .menu-art > svg { transform:none; } }
