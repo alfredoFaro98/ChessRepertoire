@@ -1,0 +1,5 @@
+Django==5.2.11
+python-chess==1.999
+mssql-django==2.0.0
+pyodbc==5.5.0
+zstandard==0.25.0

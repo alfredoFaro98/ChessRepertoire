@@ -14,8 +14,8 @@
 
 .card {
   background: var(--bg-card);
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: var(--radius);
+  box-shadow: none;
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   text-align: center;
@@ -27,9 +27,9 @@
   flex-direction: column;
 }
 .card:hover {
-  transform: scale(1.028);
-  box-shadow: 0 16px 34px rgba(47,111,94,0.24), 0 0 32px rgba(95,207,128,0.2);
-  border-color: rgba(95,207,128,0.42);
+  transform: translateY(-2px);
+  box-shadow: none;
+  border-color: var(--accent-border);
   color: var(--text);
 }
 
@@ -39,7 +39,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  background: var(--surface-alt, rgba(255,255,255,0.03));
+  background: var(--surface-alt, var(--bg-card));
   border-bottom: 1px solid var(--border);
   min-height: 110px;
   justify-content: center;
@@ -81,9 +81,9 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  background: rgba(95,207,128,0.08);
-  border: 1px solid rgba(95,207,128,0.18);
-  color: #8fd4a3;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
 }
 
 .card-desc {
@@ -106,13 +106,13 @@
 .progress-bar {
   height: 6px;
   border-radius: 999px;
-  background: rgba(148,163,184,0.22);
+  background: var(--surface-alt);
   overflow: hidden;
 }
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #22c55e 0%, #7dd3a7 100%);
+  background: var(--accent);
 }
 
 .empty-state {

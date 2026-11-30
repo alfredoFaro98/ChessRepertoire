@@ -1,0 +1,25 @@
+{% load static %}
+<a class="suite-skip" href="#mainContent">Vai al contenuto</a>
+<button id="suiteNavToggle" class="suite-mobile-toggle" type="button" aria-label="Apri navigazione" aria-controls="suiteSidebar" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
+<div id="suiteNavBackdrop" class="suite-nav-backdrop" hidden></div>
+<aside class="suite-sidebar" id="suiteSidebar" aria-label="Navigazione principale">
+  <div class="suite-brand-row"><a class="suite-brand" href="{% url 'home' %}" title="Chess Repertoire"><img src="{% static 'repertoire/img/favicon.svg' %}" width="36" height="36" alt=""><span>Chess<br><strong>Repertoire</strong></span></a><button id="suiteNavClose" class="suite-icon-button suite-close" type="button" aria-label="Chiudi navigazione"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button></div>
+  {% with current=request.resolver_match.url_name %}
+  <nav class="suite-nav-links" aria-label="Sezioni">
+    <div class="suite-nav-caption">Il tuo studio</div>
+    <a class="suite-nav-link" {% if current == 'home' or current == 'opening_list' or current == 'opening_detail' or current == 'line_detail' or current == 'line_training' %}aria-current="page"{% endif %} href="{% url 'home' %}" title="Aperture"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg><span>Aperture</span></a>
+    <a class="suite-nav-link" {% if current == 'games_list' or current == 'games_import' or current == 'game_detail' %}aria-current="page"{% endif %} href="{% url 'games_list' %}" title="Le mie partite"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chart"></use></svg><span>Le mie partite</span></a>
+    <a class="suite-nav-link" {% if current == 'finali_list' or current == 'finali_chapter_detail' or current == 'finale_line_detail' or current == 'finale_line_training' %}aria-current="page"{% endif %} href="{% url 'finali_list' %}" title="Finali"><svg class="ui-icon" aria-hidden="true"><use href="#icon-brand"></use></svg><span>Finali</span></a>
+    <div class="suite-nav-caption">Allenamento</div>
+    <a class="suite-nav-link" {% if current == 'ripasso' %}aria-current="page"{% endif %} href="{% url 'ripasso' %}" title="Ripasso"><svg class="ui-icon" aria-hidden="true"><use href="#icon-home"></use></svg><span>Ripasso</span></a>
+    <a class="suite-nav-link" {% if current == 'tattica' or current == 'tattica_allena' %}aria-current="page"{% endif %} href="{% url 'tattica' %}" title="Tattica"><svg class="ui-icon" aria-hidden="true"><use href="#icon-target"></use></svg><span>Tattica</span></a>
+    <a class="suite-nav-link" {% if current == 'personal_exercises' %}aria-current="page"{% endif %} href="{% url 'personal_exercises' %}" title="Esercizi personali"><svg class="ui-icon" aria-hidden="true"><use href="#icon-star"></use></svg><span>Esercizi personali</span></a>
+    <a class="suite-nav-link" {% if current == 'errori' %}aria-current="page"{% endif %} href="{% url 'errori' %}" title="Errori"><svg class="ui-icon" aria-hidden="true"><use href="#icon-alert"></use></svg><span>Errori</span></a>
+    <a class="suite-nav-link" {% if current == 'minigiochi' %}aria-current="page"{% endif %} href="{% url 'minigiochi' %}" title="Minigiochi"><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>Minigiochi</span></a>
+    <div class="suite-nav-caption">Aggiungi materiale</div>
+    <a class="suite-nav-link" href="{% url 'games_import' %}" title="Importa PGN o FEN"><svg class="ui-icon" aria-hidden="true"><use href="#icon-upload"></use></svg><span>Importa PGN o FEN</span></a>
+    <a class="suite-nav-link" {% if current == 'import_pgn' %}aria-current="page"{% endif %} href="{% url 'import_pgn' %}" title="Importa nel repertorio"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg><span>Importa repertorio</span></a>
+  </nav>
+  {% endwith %}
+  <div class="suite-nav-footer"><button id="suiteThemeToggle" class="suite-nav-link" type="button" title="Cambia tema"><svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg><span>Cambia tema</span></button><button id="suiteNavCollapse" class="suite-nav-link suite-collapse" type="button" title="Riduci menu laterale" aria-label="Riduci menu laterale"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span>Riduci menu</span></button><small>Studio, pratica e ripasso</small></div>
+</aside>

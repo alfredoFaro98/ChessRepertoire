@@ -27,7 +27,8 @@ class ReviewFieldsMixin(models.Model):
 
 
 class MistakeBase(models.Model):
-    fen = models.TextField()
+    # FEN participates in a unique key; SQL Server cannot index nvarchar(max).
+    fen = models.CharField(max_length=255)
     wrong_move = models.CharField(max_length=30)
     expected_move = models.CharField(max_length=30)
     move_index = models.PositiveIntegerField(default=0)
@@ -78,8 +79,20 @@ class OpeningLine(ReviewFieldsMixin, models.Model):
         return f"{self.root.nome} - Linea {self.numero}"
 
     def count_moves(self):
-        clean = self.pgn.replace("{", "").replace("}", "")
-        return len([m for m in clean.split() if "." not in m and m not in ["1-0", "0-1", "1/2-1/2", "*"]])
+        from .utils import tokenize_pgn
+        return len(tokenize_pgn(self.pgn))
+
+    def clean(self):
+        from .validation import san_line
+        from django.core.exceptions import ValidationError
+        san_line(self.pgn)
+        seen = {self.pk} if self.pk else set()
+        parent = self.parent
+        while parent:
+            if parent.pk in seen or parent.root_id != self.root_id:
+                raise ValidationError({'parent': 'La variante deve appartenere alla stessa apertura e non creare cicli.'})
+            seen.add(parent.pk)
+            parent = parent.parent
 
     def mosse_chiave(self):
         return " ".join(self.pgn.split()[:6])
@@ -120,6 +133,11 @@ class FinaleCapitolo(models.Model):
     def __str__(self):
         return self.nome
 
+    def clean(self):
+        if self.fen_preview:
+            from .validation import position_board
+            position_board(self.fen_preview)
+
 
 class FinaleLine(ReviewFieldsMixin, models.Model):
     capitolo = models.ForeignKey(FinaleCapitolo, on_delete=models.CASCADE, related_name="linee")
@@ -145,8 +163,20 @@ class FinaleLine(ReviewFieldsMixin, models.Model):
         return f"{self.capitolo.nome} - Linea {self.numero}"
 
     def count_moves(self):
-        clean = self.pgn.replace("{", "").replace("}", "")
-        return len([m for m in clean.split() if "." not in m and m not in ["1-0", "0-1", "1/2-1/2", "*"]])
+        from .utils import tokenize_pgn
+        return len(tokenize_pgn(self.pgn))
+
+    def clean(self):
+        from .validation import san_line
+        from django.core.exceptions import ValidationError
+        san_line(self.pgn, self.fen_start)
+        seen = {self.pk} if self.pk else set()
+        parent = self.parent
+        while parent:
+            if parent.pk in seen or parent.capitolo_id != self.capitolo_id:
+                raise ValidationError({'parent': 'La variante deve appartenere allo stesso capitolo e non creare cicli.'})
+            seen.add(parent.pk)
+            parent = parent.parent
 
     def is_leaf(self):
         return not self.varianti.exists()
@@ -166,6 +196,10 @@ class FinalePosizione(models.Model):
 
     def __str__(self):
         return f"{self.capitolo.nome} - {self.titolo}"
+
+    def clean(self):
+        from .validation import position_board
+        position_board(self.fen)
 
 
 class OpeningLineMistake(MistakeBase):
@@ -229,8 +263,13 @@ class Puzzle(models.Model):
     def lichess_url(self):
         return f"https://lichess.org/training/{self.lichess_id}"
 
+    def clean(self):
+        from .validation import puzzle_line
+        puzzle_line(self.fen, self.moves)
+
 
 class PuzzleAttempt(models.Model):
+    submission_key = models.CharField(max_length=32, unique=True, null=True, blank=True)
     puzzle = models.ForeignKey(Puzzle, on_delete=models.CASCADE, related_name="attempts")
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
     success = models.BooleanField(default=False)
@@ -254,3 +293,114 @@ class PuzzleAttempt(models.Model):
     def __str__(self):
         esito = "ok" if self.success else "errore"
         return f"{self.puzzle.lichess_id} - {esito}"
+
+
+class TrainingEventReceipt(models.Model):
+    key = models.CharField(max_length=32, primary_key=True)
+    scope = models.CharField(max_length=120)
+    response = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class PlayedGame(models.Model):
+    fingerprint = models.CharField(max_length=64, unique=True)
+    pgn = models.TextField()
+    headers = models.JSONField(default=dict)
+    moves = models.JSONField(default=list, blank=True)
+    start_fen = models.CharField(max_length=255)
+    white = models.CharField(max_length=200)
+    black = models.CharField(max_length=200)
+    played_on = models.CharField(max_length=32, blank=True)
+    result = models.CharField(max_length=7, default='*')
+    player_side = models.CharField(max_length=1, choices=SIDE_CHOICES, blank=True)
+    notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+
+    def __str__(self):
+        return self.display_title if self.is_position else f'{self.white} – {self.black} ({self.result})'
+
+    @property
+    def is_position(self):
+        return self.moves == []
+
+    @property
+    def display_title(self):
+        return self.headers.get('Event', 'Posizione FEN') if self.is_position else f'{self.white} — {self.black}'
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        from .games import game_frames, parse_games
+        try:
+            game_frames(self)
+            parsed = parse_games(self.pgn)
+            if len(parsed) != 1 or parsed[0]['moves'] != self.moves or parsed[0]['start_fen'] != self.start_fen:
+                raise ValueError('Il PGN e le mosse memorizzate non corrispondono.')
+        except (ValueError, TypeError) as exc: raise ValidationError(str(exc)) from exc
+
+
+class GamePositionAnalysis(models.Model):
+    game = models.ForeignKey(PlayedGame, on_delete=models.CASCADE, related_name='analyses')
+    ply = models.PositiveIntegerField()
+    cp = models.IntegerField(null=True, blank=True)
+    mate = models.IntegerField(null=True, blank=True)
+    pv = models.JSONField(default=list)
+    depth = models.PositiveIntegerField(default=0)
+    movetime = models.PositiveIntegerField(default=0)
+    engine = models.CharField(max_length=100, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['ply']
+        constraints = [models.UniqueConstraint(fields=['game', 'ply'], name='uniq_game_analysis_ply')]
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        from .games import game_frames, validated_analysis, analysis_payload
+        try:
+            frames, _ = game_frames(self.game)
+            validated_analysis(dict(analysis_payload(self),fen=frames[self.ply]['fen']),self.game)
+        except (ValueError, TypeError, IndexError) as exc: raise ValidationError(str(exc)) from exc
+
+
+class PersonalExercise(models.Model):
+    game = models.ForeignKey(PlayedGame, on_delete=models.CASCADE, related_name='exercises')
+    ply = models.PositiveIntegerField()
+    fen = models.CharField(max_length=255)
+    solution = models.JSONField(default=list)
+    title = models.CharField(max_length=200)
+    notes = models.TextField(blank=True)
+    attempts = models.PositiveIntegerField(default=0)
+    successes = models.PositiveIntegerField(default=0)
+    streak = models.PositiveIntegerField(default=0)
+    due_at = models.DateTimeField(default=timezone.now, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['due_at', 'id']
+        constraints = [models.UniqueConstraint(fields=['game', 'ply'], name='uniq_personal_exercise_ply')]
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        from .games import game_frames
+        from .validation import position_board
+        try:
+            frames, _ = game_frames(self.game)
+            if not 0 <= self.ply < len(frames) or frames[self.ply]['fen'] != self.fen:
+                raise ValueError('La posizione non corrisponde alla partita di origine.')
+            if not isinstance(self.solution,list) or not 1 <= len(self.solution) <= 8:
+                raise ValueError('Soluzione non valida.')
+            board = position_board(self.fen)
+            for uci in self.solution: board.push_uci(uci)
+        except (ValueError, TypeError, IndexError) as exc: raise ValidationError(str(exc)) from exc
+
+
+class PersonalExerciseAttempt(models.Model):
+    key = models.CharField(max_length=32, primary_key=True)
+    exercise = models.ForeignKey(PersonalExercise, on_delete=models.CASCADE, related_name='results')
+    move = models.CharField(max_length=5, blank=True)
+    success = models.BooleanField(default=False)
+    assisted = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)

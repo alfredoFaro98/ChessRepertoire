@@ -1,0 +1,7 @@
+{% if line.titolo %}<div class="study-line-title">{{ line.titolo }}</div>{% endif %}
+{% if line.note %}
+<details class="study-note">
+  <summary>Spiegazione della linea</summary>
+  <div>{{ line.note|linebreaksbr }}</div>
+</details>
+{% endif %}

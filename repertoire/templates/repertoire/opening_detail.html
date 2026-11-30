@@ -14,31 +14,31 @@
 }
 .sort-btn {
   padding: 5px 14px; border: 1px solid var(--border);
-  border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600;
+  border-radius: var(--radius); cursor: pointer; font-size: 13px; font-weight: 600;
   background: var(--bg-card); color: var(--text-muted);
   transition: background .15s, color .15s, border-color .15s;
 }
-.sort-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.sort-btn.active { background: var(--accent); color: var(--accent-foreground); border-color: var(--accent); }
 .sort-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
 .dir-btn {
   padding: 5px 12px; border: 1px solid var(--border);
-  border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 700;
+  border-radius: var(--radius); cursor: pointer; font-size: 13px; font-weight: 700;
   background: var(--bg-card); color: var(--text-muted);
   transition: background .15s, color .15s, border-color .15s; min-width: 42px;
 }
-.dir-btn.active { background: #334155; color: #e2e8f0; border-color: #475569; }
-html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-color: #94a3b8; }
+.dir-btn.active { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
 
 .download-link {
-  background: transparent; color: #8fd4a3;
-  border: 1px solid rgba(143,212,163,0.42);
-  padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent-border);
+  padding: 6px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 600;
   text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
   transition: all .2s;
 }
 .download-link:hover {
-  color: #d7f7e1; background: rgba(143,212,163,0.08);
-  border-color: rgba(143,212,163,0.7);
+  color: var(--accent); background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 
 /* ── Lista linee ── */
@@ -47,7 +47,7 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
 .linea-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -57,7 +57,7 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
   transition: box-shadow .18s, border-color .18s, transform .18s;
 }
 .linea-card:hover {
-  box-shadow: 0 4px 18px rgba(0,0,0,0.11);
+  box-shadow: none;
   border-color: var(--accent);
   transform: translateX(2px);
   color: var(--text);
@@ -83,10 +83,10 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 800; flex-shrink: 0;
 }
-.c-zero   { background: #3d2020; color: #c4898a; }
-.c-low    { background: #3d3020; color: #c4a96a; }
-.c-mid    { background: #1e3228; color: #6dba84; }
-.c-high   { background: #1e2840; color: #7da8d8; }
+.c-zero   { background: var(--danger-soft); color: var(--danger); }
+.c-low    { background: var(--warning-soft); color: var(--warning); }
+.c-mid    { background: var(--accent-soft); color: var(--accent); }
+.c-high   { background: var(--accent-soft); color: var(--accent); }
 
 
 .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
@@ -160,9 +160,9 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
 
   <div id="graphView" style="display:none;">
     <script type="application/json" id="treeData">{{ tree_json|safe }}</script>
-    <div id="treeContainer" style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;position:relative;min-height:520px;">
+    <div id="treeContainer" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative;min-height:520px;">
       <div style="position:absolute;top:10px;right:10px;z-index:10;">
-        <button onclick="resetZoom()" style="font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text-muted);cursor:pointer;">Reset zoom</button>
+        <button onclick="resetZoom()" style="font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text-muted);cursor:pointer;">Reset zoom</button>
       </div>
       <svg id="treeSvg" style="display:block;"></svg>
     </div>

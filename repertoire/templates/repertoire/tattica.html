@@ -4,35 +4,35 @@
 <style>
   .tt-page { max-width: 1180px; margin: 0 auto; padding: 28px 16px 40px; }
   .tt-hero {
-    background: linear-gradient(135deg, rgba(47,111,94,0.16), rgba(61,120,180,0.10));
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 22px;
     margin-bottom: 20px;
   }
   .tt-hero h1 { margin: 0 0 6px; font-size: 28px; }
   .tt-page .tt-hero p { margin: 0; color: var(--text-muted); max-width: 760px; line-height: 1.6; }
   .tt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
-  .tt-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .tt-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
   .tt-stat .num { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .tt-stat .lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   .tt-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
   .tt-btn {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    padding: 10px 16px; border-radius: var(--radius); font-size: 14px; font-weight: 700;
     border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
-    cursor: pointer; text-decoration: none; font-family: inherit;
+    cursor: pointer; text-decoration: none; font-family: var(--font-family);
   }
   .tt-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .tt-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  html.dark .tt-btn.primary { color: #0f141a; }
-  .tt-btn.primary:hover { background: var(--accent-strong); color: #fff; }
-  html.dark .tt-btn.primary:hover { color: #0f141a; }
+  .tt-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
+  html.dark .tt-btn.primary { color: var(--accent-foreground); }
+  .tt-btn.primary:hover { background: var(--accent-strong); color: var(--accent-foreground); }
+  html.dark .tt-btn.primary:hover { color: var(--accent-foreground); }
   .tt-btn.small { padding: 6px 10px; font-size: 12px; }
   .tt-btn[disabled], .tt-btn.disabled { opacity: .45; pointer-events: none; }
 
   .tt-section-title { font-size: 18px; margin: 26px 0 12px; }
-  .tt-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+  .tt-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
   .tt-panel h3 { margin: 0 0 10px; font-size: 15px; }
   .tt-panel .muted, .tt-muted { color: var(--text-muted); font-size: 13px; }
   .tt-insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
@@ -40,13 +40,13 @@
   .tt-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; }
   .tt-list a { font-weight: 700; }
   .tt-tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-  .tt-tag.bad { color: #f87171; background: rgba(248,113,113,0.12); }
-  .tt-tag.ok { color: #4ade80; background: rgba(74,222,128,0.12); }
+  .tt-tag.bad { color: var(--danger); background: var(--danger-soft); }
+  .tt-tag.ok { color: var(--accent); background: var(--accent-soft); }
   .tt-tag.neutral { color: var(--text-muted); background: var(--surface-alt); }
 
   .tt-download { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .tt-download select {
-    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+    padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--border);
     background: var(--input-bg); color: var(--text); font-size: 14px;
   }
   #dlStatus { font-size: 13px; color: var(--text-muted); }
@@ -54,15 +54,15 @@
   .tt-progress > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 
   .tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .tt-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-  .tt-card.weak { border-color: rgba(248,113,113,0.55); }
+  .tt-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .tt-card.weak { border-color: var(--danger); }
   .tt-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .tt-card-head h4 { margin: 0; font-size: 16px; }
   .tt-meter-row { display: grid; grid-template-columns: 92px 1fr 42px; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
   .tt-meter { height: 6px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
   .tt-meter > div { height: 100%; border-radius: 999px; }
   .tt-meter .solve { background: var(--accent); }
-  .tt-meter .quiz { background: #60a5fa; }
+  .tt-meter .quiz { background: var(--text-muted); }
   .tt-meter-row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 700; }
   .tt-card details summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accent); }
   .tt-card details p { font-size: 13px; line-height: 1.55; margin: 8px 0 6px; color: var(--text-muted) !important; }
@@ -97,6 +97,14 @@
         <svg class="ui-icon" aria-hidden="true"><use href="#icon-repeat"></use></svg><span>Ripasso errori ({{ due_count }})</span>
       </a>
     </div>
+  </section>
+
+  <section class="tt-panel" style="margin-bottom:20px;">
+    <details>
+      <summary style="color:var(--accent);cursor:pointer;font-weight:600;">Prima di muovere: scacchi, catture, minacce</summary>
+      <p class="tt-muted">Cerca prima gli scacchi, poi le catture e le minacce concrete. Controlla anche le risposte avversarie: pezzi indifesi, allineamenti e difensori sovraccarichi sono i segnali principali.</p>
+      <p class="tt-muted">Il rating cambia soltanto al primo tentativo autonomo. Suggerimenti e soluzione lasciano il rating invariato e inseriscono il puzzle nel ripasso. Dopo aver concluso puoi confrontare la posizione iniziale con il tuo errore usando Stockfish.</p>
+    </details>
   </section>
 
   <section class="tt-panel">

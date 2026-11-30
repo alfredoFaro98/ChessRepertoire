@@ -1,0 +1,19 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Elimina {{ game.display_title }} — Chess Repertoire{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=20261130-delete">
+<div class="games-page games-import">
+  <div class="games-head"><div><div class="games-eyebrow"><a href="{{ return_url }}">Le mie partite</a> / Elimina</div><h1>Eliminare {% if game.is_position %}questa posizione{% else %}questa partita{% endif %}?</h1></div></div>
+  <section class="games-card">
+    <h2>{{ game.display_title }}</h2>
+    <div class="game-row-meta"><span>{% if game.is_position %}Posizione FEN{% else %}{{ game.played_on }}{% endif %}</span><span>{{ game.result }}</span></div>
+    <p>La cancellazione è definitiva. Verranno eliminate anche le analisi e gli esercizi personali collegati, compresi i loro progressi.</p>
+    <p class="games-muted">{{ analysis_count }} posizioni analizzate · {{ exercise_count }} esercizi personali collegati.</p>
+    <form method="post" class="games-actions">
+      {% csrf_token %}
+      <a class="games-btn" href="{{ return_url }}">Annulla</a>
+      <button class="games-btn danger primary" type="submit" name="confirm" value="delete">Elimina definitivamente</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

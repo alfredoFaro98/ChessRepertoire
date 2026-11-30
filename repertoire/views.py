@@ -3,6 +3,8 @@ import re
 
 import chess
 import chess.svg
+from django.core.exceptions import ValidationError
+from django.core import signing
 from django.db import transaction
 from django.db.models import Count, F, Max, Q, Sum
 from django.db.models.functions import Length
@@ -11,6 +13,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 from .models import (
     FinaleCapitolo,
@@ -22,8 +25,11 @@ from .models import (
     OpeningRoot,
     Puzzle,
     PuzzleAttempt,
+    TrainingEventReceipt,
+    PersonalExercise,
 )
 from . import tactics
+from .validation import position_board, puzzle_line
 from .utils import (
     due_label,
     extract_pgn_lines,
@@ -128,7 +134,6 @@ def _sort_due_entries(entries):
 
 def opening_list(request):
     query = request.GET.get("q", "")
-    filtro = request.GET.get("filtro", "tutti")
     view_mode = request.GET.get("view", "card")
     sort_mode = request.GET.get("sort", "lines")
     now = timezone.now()
@@ -148,11 +153,6 @@ def opening_list(request):
             distinct=True,
         ),
     )
-    if filtro == "attacchi":
-        openings = openings.filter(difesa=False)
-    elif filtro == "difese":
-        openings = openings.filter(difesa=True)
-
     if query:
         openings = openings.filter(nome__icontains=query)
 
@@ -197,7 +197,6 @@ def opening_list(request):
             "openings": openings_data,
             "all_openings": list(OpeningRoot.objects.all().order_by("nome").values("nome", "difesa")),
             "query": query,
-            "filtro": filtro,
             "view_mode": view_mode if view_mode in {"card", "row"} else "card",
             "sort_mode": sort_mode,
             "total_opening_lines": numbered_opening_lines.count(),
@@ -234,12 +233,10 @@ def line_detail(request, root_id, line_num):
     root = get_object_or_404(OpeningRoot, id=root_id)
     lines = list(OpeningLine.objects.filter(root=root).filter(_numbered_line_filter()).order_by("numero", "id"))
 
-    if not (1 <= line_num <= len(lines)):
-        return render(request, "404.html", status=404)
-
-    line = lines[line_num - 1]
-    prev_line = lines[line_num - 2] if line_num > 1 else None
-    next_line = lines[line_num] if line_num < len(lines) else None
+    line = get_object_or_404(OpeningLine, root=root, numero=line_num)
+    position = next(i for i, candidate in enumerate(lines) if candidate.pk == line.pk)
+    prev_line = lines[position - 1] if position else None
+    next_line = lines[position + 1] if position + 1 < len(lines) else None
 
     return render(
         request,
@@ -250,7 +247,7 @@ def line_detail(request, root_id, line_num):
             "prev_line": prev_line,
             "next_line": next_line,
             "total_lines": len(lines),
-            "line_position": line_num,
+            "line_position": position + 1,
         },
     )
 
@@ -283,6 +280,7 @@ def download_opening_lines(request, pk):
     return response
 
 
+@ensure_csrf_cookie
 def line_training(request, root_id, numero):
     line = get_object_or_404(OpeningLine, root_id=root_id, numero=numero)
     prev_line = OpeningLine.objects.filter(root_id=root_id, numero__lt=numero).order_by("-numero").first()
@@ -330,6 +328,13 @@ def import_pgn(request):
     root_id = request.POST.get("root_id", "").strip()
     include_variations = request.POST.get("include_variations") == "on"
 
+    try:
+        parsed_lines = extract_pgn_lines(pgn_text, include_variations=include_variations)
+    except ValueError as exc:
+        return render(request, "repertoire/import_pgn.html", {
+            "openings": openings, "error": str(exc), "include_variations": include_variations,
+        })
+
     if new_root_name:
         root, _ = OpeningRoot.objects.get_or_create(nome=new_root_name)
     elif root_id:
@@ -345,7 +350,6 @@ def import_pgn(request):
             },
         )
 
-    parsed_lines = extract_pgn_lines(pgn_text, include_variations=include_variations)
     if not parsed_lines:
         return render(
             request,
@@ -406,10 +410,6 @@ def import_pgn(request):
 
 
 def home(request):
-    filtro = request.GET.get("filtro", "tutti")
-    if filtro not in ("tutti", "attacchi", "difese"):
-        filtro = "tutti"
-
     difficolta = request.GET.get("difficolta", "tutte")
     if difficolta not in ("tutte", "facile", "media", "difficile"):
         difficolta = "tutte"
@@ -437,11 +437,6 @@ def home(request):
             distinct=True,
         ),
     )
-    if filtro == "attacchi":
-        openings = openings.filter(difesa=False)
-    elif filtro == "difese":
-        openings = openings.filter(difesa=True)
-
     openings_progress = []
     for opening in openings:
         pct = round((opening.studied / opening.total) * 100) if opening.total else 0
@@ -457,10 +452,6 @@ def home(request):
     openings_progress.sort(key=lambda item: (-item["due"], -item["pct"], item["obj"].nome.lower()))
 
     due_openings_qs = OpeningLine.objects.select_related("root").filter(_numbered_line_filter()).filter(_line_due_filter(now))
-    if filtro == "attacchi":
-        due_openings_qs = due_openings_qs.filter(root__difesa=False)
-    elif filtro == "difese":
-        due_openings_qs = due_openings_qs.filter(root__difesa=True)
     if difficolta != "tutte":
         due_openings_qs = due_openings_qs.filter(difficolta=difficolta)
 
@@ -494,12 +485,12 @@ def home(request):
             "total_lines": total_lines,
             "lines_studied": lines_studied,
             "total_completions": total_completions,
-            "due_today_total": due_opening_count + due_final_count,
+            "due_today_total": due_opening_count + due_final_count + PersonalExercise.objects.filter(due_at__lte=now).count(),
+            "personal_due": PersonalExercise.objects.select_related('game').filter(due_at__lte=now)[:6],
             "due_openings": due_openings,
             "due_finals": due_finals,
             "fragile_lines": fragile_lines,
             "openings_progress": openings_progress,
-            "filtro": filtro,
             "difficolta": difficolta,
         },
     )
@@ -652,6 +643,7 @@ def finali_chapter_detail(request, capitolo_id):
         {
             "capitolo": capitolo,
             "linee": linee,
+            "posizioni": capitolo.posizioni.all(),
             "completed_lines": completed,
             "due_lines": due_count,
         },
@@ -666,12 +658,10 @@ def finale_line_detail(request, capitolo_id, line_num):
         .order_by("numero", "id")
     )
 
-    if not (1 <= line_num <= len(linee)):
-        return render(request, "404.html", status=404)
-
-    line = linee[line_num - 1]
-    prev_line = linee[line_num - 2] if line_num > 1 else None
-    next_line = linee[line_num] if line_num < len(linee) else None
+    line = get_object_or_404(FinaleLine, capitolo=capitolo, numero=line_num, parent__isnull=True)
+    position = next(i for i, candidate in enumerate(linee) if candidate.pk == line.pk)
+    prev_line = linee[position - 1] if position else None
+    next_line = linee[position + 1] if position + 1 < len(linee) else None
 
     return render(
         request,
@@ -682,11 +672,12 @@ def finale_line_detail(request, capitolo_id, line_num):
             "prev_line": prev_line,
             "next_line": next_line,
             "total_lines": len(linee),
-            "line_position": line_num,
+            "line_position": position + 1,
         },
     )
 
 
+@ensure_csrf_cookie
 def finale_line_training(request, capitolo_id, numero):
     capitolo = get_object_or_404(FinaleCapitolo, pk=capitolo_id)
     line = get_object_or_404(FinaleLine, capitolo=capitolo, numero=numero)
@@ -713,18 +704,41 @@ def finale_line_training_event(request, capitolo_id, numero):
 
 
 def _handle_training_event(request, line, mistake_model):
-    try:
-        payload = json.loads(request.body.decode("utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError):
+    payload = _json_body(request)
+    if payload is None:
         return JsonResponse({"ok": False, "error": "Payload non valido."}, status=400)
+    key = payload.get('event_key')
+    if key is not None and (not isinstance(key, str) or not re.fullmatch(r'[0-9a-f]{32}', key)):
+        return JsonResponse({'ok': False, 'error': 'Identificativo del tentativo non valido.'}, status=400)
+    scope = f'{mistake_model._meta.label_lower}:{line.pk}:{payload.get("event")}'
+    with transaction.atomic():
+        line = type(line).objects.select_for_update().get(pk=line.pk)
+        receipt = TrainingEventReceipt.objects.filter(pk=key).first() if key else None
+        if receipt:
+            if receipt.scope != scope:
+                return JsonResponse({'ok': False, 'error': 'Tentativo riferito a un altro esercizio.'}, status=400)
+            return JsonResponse(receipt.response)
+        response = _apply_training_event(payload, line, mistake_model)
+        if key and response.status_code == 200:
+            TrainingEventReceipt.objects.create(key=key, scope=scope, response=json.loads(response.content))
+        return response
 
+
+def _apply_training_event(payload, line, mistake_model):
     event = payload.get("event")
     if event == "mistake":
-        wrong_move = (payload.get("wrong_move") or "-").strip()[:30]
-        expected_move = (payload.get("expected_move") or "").strip()[:30]
-        fen = (payload.get("fen") or "").strip()
-        move_index = int(payload.get("move_index") or 0)
-        side_to_train = (payload.get("side_to_train") or "w").strip()[:1] or "w"
+        wrong_move = str(payload.get("wrong_move") or "-").strip()[:30]
+        expected_move = str(payload.get("expected_move") or "").strip()[:30]
+        fen = str(payload.get("fen") or "").strip()
+        try:
+            move_index = max(0, min(10000, int(payload.get("move_index") or 0)))
+            board = position_board(fen)
+            board.parse_san(expected_move)
+        except (ValueError, TypeError, ValidationError):
+            return JsonResponse({"ok": False, "error": "Posizione, indice o mossa attesa non validi."}, status=400)
+        side_to_train = payload.get("side_to_train", "w")
+        if not isinstance(side_to_train, str) or side_to_train not in {'w', 'b'} or len(fen) > 255:
+            return JsonResponse({"ok": False, "error": "Dati dell'errore non validi."}, status=400)
 
         if not expected_move or not fen:
             return JsonResponse({"ok": False, "error": "Fen e mossa attesa sono obbligatorie."}, status=400)
@@ -749,11 +763,17 @@ def _handle_training_event(request, line, mistake_model):
         return JsonResponse({"ok": True, "occurrence_count": mistake.occurrence_count})
 
     if event == "completed":
-        wrong_attempts = max(0, int(payload.get("wrong_attempts") or 0))
-        correct_moves = max(0, int(payload.get("correct_moves") or 0))
-        total_moves = max(0, int(payload.get("total_moves") or 0))
+        try:
+            wrong_attempts = max(0, min(100000, int(payload.get("wrong_attempts") or 0)))
+            correct_moves = max(0, min(10000, int(payload.get("correct_moves") or 0)))
+            total_moves = max(0, min(10000, int(payload.get("total_moves") or 0)))
+        except (ValueError, TypeError):
+            return JsonResponse({"ok": False, "error": "Contatori non validi."}, status=400)
+        if not correct_moves or not total_moves or correct_moves > total_moves:
+            return JsonResponse({"ok": False, "error": "Sessione non completata."}, status=400)
 
         with transaction.atomic():
+            line = type(line).objects.select_for_update().get(pk=line.pk)
             result = update_review_fields(line, wrong_attempts, correct_moves, total_moves)
             line.save(
                 update_fields=[
@@ -788,7 +808,8 @@ TATTICA_MODES = {"misto", "deboli", "ripasso"}
 
 def _json_body(request):
     try:
-        return json.loads(request.body.decode("utf-8") or "{}")
+        payload = json.loads(request.body.decode("utf-8") or "{}")
+        return payload if isinstance(payload, dict) else None
     except (json.JSONDecodeError, UnicodeDecodeError):
         return None
 
@@ -878,66 +899,88 @@ def tattica_api_next(request):
     return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, effective_mode)})
 
 
+def _attempt_response(attempt, replayed=False):
+    return JsonResponse({
+        "ok": True, "attempt_id": attempt.pk,
+        "rating": attempt.rating_after if attempt.rating_after is not None else tactics.current_rating(),
+        "rating_delta": getattr(attempt, "rating_delta", 0),
+        "puzzle_rating": attempt.puzzle.rating,
+        "due_at": attempt.puzzle.due_at.isoformat() if attempt.puzzle.due_at else None,
+        "assisted": attempt.hint_used or attempt.solution_shown,
+        "replayed": replayed,
+        "themes": [tactics.theme_payload(k) for k in tactics.known_theme_keys(attempt.puzzle)],
+    })
+
+
+def _check_puzzle_trace(puzzle, payload):
+    board = position_board(puzzle.fen)
+    expected = puzzle.moves.split()
+    board.push_uci(expected[0])
+    trace = payload.get("played_moves", [])
+    if not isinstance(trace, list) or len(trace) > 200:
+        raise ValueError("Sequenza di mosse non valida.")
+    for index, uci in enumerate(trace, 1):
+        if not isinstance(uci, str) or index >= len(expected):
+            raise ValueError("Sequenza di mosse non valida.")
+        board.push_uci(uci)
+        if uci != expected[index] and not board.is_checkmate():
+            raise ValueError("La sequenza non corrisponde alla soluzione.")
+    if payload.get("success") is True and not (payload.get("hint_used") is True or payload.get("solution_shown") is True):
+        if not trace or not (len(trace) == len(expected) - 1 or board.is_checkmate()):
+            raise ValueError("Il puzzle non è ancora stato risolto.")
+
+
 @require_POST
 def tattica_api_result(request):
     payload = _json_body(request)
     if payload is None:
         return JsonResponse({"ok": False, "error": "Payload non valido."}, status=400)
-    puzzle = get_object_or_404(Puzzle, pk=payload.get("puzzle_id"))
-
-    success = bool(payload.get("success"))
     try:
-        time_ms = max(0, int(payload.get("time_ms") or 0)) or None
-        move_index = max(0, int(payload.get("move_index") or 0))
-    except (TypeError, ValueError):
-        time_ms, move_index = None, 0
+        token = signing.loads(payload.get("attempt_token", ""), salt='tactic-attempt', max_age=86400)
+        if token['puzzle'] != int(payload.get('puzzle_id')):
+            raise ValueError('Puzzle e tentativo non corrispondono.')
+        time_ms = max(0, min(86400000, int(payload.get("time_ms") or 0))) or None
+        move_index = max(0, min(200, int(payload.get("move_index") or 0)))
+    except (signing.BadSignature, ValueError, TypeError, KeyError):
+        return JsonResponse({"ok": False, "error": "Tentativo non valido o scaduto. Ricarica il puzzle."}, status=400)
 
-    now = timezone.now()
     with transaction.atomic():
+        puzzle = get_object_or_404(Puzzle.objects.select_for_update(), pk=token['puzzle'])
+        previous = PuzzleAttempt.objects.filter(submission_key=token['key']).select_related('puzzle').first()
+        if previous:
+            return _attempt_response(previous, replayed=True)
+        try:
+            _check_puzzle_trace(puzzle, payload)
+        except (ValueError, ValidationError, IndexError):
+            return JsonResponse({"ok": False, "error": "La sequenza di mosse non è una soluzione valida."}, status=400)
+        assisted = payload.get('hint_used') is True or payload.get('solution_shown') is True
+        success = payload.get('success') is True and not assisted
         first_attempt = puzzle.attempt_count == 0
         rating_before = tactics.current_rating()
         rating_after = None
-        if first_attempt:
+        if first_attempt and not assisted:
             rated_count = PuzzleAttempt.objects.filter(rating_after__isnull=False).count()
             rating_after = tactics.updated_rating(rating_before, puzzle.rating, success, rated_count)
-
+        now = timezone.now()
         attempt = PuzzleAttempt.objects.create(
-            puzzle=puzzle,
-            created_at=now,
-            success=success,
-            first_attempt=first_attempt,
-            is_review=puzzle.due_at is not None,
-            solution_shown=bool(payload.get("solution_shown")),
-            hint_used=bool(payload.get("hint_used")),
-            time_ms=time_ms,
-            wrong_move=(payload.get("wrong_move") or "")[:20],
-            expected_move=(payload.get("expected_move") or "")[:20],
-            error_fen=(payload.get("error_fen") or "")[:120],
-            move_index=move_index,
+            submission_key=token['key'], puzzle=puzzle, success=success,
+            first_attempt=first_attempt, is_review=puzzle.due_at is not None,
+            solution_shown=payload.get('solution_shown') is True,
+            hint_used=payload.get('hint_used') is True,
+            time_ms=time_ms, move_index=move_index,
+            wrong_move=str(payload.get('wrong_move') or '')[:20],
+            expected_move=str(payload.get('expected_move') or '')[:20],
+            error_fen=str(payload.get('error_fen') or '')[:120],
             rating_after=rating_after,
         )
-
         puzzle.attempt_count += 1
-        if success:
-            puzzle.success_count += 1
-        else:
-            puzzle.fail_count += 1
+        puzzle.success_count += int(success)
+        puzzle.fail_count += int(not success)
         puzzle.last_attempt_at = now
         tactics.apply_review_schedule(puzzle, success, now)
         puzzle.save()
-
-    rating = rating_after if rating_after is not None else rating_before
-    return JsonResponse(
-        {
-            "ok": True,
-            "attempt_id": attempt.id,
-            "rating": rating,
-            "rating_delta": rating - rating_before,
-            "puzzle_rating": puzzle.rating,
-            "due_at": puzzle.due_at.isoformat() if puzzle.due_at else None,
-            "themes": [tactics.theme_payload(k) for k in tactics.known_theme_keys(puzzle)],
-        }
-    )
+        attempt.rating_delta = (rating_after - rating_before) if rating_after is not None else 0
+        return _attempt_response(attempt)
 
 
 @require_POST
@@ -945,10 +988,14 @@ def tattica_api_guess(request):
     payload = _json_body(request)
     if payload is None:
         return JsonResponse({"ok": False, "error": "Payload non valido."}, status=400)
-    attempt = get_object_or_404(PuzzleAttempt.objects.select_related("puzzle"), pk=payload.get("attempt_id"))
+    try:
+        attempt_id = int(payload.get('attempt_id'))
+    except (ValueError, TypeError):
+        return JsonResponse({'ok': False, 'error': 'Tentativo non valido.'}, status=400)
+    attempt = get_object_or_404(PuzzleAttempt.objects.select_related("puzzle"), pk=attempt_id)
     guess = payload.get("guess") or ""
     target = payload.get("target") or ""
-    if guess not in tactics.THEMES or target not in tactics.THEMES:
+    if not isinstance(guess, str) or guess not in tactics.THEMES or target != tactics.quiz_options(attempt.puzzle)[0]:
         return JsonResponse({"ok": False, "error": "Tema sconosciuto."}, status=400)
 
     correct = guess in tactics.theme_keys(attempt.puzzle)
@@ -965,7 +1012,7 @@ def tattica_scarica(request):
     if payload is None:
         return JsonResponse({"ok": False, "error": "Payload non valido."}, status=400)
     theme = payload.get("tema")
-    if theme not in tactics.THEMES:
+    if not isinstance(theme, str) or theme not in tactics.THEMES:
         return JsonResponse({"ok": False, "error": "Tema sconosciuto."}, status=400)
     difficulty = payload.get("difficulty")
     if difficulty not in tactics.DIFFICULTIES:

@@ -2,34 +2,30 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261129">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allenamento - {{ line.root.nome }} - Linea {{ line.numero }}</title>
 <script>(function(){ if(localStorage.getItem('darkMode')!=='0') document.documentElement.classList.add('dark'); })();</script>
 
-<link rel="icon" type="image/png" href="{% static 'repertoire/img/header_logo.png' %}">
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
     margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #e5edf5;
+    font-family: var(--font-family);
+    color: var(--text);
     min-height: 100dvh;
     overflow: hidden;
     background:
-      radial-gradient(circle at top left, rgba(47,111,94,0.14), transparent 28%),
-      radial-gradient(circle at top right, rgba(61,120,180,0.12), transparent 24%),
-      linear-gradient(180deg, #0f141a 0%, #141b22 100%);
+      var(--bg);
   }
 
   html:not(.dark) body {
-    color: #1f2937;
+    color: var(--text);
     background:
-      radial-gradient(circle at top left, rgba(47,111,94,0.12), transparent 28%),
-      radial-gradient(circle at top right, rgba(61,120,180,0.10), transparent 24%),
-      linear-gradient(180deg, #eef2f6 0%, #e4e9ee 100%);
+      var(--bg);
   }
 
   .ui-icon {
@@ -48,32 +44,32 @@
 
   .header-bar {
     padding: 12px 16px;
-    border-radius: 18px;
-    background: rgba(24,33,43,0.92);
-    border: 1px solid rgba(148,163,184,0.14);
-    box-shadow: 0 14px 34px rgba(0,0,0,0.16);
-    backdrop-filter: blur(14px);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    backdrop-filter: none;
   }
 
   html:not(.dark) .header-bar {
-    background: rgba(255,255,255,0.9);
+    background: var(--bg-card);
   }
 
   .breadcrumb-header a {
     text-decoration: none;
-    color: #a5d6a7;
+    color: var(--accent);
     font-weight: 700;
   }
 
-  .breadcrumb-header a:hover { color: #81c784; }
+  .breadcrumb-header a:hover { color: var(--accent); }
   .breadcrumb-header span { color: inherit; }
 
   #darkToggle {
     background: none;
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid var(--border);
     cursor: pointer;
     padding: 7px;
-    border-radius: 10px;
+    border-radius: var(--radius);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -81,7 +77,7 @@
   }
 
   html:not(.dark) #darkToggle {
-    border-color: rgba(15,23,42,0.12);
+    border-color: var(--border);
   }
 
   .container {
@@ -93,21 +89,21 @@
 
   .panel {
     min-height: 0;
-    border-radius: 22px;
-    border: 1px solid rgba(148,163,184,0.14);
-    box-shadow: 0 18px 38px rgba(0,0,0,0.14);
-    backdrop-filter: blur(14px);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    backdrop-filter: none;
   }
 
   .board-stage {
     padding: 18px;
-    background: rgba(15,20,26,0.82);
+    background: var(--bg-card);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
   }
 
   html:not(.dark) .board-stage {
-    background: rgba(255,255,255,0.8);
+    background: var(--bg-card);
   }
 
   .board-stage-label {
@@ -119,9 +115,9 @@
     font-weight: 800;
     letter-spacing: 0.35px;
     text-transform: uppercase;
-    color: #8fd4a3;
-    border: 1px solid rgba(143,212,163,0.28);
-    background: rgba(143,212,163,0.08);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
     margin-bottom: 10px;
   }
 
@@ -129,10 +125,10 @@
     margin: 0 0 6px;
     font-size: 28px;
     line-height: 1.04;
-    color: #f8fafc;
+    color: var(--text);
   }
 
-  html:not(.dark) .board-stage-title { color: #18212b; }
+  html:not(.dark) .board-stage-title { color: var(--text); }
 
   .board-stage-body {
     min-height: 0;
@@ -153,9 +149,9 @@
 
   #board {
     margin: 0;
-    border: 5px solid #2c3e50;
-    border-radius: 14px;
-    box-shadow: 0 16px 36px rgba(0,0,0,0.24);
+    border: 5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--board-shadow);
   }
 
   .white-1e1d7 { background-color:#eeeed2; }
@@ -258,28 +254,28 @@
 
   .sidebar {
     padding: 14px;
-    background: rgba(15,20,26,0.84);
+    background: var(--bg-card);
     display: grid;
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;
     gap: 12px;
   }
 
   html:not(.dark) .sidebar {
-    background: rgba(255,255,255,0.84);
+    background: var(--bg-card);
   }
 
   .nav-arrows,
   .progress-panel,
   .moves-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(148,163,184,0.14);
-    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
   }
 
   html:not(.dark) .nav-arrows,
   html:not(.dark) .progress-panel,
   html:not(.dark) .moves-card {
-    background: rgba(148,163,184,0.08);
+    background: var(--surface-alt);
   }
 
   .nav-arrows {
@@ -309,7 +305,7 @@
     transition: transform .18s ease, color .18s ease;
   }
 
-  .arrow:hover { color: #8fc7ff; transform: scale(1.06); }
+  .arrow:hover { color: var(--accent); transform: scale(1.06); }
   .arrow.disabled { opacity: 0.3; cursor: default; transform: none; }
   .arrow .ui-icon { width: 28px; height: 28px; }
 
@@ -340,80 +336,80 @@
     font-size: 14px;
     font-weight: 700;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 10px 14px;
     cursor: pointer;
     transition: all .2s ease;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: none;
   }
 
   .btn.primary {
     background: transparent;
-    color: #8fc7ff;
-    border: 1px solid rgba(143,199,255,0.42);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
   }
 
   .btn.primary:hover {
-    background: rgba(143,199,255,0.08);
-    color: #dcedff;
-    border-color: rgba(143,199,255,0.72);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
   }
 
   #nextLineBtn.ready {
-    background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(96,165,250,0.98));
-    color: #f8fbff;
-    border-color: rgba(191,219,254,0.95);
-    box-shadow: 0 0 0 1px rgba(191,219,254,0.18), 0 16px 30px rgba(37,99,235,0.34);
-    animation: next-line-pulse 1.6s ease-in-out infinite;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--accent-border);
+    box-shadow: none;
+    animation: none;
   }
 
   #nextLineBtn.ready:hover {
-    background: linear-gradient(135deg, rgba(37,99,235,1), rgba(96,165,250,1));
-    color: #ffffff;
-    border-color: rgba(219,234,254,1);
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--border);
     transform: translateY(-1px);
   }
 
   html:not(.dark) #nextLineBtn.ready {
-    background: linear-gradient(135deg, #2563eb, #60a5fa);
-    color: #ffffff;
-    border-color: rgba(191,219,254,1);
-    box-shadow: 0 0 0 1px rgba(59,130,246,0.12), 0 14px 28px rgba(59,130,246,0.24);
+    background: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--accent-border);
+    box-shadow: none;
   }
 
   @keyframes next-line-pulse {
     0%, 100% {
-      box-shadow: 0 0 0 1px rgba(191,219,254,0.18), 0 16px 30px rgba(37,99,235,0.34);
+      box-shadow: none;
     }
     50% {
-      box-shadow: 0 0 0 4px rgba(96,165,250,0.18), 0 18px 34px rgba(37,99,235,0.42);
+      box-shadow: none;
     }
   }
 
   .btn.success {
     background: transparent;
-    color: #8fd4a3;
-    border: 1px solid rgba(143,212,163,0.42);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
   }
 
   .btn.success:hover {
-    background: rgba(143,212,163,0.08);
-    color: #d7f7e1;
-    border-color: rgba(143,212,163,0.7);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
   }
 
   .btn.light {
-    background: rgba(148,163,184,0.12);
-    color: #e2e8f0;
-    border: 1px solid rgba(148,163,184,0.18);
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
   }
 
   html:not(.dark) .btn.light {
-    background: rgba(255,255,255,0.72);
-    color: #334155;
+    background: var(--bg-card);
+    color: var(--text);
   }
 
-  .btn.light:hover { background: rgba(148,163,184,0.18); }
+  .btn.light:hover { background: var(--surface-alt); }
 
   .progress-panel {
     width: 100%;
@@ -438,36 +434,36 @@
   .progress-panel-meta,
   .progress-session {
     font-size:13px;
-    color:#9ca3af;
+    color:var(--text-muted);
   }
 
   html:not(.dark) .progress-panel-meta,
-  html:not(.dark) .progress-session { color:#64748b; }
+  html:not(.dark) .progress-session { color:var(--text-muted); }
 
   .progress-panel-percent {
     font-size:24px;
     font-weight:800;
-    color:#9fe3bd;
+    color:var(--accent);
     line-height:1;
   }
 
-  html:not(.dark) .progress-panel-percent { color:#2f6f5e; }
+  html:not(.dark) .progress-panel-percent { color:var(--accent); }
 
   .progress-track {
     width: 100%;
     height: 10px;
     border-radius: 999px;
     overflow: hidden;
-    background: rgba(148,163,184,0.18);
-    border: 1px solid rgba(148,163,184,0.14);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
   }
 
   .progress-fill {
     width: 0%;
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #2f6f5e 0%, #61c48b 100%);
-    box-shadow: 0 0 18px rgba(97,196,139,0.25);
+    background: var(--accent);
+    box-shadow: none;
     transition: width .25s ease;
   }
 
@@ -493,32 +489,32 @@
     border-radius:999px;
     font-size:12px;
     font-weight:700;
-    color:#cbd5e1;
-    background:rgba(148,163,184,0.14);
-    border:1px solid rgba(148,163,184,0.2);
+    color:var(--text-muted);
+    background:var(--surface-alt);
+    border:1px solid var(--border);
   }
 
   html:not(.dark) .progress-pill {
-    color:#51606f;
-    background:rgba(148,163,184,0.08);
+    color:var(--text-muted);
+    background:var(--surface-alt);
   }
 
   #feedback {
     margin-top: 12px;
     padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(15,20,26,0.24);
-    border: 1px solid rgba(148,163,184,0.12);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     font-size:14px;
     font-weight:700;
     min-height: 20px;
     line-height: 1.4;
   }
 
-  html:not(.dark) #feedback { background: rgba(255,255,255,0.62); }
+  html:not(.dark) #feedback { background: var(--bg-card); }
 
-  .correct { color:#2e7d32; }
-  .wrong   { color:#c62828; }
+  .correct { color:var(--accent); }
+  .wrong   { color:var(--danger); }
 
   .moves-card {
     min-height: 0;
@@ -545,13 +541,13 @@
     min-height: 0;
     flex: 1;
     overflow-y: auto;
-    border-radius: 14px;
-    background: rgba(15,20,26,0.28);
-    border: 1px solid rgba(148,163,184,0.12);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
   }
 
   html:not(.dark) .moves-scroll {
-    background: rgba(255,255,255,0.62);
+    background: var(--bg-card);
   }
 
   .movelist {
@@ -569,7 +565,7 @@
   }
 
   .movelist + .movelist {
-    border-left: 1px solid rgba(148,163,184,0.12);
+    border-left: 1px solid var(--border);
   }
 
   .movelist-label {
@@ -579,16 +575,16 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #94a3b8;
+    color: var(--text-muted);
     margin-bottom: 6px;
     padding-bottom: 6px;
-    background: rgba(15,20,26,0.78);
-    backdrop-filter: blur(8px);
+    background: var(--bg-card);
+    backdrop-filter: none;
     z-index: 1;
   }
 
   html:not(.dark) .movelist-label {
-    background: rgba(255,255,255,0.9);
+    background: var(--bg-card);
   }
 
   .move-chip {
@@ -596,18 +592,18 @@
     align-items: baseline;
     gap: 4px;
     padding: 4px 8px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-family: 'Segoe UI', monospace;
   }
 
-  .move-chip.mine { background: rgba(67,160,71,0.13); }
-  .move-chip.opponent { background: rgba(25,118,210,0.11); }
+  .move-chip.mine { background: var(--accent-soft); }
+  .move-chip.opponent { background: var(--info-soft); }
   .move-num { font-size: 11px; opacity: 0.55; min-width: 16px; flex-shrink: 0; }
   .move-san { font-size: 14px; font-weight: 700; color: inherit; }
-  .mine .move-san { color: #81c784; }
-  .opponent .move-san { color: #90caf9; }
-  html:not(.dark) .mine .move-san { color: #2e7d32; }
-  html:not(.dark) .opponent .move-san { color: #1565c0; }
+  .mine .move-san { color: var(--accent); }
+  .opponent .move-san { color: var(--info); }
+  html:not(.dark) .mine .move-san { color: var(--accent); }
+  html:not(.dark) .opponent .move-san { color: var(--info); }
 
   @media (max-width: 980px) {
     body { overflow: auto; }
@@ -628,12 +624,15 @@
     .nav-label { order: -1; width: 100%; }
   }
 </style>
+{% include "repertoire/includes/shell_head.html" %}
 </head>
-<body class="training-page">
+<body class="training-page suite-layout suite-focus suite-training">
 {% include "repertoire/includes/icon_sprite.html" %}
+{% include "repertoire/includes/navigation.html" %}
+<main class="suite-focus-content" id="mainContent" tabindex="-1">
 
 <div class="page-shell">
-  <header class="header-bar">
+  <div class="context-toolbar">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <div class="breadcrumb-header">
         <a href="{% url 'opening_list' %}">ChessRepertoire</a> &gt;
@@ -641,9 +640,8 @@
         <span>Allenamento - Linea {{ line.numero }}</span>
         <p id="comp-count" style="margin:2px 0 0;font-size:13px;opacity:0.8;">Completata {{ line.completamenti }} volte</p>
       </div>
-      <button id="darkToggle" title="Cambia tema" aria-label="Cambia tema"></button>
-    </div>
-  </header>
+          </div>
+  </div>
 
   <div class="container">
     <section class="panel board-stage">
@@ -655,7 +653,7 @@
       <div id="boardStage" class="board-stage-body" style="gap: 12px;">
         <div class="eval-bar-wrapper" id="evalBar">
           <div class="eval-bar-fill" id="evalFill"></div>
-          <span class="eval-score" id="evalScore">0.0</span>
+          <span class="eval-score" id="evalScore">…</span>
         </div>
         <div id="boardShell" class="board-shell">
           <div id="board"></div>
@@ -712,6 +710,15 @@
           <span class="progress-pill">Errori storici: <strong id="lineMistakes" style="margin-left:6px;">{{ line.mistakes }}</strong></span>
         </div>
         <div id="feedback"></div>
+        <p id="trainingSaveStatus" class="ta-muted" role="status"></p>
+        <button id="retryTrainingBtn" type="button" class="btn light" hidden>Riprova salvataggio</button>
+      <details class="engine-analysis">
+        <summary>Analisi del motore</summary>
+        <button id="flipAnalysisBoard" class="btn light" type="button">Ruota scacchiera</button>
+        <p id="engineStatus" role="status">Avvio di Stockfish…</p>
+        <p id="engineLine"></p>
+      </details>
+
       </div>
 
       <div class="moves-card">
@@ -744,6 +751,10 @@
 <script src="{% static 'vendor/chessjs/chess.min.js' %}"></script>
 <script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script>
 
+<script src="{% static 'repertoire/js/training-save.js' %}?v=20261129"></script>
+<script src="{% static 'repertoire/js/promotion.js' %}?v=20261129"></script>
+<script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script>
+<script src="{% static 'repertoire/js/training-engine.js' %}?v=20261130-sf19"></script>
 <script>
 (function () {
   const PIECE_BASE = "{% static 'vendor/chessboardjs/img/' %}";
@@ -784,59 +795,8 @@
   let sessionCorrectMoves = 0;
   let completionSent = false;
 
-  const evalFill = document.getElementById('evalFill');
-  const evalScoreText = document.getElementById('evalScore');
-  let sfWorker = null;
-
-  try {
-    sfWorker = new Worker("{% static 'vendor/stockfish/stockfish.js' %}");
-    sfWorker.onmessage = function(e) {
-      const msg = e.data;
-      if (msg.startsWith('info depth') && msg.includes('score cp')) {
-        const match = msg.match(/score cp (-?\d+)/);
-        if (match) {
-          const cp = parseInt(match[1], 10);
-          updateEvalUI(cp / 100);
-        }
-      } else if (msg.startsWith('info depth') && msg.includes('score mate')) {
-        const match = msg.match(/score mate (-?\d+)/);
-        if (match) {
-          const mate = parseInt(match[1], 10);
-          updateEvalUIMate(mate);
-        }
-      }
-    };
-    sfWorker.postMessage('uci');
-  } catch (err) {
-    console.warn('Stockfish non supportato o non trovato.', err);
-  }
-
-  function updateEvalUI(score) {
-    const turn = game.turn();
-    const absoluteScore = turn === 'w' ? score : -score;
-    const pct = 50 + (2 / Math.PI) * Math.atan(absoluteScore / 4) * 50;
-    if (evalFill) evalFill.style.height = pct + '%';
-    if (evalScoreText) evalScoreText.textContent = absoluteScore > 0 ? '+' + absoluteScore.toFixed(1) : absoluteScore.toFixed(1);
-  }
-
-  function updateEvalUIMate(mate) {
-    const turn = game.turn();
-    const absoluteMate = turn === 'w' ? mate : -mate;
-    if (absoluteMate > 0) {
-      if (evalFill) evalFill.style.height = '100%';
-      if (evalScoreText) evalScoreText.textContent = 'M' + absoluteMate;
-    } else {
-      if (evalFill) evalFill.style.height = '0%';
-      if (evalScoreText) evalScoreText.textContent = '-M' + Math.abs(absoluteMate);
-    }
-  }
-
-  function evaluateCurrentPosition() {
-    if (sfWorker) {
-      sfWorker.postMessage('position fen ' + game.fen());
-      sfWorker.postMessage('go depth 12');
-    }
-  }
+  const engine = createTrainingEngine("{% static 'vendor/stockfish/stockfish-19-single.js' %}");
+  function evaluateCurrentPosition() { engine.analyse(game.fen()); }
 
   function getCookie(name) {
     const value = `; ${document.cookie}`;
@@ -845,26 +805,8 @@
     return '';
   }
 
-  async function postTrainingEvent(payload) {
-    try {
-      const response = await fetch(trainingEventUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRFToken': getCookie('csrftoken'),
-        },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) {
-        console.warn('Training event non salvato', await response.text());
-        return null;
-      }
-      return await response.json();
-    } catch (error) {
-      console.warn('Errore durante il salvataggio del training', error);
-      return null;
-    }
-  }
+  const trainingSaver = new TrainingSave({ url: trainingEventUrl, csrfToken: getCookie('csrftoken') });
+  function postTrainingEvent(payload) { return trainingSaver.send(payload); }
 
   function rememberTrainingSession() {
     try {
@@ -901,10 +843,14 @@
     const stageRect = boardStageEl.getBoundingClientRect();
     const fallbackWidth = Math.min(560, window.innerWidth - 32);
     if (!stageRect.width || !stageRect.height) return fallbackWidth;
-    if (window.innerWidth <= 980) {
-      return Math.max(260, Math.min(560, Math.floor(stageRect.width)));
-    }
-    return Math.max(300, Math.floor(Math.min(stageRect.width, stageRect.height)));
+    const stageStyle = getComputedStyle(boardStageEl);
+    const horizontalPadding = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
+    const verticalPadding = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
+    const evalWidth = document.getElementById('evalBar').getBoundingClientRect().width;
+    const gap = parseFloat(stageStyle.columnGap) || 0;
+    const availableWidth = stageRect.width - horizontalPadding - evalWidth - gap;
+    const availableHeight = window.innerWidth <= 980 ? 560 : stageRect.height - verticalPadding;
+    return Math.max(160, Math.floor(Math.min(availableWidth, availableHeight)));
   }
 
   const board = Chessboard('board', {
@@ -932,6 +878,10 @@
   window.addEventListener('resize', resizeBoard);
   window.addEventListener('orientationchange', resizeBoard);
   resizeBoard();
+
+  document.getElementById('flipAnalysisBoard').addEventListener('click', () => {
+    hideHintArrow(); board.flip(); paintSelectedMoves();
+  });
 
   setSide(initialSide);
   document.getElementById('asWhite').onclick = () => setSide('w');
@@ -1070,13 +1020,19 @@
     clearHighlights();
   }
 
-  function processMove(source, target) {
+  function processMove(source, target, promotion) {
+    if (lineaCompletata || game.turn() !== sideToTrain) return false;
+    const pawn = game.get(source);
+    if (pawn && pawn.type === 'p' && ['1', '8'].includes(target[1]) && !promotion) {
+      ChessPromotion.choose().then(choice => { if (choice) processMove(source, target, choice); });
+      return false;
+    }
     const currentFen = game.fen();
-    const mv = game.move({ from: source, to: target, promotion: 'q' });
+    const mv = game.move({ from: source, to: target, promotion: promotion || 'q' });
     if (!mv) return false;
 
     const expected = movesSAN[idx] || null;
-    if (!expected || mv.san !== expected) {
+    if (!expected || mv.san.replace(/[+#!?]/g, '') !== expected.replace(/[+#!?]/g, '')) {
       game.undo();
       sessionWrongAttempts += 1;
       updateProgress();
@@ -1262,5 +1218,6 @@
 })();
 </script>
 
+</main>
 </body>
 </html>

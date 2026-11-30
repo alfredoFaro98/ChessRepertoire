@@ -5,16 +5,16 @@
 {% block content %}
 <style>
   body {
-    background: #f5f5f5;
-    font-family: 'Roboto', sans-serif;
+    background: var(--bg);
+    font-family: var(--font-family);
   }
 
   .container {
     max-width: 900px;
     margin: 40px auto;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: none;
     padding: 30px 40px;
   }
 
@@ -22,19 +22,19 @@
     text-align: center;
     margin-bottom: 10px;
     font-weight: 700;
-    color: #2c3e50;
+    color: var(--text);
   }
 
   .section {
     margin-top: 30px;
     padding: 20px;
-    border-left: 6px solid #2ecc71;
+    border-left: 6px solid var(--accent-border);
     border-radius: 6px;
-    background: #f9f9f9;
+    background: var(--surface-alt);
   }
 
   .section h2 {
-    color: #27ae60;
+    color: var(--accent);
     font-size: 20px;
     margin-bottom: 10px;
   }
@@ -42,31 +42,31 @@
   .question {
     margin-bottom: 10px;
     font-weight: 500;
-    color: #333;
+    color: var(--text);
   }
 
   .explain {
     font-size: 14px;
-    color: #555;
+    color: var(--text-muted);
     margin-left: 15px;
   }
 
-  .tactical { border-left-color: #e74c3c; }
-  .gm { border-left-color: #3498db; }
+  .tactical { border-left-color: var(--danger); }
+  .gm { border-left-color: var(--accent-border); }
 
   .note {
     margin-top: 20px;
     font-style: italic;
     font-size: 14px;
     text-align: center;
-    color: #666;
+    color: var(--text-muted);
   }
 </style>
 
 <div class="container">
-  <div class="section" style="border-left-color:#12f330;">
+  <div class="section" style="border-left-color:var(--accent-border);">
     <h2>Domande che devo farmi</h2>
-    <ul style="margin-left:20px; color:#333; line-height:1.6;">
+    <ul style="margin-left:20px; color:var(--text); line-height:1.6;">
       <li>Puo farmi scacco?</li>
       <li>Puo farmi una forchetta se muovo cosi?</li>
       <li>Puo farmi un sovraccarico se muovo cosi?</li>
@@ -75,9 +75,9 @@
     </ul>
   </div>
 
-  <div class="section" style="border-left-color:#f39c12;">
+  <div class="section" style="border-left-color:var(--warning);">
     <h2>Errori che faccio piu spesso</h2>
-    <ul style="margin-left:20px; color:#333; line-height:1.6;">
+    <ul style="margin-left:20px; color:var(--text); line-height:1.6;">
       <li>Non controllo le <b>forchette</b> quando muovo</li>
       <li>Non ho <b>attivato</b> il pezzo giusto</li>
       <li>Non do scacco quando posso</li>
@@ -92,7 +92,7 @@
   </div>
 
   <h1>Domande di Analisi Scacchistica</h1>
-  <p style="text-align:center;color:#555;">Checklist mentale per analizzare qualunque posizione: strategia, tattica e gestione del tempo.</p>
+  <p style="text-align:center;color:var(--text-muted);">Checklist mentale per analizzare qualunque posizione: strategia, tattica e gestione del tempo.</p>
 
   <div class="section">
     <h2>Le 4 Domande di Kramnik</h2>

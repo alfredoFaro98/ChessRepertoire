@@ -1,0 +1,3 @@
+# Preserve upstream engine assets byte-for-byte, including on Windows.
+repertoire/static/vendor/stockfish/stockfish-19-single.js -text
+repertoire/static/vendor/stockfish/stockfish-19-single.wasm binary

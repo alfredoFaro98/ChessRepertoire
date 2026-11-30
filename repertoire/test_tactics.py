@@ -98,6 +98,11 @@ class QuizAndScheduleTests(TestCase):
 
 class TacticsApiTests(TestCase):
     def post(self, name, payload):
+        if name == 'tattica_api_result':
+            puzzle = Puzzle.objects.get(pk=payload['puzzle_id'])
+            payload.setdefault('attempt_token', tactics.serialize_puzzle(puzzle, 'misto')['attempt_token'])
+            if payload.get('success'):
+                payload.setdefault('played_moves', puzzle.moves.split()[1:])
         return self.client.post(reverse(name), data=json.dumps(payload), content_type="application/json")
 
     def test_next_returns_unseen_puzzle_for_theme(self):
@@ -205,3 +210,20 @@ class ImportCommandTests(TestCase):
         finally:
             os.remove(path)
         self.assertEqual(sorted(Puzzle.objects.values_list("lichess_id", flat=True)), ["a1", "a5"])
+
+    def test_csv_import_batches_and_skips_duplicate_ids(self):
+        make_puzzle("existing", rating=1700)
+        header = "PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags"
+        fen = "8/8/8/8/8/8/8/K6k w - - 0 1"
+        ids = ["existing"] + [f"batch{i}" for i in range(125)] + ["batch0"]
+        rows = [header] + [
+            f"{key},{fen},a1a2 h1h2,1400,80,95,1000,fork short,https://lichess.org/x,"
+            for key in ids
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "puzzles.csv")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("\n".join(rows) + "\n")
+            call_command("import_puzzles", csv=path, themes="fork", per_theme=200, stdout=StringIO())
+        self.assertEqual(Puzzle.objects.count(), 126)
+        self.assertEqual(Puzzle.objects.get(lichess_id="existing").rating, 1700)

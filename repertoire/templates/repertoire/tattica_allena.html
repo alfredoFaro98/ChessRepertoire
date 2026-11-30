@@ -8,7 +8,7 @@
   .ta-layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 18px; align-items: start; }
   .ta-board-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   #boardWrap { width: 100%; max-width: 640px; }
-  #board { border-radius: 10px; overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,0.22); }
+  #board { border-radius: var(--radius); overflow: hidden; box-shadow: var(--board-shadow); }
   .white-1e1d7 { background-color: #eeeed2; }
   .black-3c85d { background-color: #769656; }
   #board .square-55d63 { position: relative; }
@@ -23,16 +23,16 @@
   .ta-board-meta { width: 100%; max-width: 640px; display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
 
   .ta-side { display: flex; flex-direction: column; gap: 12px; }
-  .ta-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+  .ta-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
   .ta-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .ta-chip {
     font-size: 13px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
     border: 1px solid var(--border); color: var(--text); text-decoration: none;
   }
-  .ta-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  html.dark .ta-chip.active { color: #0f141a; }
+  .ta-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
+  html.dark .ta-chip.active { color: var(--accent-foreground); }
   .ta-filters select {
-    margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 10px;
+    margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: var(--radius);
     border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 14px;
   }
 
@@ -41,34 +41,34 @@
   .ta-dot.w { background: #f8fafc; }
   .ta-dot.b { background: #111827; }
   #feedback { margin-top: 8px; min-height: 22px; font-size: 14px; line-height: 1.45; }
-  #feedback.ok { color: #22c55e; }
-  #feedback.bad { color: #ef4444; }
+  #feedback.ok { color: var(--accent); }
+  #feedback.bad { color: var(--danger); }
   .ta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .ta-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface-alt); }
-  .ta-pill .delta.up { color: #22c55e; }
-  .ta-pill .delta.down { color: #ef4444; }
+  .ta-pill .delta.up { color: var(--accent); }
+  .ta-pill .delta.down { color: var(--danger); }
 
   .ta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .ta-btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px;
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: var(--radius);
     border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
-    font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer; font-family: var(--font-family);
   }
   .ta-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .ta-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  html.dark .ta-btn.primary { color: #0f141a; }
+  .ta-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
+  html.dark .ta-btn.primary { color: var(--accent-foreground); }
   .ta-btn[hidden] { display: none; }
   .ta-btn:disabled { opacity: .45; cursor: default; }
 
   .ta-quiz h3, .ta-themes h3 { margin: 0 0 10px; font-size: 15px; }
   .ta-quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .ta-quiz-grid button {
-    padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-alt);
-    color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; min-height: 44px;
+    padding: 10px 8px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font-family); min-height: 44px;
   }
   .ta-quiz-grid button:hover:not(:disabled) { border-color: var(--accent); }
-  .ta-quiz-grid button.correct { background: rgba(34,197,94,0.18); border-color: #22c55e; }
-  .ta-quiz-grid button.wrong { background: rgba(239,68,68,0.18); border-color: #ef4444; }
+  .ta-quiz-grid button.correct { background: var(--accent-soft); border-color: var(--accent-border); }
+  .ta-quiz-grid button.wrong { background: var(--danger-soft); border-color: var(--danger); }
   .ta-quiz-grid button:disabled { cursor: default; }
   .ta-skip { margin-top: 8px; background: none; border: 0; color: var(--text-muted); cursor: pointer; font-size: 13px; padding: 0; }
   #quizResult { margin-top: 8px; font-size: 14px; font-weight: 700; }
@@ -128,6 +128,8 @@
         <button class="ta-btn primary" id="nextBtn" type="button" hidden>
           <span>Prossimo</span><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
         </button>
+        <p id="saveStatus" class="ta-muted" role="status"></p>
+        <button class="ta-btn" id="retrySaveBtn" type="button" hidden>Riprova il salvataggio</button>
       </div>
 
       <div class="ta-card ta-quiz" id="quizCard" hidden>
@@ -147,6 +149,19 @@
         <p id="emptyMsg"></p>
         <a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Tattica</a>
       </div>
+
+      <div class="ta-card" id="analysisCard" hidden>
+        <h3>Capire la combinazione</h3>
+        <div class="ta-actions">
+          <button class="ta-btn" id="flipAnalysisBoard" type="button">Ruota scacchiera</button>
+          <button class="ta-btn" id="analyseStartBtn" type="button">Analizza posizione iniziale</button>
+          <button class="ta-btn" id="analyseErrorBtn" type="button" hidden>Analizza il mio errore</button>
+        </div>
+        <p id="analysisStatus" role="status">Analisi disponibile a puzzle concluso.</p>
+        <strong id="analysisScore"></strong>
+        <p id="analysisLine"></p>
+        <p class="ta-muted">Valutazione dal punto di vista del Bianco.</p>
+      </div>
     </aside>
   </div>
 </div>
@@ -154,6 +169,8 @@
 <script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script>
 <script src="{% static 'vendor/chessjs/chess.min.js' %}"></script>
 <script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script>
+<script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script>
+<script src="{% static 'repertoire/js/promotion.js' %}?v=20261129"></script>
 <script>
 (function () {
   const PIECE_BASE = "{% static 'vendor/chessboardjs/img/' %}";
@@ -177,6 +194,7 @@
   let failed = false, finished = false, hintUsed = false, busy = false;
   let startTime = 0;
   let resultPromise = null, resultData = null;
+  let savePayload = null, wrongPosition = null, analysisEngine = null, reviewShown = false;
   let selected = null;
   const seen = [];
   const session = { done: 0, solved: 0, streak: 0 };
@@ -204,6 +222,9 @@
     markLastMove(lastMoveSquares);
   }
   window.addEventListener('resize', sizeBoard);
+  $('flipAnalysisBoard').addEventListener('click', () => {
+    clearSelection(); board.flip(); markLastMove(lastMoveSquares);
+  });
 
   function sq(square) { return document.querySelector('#board .square-' + square); }
   function clearClass(cls) { document.querySelectorAll('#board .' + cls).forEach(el => el.classList.remove(cls)); }
@@ -291,15 +312,19 @@
     return m;
   }
 
-  function tryUserMove(from, to) {
+  function tryUserMove(from, to, promotion) {
     if (!canMove()) return false;
+    const pawn = game.get(from);
+    if (pawn && pawn.type === 'p' && ['1', '8'].includes(to[1]) && !promotion) {
+      ChessPromotion.choose().then(choice => { if (choice) tryUserMove(from, to, choice); });
+      return false;
+    }
     const expected = puzzle.moves[idx];
-    const promo = expected && expected.slice(0, 4) === from + to && expected.length > 4 ? expected[4] : 'q';
     const fenBefore = game.fen();
-    const mv = game.move({ from: from, to: to, promotion: promo });
+    const mv = game.move({ from: from, to: to, promotion: promotion || 'q' });
     if (!mv) return false;
 
-    const uci = mv.from + mv.to + (mv.promotion && expected.length > 4 ? mv.promotion : '');
+    const uci = mv.from + mv.to + (mv.promotion || '');
     if (uci === expected || game.in_checkmate()) {
       idx++;
       clearClass('hint-from');
@@ -321,6 +346,7 @@
     }
 
     // mossa sbagliata
+    if (!wrongPosition) wrongPosition = game.fen();
     game.undo();
     setTimeout(() => board.position(game.fen(), false), 0);
     flashWrong(to);
@@ -334,18 +360,26 @@
 
   function sendResult(success, extra) {
     if (resultPromise) return resultPromise;
-    const payload = Object.assign({
+    if (!savePayload) savePayload = Object.assign({
       puzzle_id: puzzle.id,
+      attempt_token: puzzle.attempt_token,
       success: success,
+      played_moves: game.history({ verbose: true }).slice(1).map(m => m.from + m.to + (m.promotion || '')),
       time_ms: Date.now() - startTime,
       move_index: idx,
       hint_used: hintUsed,
     }, extra || {});
+    $('saveStatus').textContent = 'Salvataggio…';
+    $('retrySaveBtn').hidden = true;
     resultPromise = fetch(URL_RESULT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
-      body: JSON.stringify(payload),
-    }).then(r => r.json()).then(data => {
+      body: JSON.stringify(savePayload),
+    }).then(async r => {
+      const data = await r.json();
+      if (!r.ok || !data.ok) throw new Error(data.error || 'Salvataggio non riuscito');
+      return data;
+    }).then(data => {
       resultData = data;
       if (data && data.ok) {
         $('userRating').textContent = data.rating;
@@ -353,9 +387,18 @@
         const deltaEl = $('ratingDelta');
         deltaEl.textContent = d ? (d > 0 ? `+${d}` : `${d}`) : '';
         deltaEl.className = 'delta ' + (d > 0 ? 'up' : 'down');
+        $('saveStatus').textContent = data.assisted ? 'Tentativo con aiuto salvato · rating invariato.' : 'Tentativo salvato.';
+        nextBtn.disabled = false;
+        if (finished) showReview();
       }
       return data;
-    }).catch(err => { console.warn('Risultato non salvato', err); return null; });
+    }).catch(err => {
+      $('saveStatus').textContent = 'Risultato non salvato: ' + err.message;
+      $('retrySaveBtn').hidden = false;
+      nextBtn.disabled = true;
+      resultPromise = null;
+      return null;
+    });
     return resultPromise;
   }
 
@@ -365,6 +408,7 @@
     hintBtn.disabled = true;
     solutionBtn.disabled = true;
     nextBtn.hidden = false;
+    nextBtn.disabled = !(resultData && resultData.ok);
     $('puzzleRating').textContent = puzzle.rating;
     session.done++;
     if (outcome === 'solved') {
@@ -384,10 +428,41 @@
     }
     $('streak').textContent = session.streak;
     $('sessionMeta').textContent = `Sessione: ${session.solved}/${session.done}`;
-    resultPromise.then(() => {
-      if (puzzle.quiz_options.length && !THEME) showQuiz(); else showThemes();
-    });
+    $('analysisCard').hidden = false;
+    $('analyseErrorBtn').hidden = !wrongPosition;
+    if (!resultPromise) sendResult(false);
+    if (resultData && resultData.ok) showReview();
     nextBtn.focus();
+  }
+
+  function showReview() {
+    if (reviewShown) return;
+    reviewShown = true;
+    if (puzzle.quiz_options.length && !THEME) showQuiz(); else showThemes();
+  }
+
+  function analysePosition(fen) {
+    if (!finished || !puzzle) return;
+    if (!analysisEngine) analysisEngine = new ChessEngine({
+      workerUrl: "{% static 'vendor/stockfish/stockfish-19-single.js' %}",
+      onState(state) {
+        const labels = { loading: 'Caricamento di Stockfish 19 completo…', ready: 'Stockfish 19 pronto', analysing: 'Calcolo in corso…', done: 'Analisi completata', invalid: 'Posizione non valida', unavailable: 'Valutazione non disponibile', error: 'Motore non disponibile' };
+        $('analysisStatus').textContent = labels[state];
+        if (state === 'analysing' || state === 'invalid' || state === 'error') {
+          $('analysisScore').textContent = '…';
+          $('analysisLine').textContent = '';
+        }
+      },
+      onEvaluation(data) {
+        $('analysisScore').textContent = ChessEngine.label(data);
+        $('analysisStatus').textContent = 'Stockfish 19 · profondità ' + data.depth;
+        $('analysisLine').textContent = 'Variante: ' + ChessEngine.line(data);
+      },
+    });
+    game.load(fen);
+    board.position(fen, false);
+    markLastMove([]);
+    analysisEngine.analyse(fen);
   }
 
   function showQuiz() {
@@ -416,7 +491,7 @@
     });
     $('quizSkip').hidden = true;
     $('quizResult').textContent = correct ? 'Esatto, l\'hai riconosciuto!' : 'Non proprio: guarda qui sotto come riconoscerlo.';
-    $('quizResult').style.color = correct ? '#22c55e' : '#ef4444';
+    $('quizResult').style.color = correct ? 'var(--success)' : 'var(--danger)';
     if (resultData && resultData.attempt_id) {
       fetch(URL_GUESS, {
         method: 'POST',
@@ -491,6 +566,14 @@
   function resetUi() {
     failed = false; finished = false; hintUsed = false; busy = false;
     idx = 0; resultPromise = null; resultData = null;
+    savePayload = null; wrongPosition = null; reviewShown = false;
+    if (analysisEngine) analysisEngine.dispose();
+    analysisEngine = null;
+    $('analysisCard').hidden = true;
+    $('analysisScore').textContent = '';
+    $('analysisLine').textContent = '';
+    $('saveStatus').textContent = '';
+    $('retrySaveBtn').hidden = true;
     clearSelection();
     clearClass('hint-from');
     quizCard.hidden = true;
@@ -537,7 +620,7 @@
 
   let loading = false;
   async function loadNext() {
-    if (loading) return;
+    if (loading || (finished && nextBtn.disabled)) return;
     loading = true;
     if (puzzle) seen.push(puzzle.id);
     const params = new URLSearchParams({ mode: MODE });
@@ -558,6 +641,14 @@
   hintBtn.addEventListener('click', showHint);
   solutionBtn.addEventListener('click', showSolution);
   nextBtn.addEventListener('click', loadNext);
+  $('retrySaveBtn').addEventListener('click', () => sendResult(false));
+  $('analyseStartBtn').addEventListener('click', () => {
+    const start = new Chess(puzzle.fen);
+    start.move(uciObj(puzzle.moves[0]));
+    analysePosition(start.fen());
+  });
+  $('analyseErrorBtn').addEventListener('click', () => analysePosition(wrongPosition));
+  window.addEventListener('pagehide', () => { if (analysisEngine) analysisEngine.dispose(); });
   $('quizSkip').addEventListener('click', () => { quizCard.hidden = true; showThemes(); });
   $('themeSelect').addEventListener('change', e => {
     const params = new URLSearchParams({ mode: MODE === 'deboli' ? 'misto' : MODE });
@@ -565,7 +656,7 @@
     window.location.search = params.toString();
   });
   document.addEventListener('keydown', e => {
-    if (!finished || e.target.tagName === 'SELECT') return;
+    if (!finished || nextBtn.disabled || e.target.tagName === 'SELECT') return;
     if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); loadNext(); }
   });
 

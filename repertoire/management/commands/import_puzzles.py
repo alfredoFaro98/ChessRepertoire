@@ -9,6 +9,7 @@ Esempi:
 """
 
 from django.core.management.base import BaseCommand, CommandError
+from django.db import connection
 
 from repertoire import tactics
 from repertoire.models import Puzzle
@@ -56,7 +57,7 @@ class Command(BaseCommand):
         counts = {t: Puzzle.objects.filter(themes__contains=tactics.theme_filter_value(t)).count() for t in themes}
         cap = opts["per_theme"]
         existing = set(Puzzle.objects.values_list("lichess_id", flat=True))
-        batch, total, scanned = [], 0, 0
+        batch, total, scanned, invalid = [], 0, 0, 0
 
         try:
             rows = tactics.iter_csv_rows(opts["csv"])
@@ -79,12 +80,17 @@ class Command(BaseCommand):
                     continue
                 if row["PuzzleId"] in existing:
                     continue
-                batch.append(Puzzle(**tactics.puzzle_fields_from_csv(row)))
+                try:
+                    fields = tactics.puzzle_fields_from_csv(row)
+                except (tactics.LichessError, KeyError, ValueError):
+                    invalid += 1
+                    continue
+                batch.append(Puzzle(**fields))
                 existing.add(row["PuzzleId"])
                 for t in row_themes:
                     counts[t] += 1
                 if len(batch) >= 500:
-                    Puzzle.objects.bulk_create(batch, ignore_conflicts=True)
+                    self._insert_batch(batch)
                     total += len(batch)
                     batch = []
                     self.stdout.write(f"... {total} importati ({scanned} righe lette)")
@@ -92,6 +98,16 @@ class Command(BaseCommand):
             raise CommandError(str(exc)) from exc
 
         if batch:
-            Puzzle.objects.bulk_create(batch, ignore_conflicts=True)
+            self._insert_batch(batch)
             total += len(batch)
-        self.stdout.write(self.style.SUCCESS(f"Importati {total} puzzle ({scanned} righe lette)."))
+        self.stdout.write(self.style.SUCCESS(f"Importati {total} puzzle ({scanned} righe lette, {invalid} non valide scartate)."))
+
+    @staticmethod
+    def _insert_batch(batch):
+        # Duplicate IDs are filtered above, including duplicates within the file.
+        # SQL Server has no ignore_conflicts; keep batches below its parameter cap.
+        Puzzle.objects.bulk_create(
+            batch,
+            batch_size=50,
+            ignore_conflicts=connection.features.supports_ignore_conflicts,
+        )

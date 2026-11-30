@@ -4,6 +4,8 @@ import csv
 import io
 import json
 import random
+import time
+from uuid import uuid4
 from collections import defaultdict
 from datetime import timedelta
 from urllib.error import HTTPError, URLError
@@ -12,11 +14,14 @@ from urllib.request import Request, urlopen
 
 import chess
 from django.db.models import F
+from django.core import signing
+from django.core.exceptions import ValidationError
 from django.db.models.functions import Abs
 from django.utils import timezone
 
 from .models import Puzzle, PuzzleAttempt
 from .utils import tokenize_pgn
+from .validation import puzzle_line
 
 
 # ---------------------------------------------------------------------------
@@ -89,10 +94,11 @@ THEMES = {
         "quiz": True,
     },
     "deflection": {
-        "nome": "Deviazione",
+        "nome": "Deviazione e sovraccarico",
         "gruppo": GROUP_MOTIVI,
-        "descrizione": "Costringi un difensore ad abbandonare il suo compito (difendere una casa o un "
-        "pezzo), di solito con una cattura o uno scacco che deve accettare.",
+        "descrizione": "La deviazione allontana un difensore dal suo compito. Il sovraccarico è la "
+        "situazione in cui quel pezzo deve difendere due bersagli e non riesce a salvarli entrambi: "
+        "crea una minaccia su uno per conquistare l'altro.",
         "segnali": [
             "Un pezzo avversario difende due cose insieme (è sovraccarico)",
             "Se quel difensore sparisse, avresti matto o vinceresti materiale",
@@ -287,6 +293,12 @@ THEMES = {
     "exposedKing": {"nome": "Re esposto", "gruppo": GROUP_ALTRO,
                     "descrizione": "Il re avversario ha perso la protezione dei pedoni: attaccalo con scacchi.",
                     "segnali": ["Pedoni dell'arrocco avanzati o mancanti"], "quiz": False},
+    "promotion": {"nome": "Promozione", "gruppo": GROUP_MOTIVI,
+                  "descrizione": "Porti un pedone all'ultima traversa. Calcola scacchi, catture e sacrifici che liberano la casa di promozione.",
+                  "segnali": ["Un pedone passato è a uno o due passi dall'ultima traversa", "Il difensore della casa di promozione può essere deviato", "Controlla se la nuova donna darebbe stallo"], "quiz": True},
+    "underPromotion": {"nome": "Sottopromozione", "gruppo": GROUP_MOTIVI,
+                       "descrizione": "Scegli cavallo, torre o alfiere al posto della donna per dare scacco, creare una forchetta o evitare lo stallo.",
+                       "segnali": ["Promuovere a donna causa stallo", "Un cavallo appena promosso può dare scacco o forchetta"], "quiz": True},
     "advancedPawn": {"nome": "Pedone avanzato", "gruppo": GROUP_ALTRO,
                      "descrizione": "Un pedone vicino alla promozione cambia tutti i calcoli.",
                      "segnali": ["Pedone in settima: cerca deviazioni dei pezzi che lo bloccano"], "quiz": False},
@@ -420,9 +432,11 @@ def download_theme_puzzles(theme, count=10, difficulty="normal", fetch=fetch_lic
     added = 0
     misses = 0
     max_requests = count * 3
-    for _ in range(max_requests):
+    for request_index in range(max_requests):
         if added >= count:
             break
+        if request_index and fetch is fetch_lichess_puzzle:
+            time.sleep(0.8)
         try:
             data = fetch(theme, difficulty)
         except LichessRateLimited:
@@ -431,6 +445,8 @@ def download_theme_puzzles(theme, count=10, difficulty="normal", fetch=fetch_lic
             raise
         try:
             fields = puzzle_fields_from_api(data)
+            if theme not in theme_keys(fields['themes']):
+                raise LichessError('Il puzzle ricevuto non appartiene al tema richiesto.')
         except LichessError:
             misses += 1
             continue
@@ -467,6 +483,10 @@ def iter_csv_rows(path):
 
 def puzzle_fields_from_csv(row):
     themes = (row.get("Themes") or "").split()
+    try:
+        puzzle_line(row['FEN'], row['Moves'])
+    except (KeyError, ValidationError) as exc:
+        raise LichessError(f"Puzzle CSV non valido: {exc}") from exc
     return {
         "lichess_id": row["PuzzleId"],
         "fen": row["FEN"],
@@ -686,6 +706,7 @@ def serialize_puzzle(puzzle, mode):
     player_color = "b" if board.turn == chess.WHITE else "w"
     return {
         "id": puzzle.id,
+        "attempt_token": signing.dumps({'puzzle': puzzle.pk, 'key': uuid4().hex}, salt='tactic-attempt'),
         "lichess_id": puzzle.lichess_id,
         "fen": puzzle.fen,
         "moves": moves,

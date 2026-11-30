@@ -1,0 +1,9 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Importa PGN o FEN — Chess Repertoire{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=20261129">
+<div class="games-page games-import"><div class="games-eyebrow"><a href="{% url 'games_list' %}">Le mie partite</a></div><h1>Importa partite e posizioni</h1><p class="games-muted">Incolla un PGN per una partita completa oppure una FEN per una singola posizione. Il formato viene riconosciuto automaticamente; i duplicati vengono riaperti senza perdere le analisi.</p>
+{% if finished %}<div class="games-notice" role="status">{{ imported }} nuove partite importate · {{ duplicates }} già presenti. <a href="{% url 'games_list' %}">Apri l'archivio →</a></div>{% endif %}
+<form class="games-card" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="games-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}<button class="games-btn primary" type="submit">Importa e analizza</button></form>
+<p class="games-muted">Puoi importare fino a 100 partite PGN per file oppure una posizione FEN, entro 2 MB. Il testo copiato con barre di fine riga viene ripulito automaticamente. Per un file multiplo il nickname riconosce il tuo colore in ogni partita.</p>
+</div>{% endblock %}

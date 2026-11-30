@@ -1,7 +1,18 @@
 from django.urls import path
 from . import views
+from . import game_views
 
 urlpatterns = [
+    path('partite/', game_views.games_list, name='games_list'),
+    path('partite/importa/', game_views.games_import, name='games_import'),
+    path('partite/esercizi/', game_views.personal_exercises, name='personal_exercises'),
+    path('partite/esercizi/<int:pk>/risultato/', game_views.personal_exercise_result, name='personal_exercise_result'),
+    path('partite/<int:pk>/', game_views.game_detail, name='game_detail'),
+    path('partite/<int:pk>/elimina/', game_views.game_delete, name='game_delete'),
+    path('partite/<int:pk>/pgn/', game_views.game_download, name='game_download'),
+    path('partite/<int:pk>/impostazioni/', game_views.game_settings, name='game_settings'),
+    path('partite/<int:pk>/analisi/', game_views.game_analysis, name='game_analysis'),
+    path('partite/<int:pk>/esercizio/', game_views.game_save_exercise, name='game_save_exercise'),
     path('', views.opening_list, name='home'),
     path('ripasso/', views.home, name='ripasso'),
     path('openings/', views.opening_list, name='opening_list'),

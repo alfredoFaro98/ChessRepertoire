@@ -79,6 +79,11 @@ def extract_pgn_lines(pgn_text, include_variations=False):
         if game is None:
             break
 
+        if game.errors:
+            raise ValueError('Il PGN contiene mosse non legali: ' + str(game.errors[0]))
+        if game.board().fen() != chess.STARTING_FEN:
+            raise ValueError('Per le aperture importa una partita dalla posizione iniziale standard.')
+
         board = game.board()
         lines = []
         _collect_game_lines(game, board, [], include_variations, lines)

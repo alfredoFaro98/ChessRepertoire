@@ -3,6 +3,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261129">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ root.nome }} — Linea {{ line.numero }}</title>
@@ -10,8 +11,8 @@
 <script>(function(){ if(localStorage.getItem('darkMode')!=='0') document.documentElement.classList.add('dark'); })();</script>
 <style>
   body {
-    font-family: Arial, sans-serif;
-    background: #f5f5f5;
+    font-family: var(--font-family);
+    background: var(--bg);
     margin: 0;
     height: 100vh;
     display: flex;
@@ -21,15 +22,15 @@
 
   .container {
     display: flex;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: none;
     overflow: hidden;
   }
 
   .board-container {
     padding: 20px;
-    background: #dfe3e6;
+    background: var(--surface-alt);
   }
 
   .board {
@@ -38,9 +39,9 @@
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     grid-template-rows: repeat(8, 1fr);
-    border: 4px solid #333;
+    border: 4px solid var(--border);
     border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    box-shadow: var(--board-shadow);
   }
 
   .cell {
@@ -59,30 +60,30 @@
 
   .sidebar {
     width: 300px;
-    background: #fff;
-    border-left: 2px solid #ccc;
+    background: var(--bg-card);
+    border-left: 2px solid var(--border);
     display: flex;
     flex-direction: column;
   }
 
 .sidebar-header {
   padding: 15px;
-  background: #2c3e50;
-  color: white;
+  background: var(--bg-card);
+  color: var(--text);
   font-weight: bold;
   text-align: center;
 }
 .action-bar {
-  background: #f2f2f2;
+  background: var(--surface-alt);
   padding: 8px 12px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
 }
 .stats-shell {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--border);
 }
 
   table.move-table {
@@ -90,7 +91,7 @@
     border-collapse: collapse;
   }
 
-  table.move-table tr:nth-child(even) { background: #f8f8f8; }
+  table.move-table tr:nth-child(even) { background: var(--surface-alt); }
 
   table.move-table td {
     padding: 6px 10px;
@@ -101,7 +102,7 @@
   table.move-table td.number {
     width: 30px;
     font-weight: bold;
-    color: #666;
+    color: var(--text-muted);
   }
 
   td.move {
@@ -110,12 +111,12 @@
   }
 
   td.move:hover {
-    background: #d0ebd0;
+    background: var(--accent-soft);
   }
 
   td.move.active {
-    background: #4CAF50;
-    color: white;
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 
   .move-list-container {
@@ -125,11 +126,11 @@
   }
 
   .controls {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--border);
     padding: 10px;
     display: flex;
     justify-content: space-around;
-    background: #fafafa;
+    background: var(--surface-alt);
   }
 
   .controls button {
@@ -142,7 +143,7 @@
   }
 
   .controls button:hover {
-    color: #2ecc71;
+    color: var(--accent);
   }
   .ui-icon {
     width: 24px;
@@ -158,8 +159,8 @@
     border:none;
     cursor:pointer;
     padding:6px;
-    border-radius:8px;
-    color:white;
+    border-radius:var(--radius);
+    color:var(--text);
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -171,34 +172,34 @@
 .btn-nav {
   text-decoration: none;
   background: transparent;
-  color: #8fd4a3;
+  color: var(--accent);
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-size: 14px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(143, 212, 163, 0.42);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid var(--accent-border);
+  box-shadow: none;
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .btn-nav:hover {
-  background: rgba(143, 212, 163, 0.08);
-  color: #d7f7e1;
-  border-color: rgba(143, 212, 163, 0.7);
-  box-shadow: 0 10px 24px rgba(95, 207, 128, 0.12), 0 0 18px rgba(95, 207, 128, 0.12);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 .btn-nav.primary {
-  color: #8fc7ff;
-  border-color: rgba(143, 199, 255, 0.42);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 .btn-nav.primary:hover {
-  background: rgba(143, 199, 255, 0.08);
-  color: #dcedff;
-  border-color: rgba(143, 199, 255, 0.72);
-  box-shadow: 0 10px 24px rgba(80,145,255,0.12), 0 0 18px rgba(80,145,255,0.12);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  box-shadow: none;
 }
 
 .board-wrapper {
@@ -217,7 +218,7 @@
   justify-items: center;
   align-items: center;
   font-weight: bold;
-  color: #333;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -232,7 +233,7 @@
   justify-items: center;
   align-items: center;
   font-weight: bold;
-  color: #333;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -259,40 +260,40 @@
 
 
 /* ── Dark mode ── */
-html.dark body           { background: #121212; color: #e0e0e0; transition: background .25s, color .25s; }
-html.dark .sidebar       { background: #1e1e2e; border-left-color: #444; }
-html.dark .sidebar-header { background: #0d1117; }
-html.dark .board-container { background: #2a2a3a; }
-html.dark table.move-table tr:nth-child(even) { background: #2a2a3a; }
-html.dark td.move        { color: #90caf9; }
-html.dark td.move:hover  { background: #1a2a1a; }
-html.dark td.move.active { background: #1565c0; color: white; }
-html.dark td.number      { color: #aaa; }
-html.dark .move-list-container { background: #1e1e2e; }
-html.dark .controls      { background: #1a1a2e; border-top-color: #444; }
-html.dark .controls button { color: #ccc; }
-html.dark .controls button:hover { color: #90caf9; }
-html.dark #statsPanel    { background: #1a1a2e; }
-html.dark #statsToggle   { background: #2a2a3a; color: #ccc; }
+html.dark body           { background: var(--bg); color: var(--text); transition: background .25s, color .25s; }
+html.dark .sidebar       { background: var(--bg-card); border-left-color: var(--border); }
+html.dark .sidebar-header { background: var(--bg-card); }
+html.dark .board-container { background: var(--surface-alt); }
+html.dark table.move-table tr:nth-child(even) { background: var(--surface-alt); }
+html.dark td.move        { color: var(--accent); }
+html.dark td.move:hover  { background: var(--bg-card); }
+html.dark td.move.active { background: var(--accent); color: var(--accent-foreground); }
+html.dark td.number      { color: var(--text-muted); }
+html.dark .move-list-container { background: var(--bg-card); }
+html.dark .controls      { background: var(--surface-alt); border-top-color: var(--border); }
+html.dark .controls button { color: var(--text); }
+html.dark .controls button:hover { color: var(--accent); }
+html.dark #statsPanel    { background: var(--surface-alt); }
+html.dark #statsToggle   { background: var(--surface-alt); color: var(--text); }
 html.dark .btn-nav       { background: transparent; }
-html.dark .action-bar    { background: #202833; border-bottom-color: #334155; }
-html.dark .stats-shell   { border-top-color: #334155; }
+html.dark .action-bar    { background: var(--surface-alt); border-bottom-color: var(--border); }
+html.dark .stats-shell   { border-top-color: var(--border); }
 html.dark .rank-labels,
-html.dark .file-labels { color: #f8fafc; }
+html.dark .file-labels { color: var(--text-muted); }
 
 /* ===== HEADER FISSO IN ALTO ===== */
 .header-bar {
   width: 100%;
-  background: #2c3e50;
-  color: white;
+  background: var(--bg-card);
+  color: var(--text);
   padding: 10px 25px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  box-shadow: none;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
 }
-html.dark .header-bar { background: #0d1117; }
+html.dark .header-bar { background: var(--bg-card); }
 
 .header-content {
   display: flex;
@@ -304,17 +305,17 @@ html.dark .header-bar { background: #0d1117; }
 
 .breadcrumb-header a {
   text-decoration: none;
-  color: #a5d6a7;
+  color: var(--accent);
   font-weight: 600;
 }
 
 .breadcrumb-header a:hover {
-  color: #81c784;
+  color: var(--accent);
   text-decoration: underline;
 }
 
 .breadcrumb-header span {
-  color: #ddd;
+  color: var(--text-muted);
 }
 
 .header-actions .btn-nav {
@@ -328,11 +329,14 @@ html.dark .header-bar { background: #0d1117; }
 
 
 </style>
+{% include "repertoire/includes/shell_head.html" %}
 </head>
-<body>
+<body class=" suite-layout suite-focus suite-line-detail">
 {% include "repertoire/includes/icon_sprite.html" %}
+{% include "repertoire/includes/navigation.html" %}
+<main class="suite-focus-content" id="mainContent" tabindex="-1">
   <!-- 🔝 HEADER INTERATTIVO -->
-<header class="header-bar">
+<div class="context-toolbar">
   <div class="header-content">
     <div class="breadcrumb-header">
       <a href="{% url 'opening_list' %}">ChessRepertoire</a> ›
@@ -341,9 +345,8 @@ html.dark .header-bar { background: #0d1117; }
         › <span>Linea {{ line.numero }}</span>
       {% endif %}
     </div>
-    <button id="darkToggle" title="Cambia tema" aria-label="Cambia tema"></button>
-  </div>
-</header>
+      </div>
+</div>
 
 
 <div class="container">
@@ -377,7 +380,7 @@ html.dark .header-bar { background: #0d1117; }
     
     <div class="sidebar-header">
   {{ root.nome }} — Linea {{ line_position }} di {{ total_lines }}
-  <div style="font-size:14px; font-weight:normal; color:#a5d6a7; margin-top:4px;">
+  <div style="font-size:14px; font-weight:normal; color:var(--accent); margin-top:4px;">
     Completata {{ line.completamenti }} volte
   </div>
 </div>
@@ -421,13 +424,13 @@ html.dark .header-bar { background: #0d1117; }
 </div>
 
 <div class="controls" style="gap:8px;padding:8px 12px;">
-  <button id="loopBtn" title="Riproduci in loop" style="font-size:13px;font-weight:600;padding:5px 12px;border:1px solid #8fd4a3;border-radius:16px;color:#8fd4a3;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+  <button id="loopBtn" title="Riproduci in loop" style="font-size:13px;font-weight:600;padding:5px 12px;border:1px solid var(--accent-border);border-radius:var(--radius);color:var(--accent);background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
     <svg class="ui-icon" aria-hidden="true" style="width:18px;height:18px;"><use href="#icon-play"></use></svg> Loop
   </button>
-  <button id="loopStop" title="Ferma loop" style="display:none;font-size:13px;font-weight:600;padding:5px 12px;border:1px solid #f5a0a5;border-radius:16px;color:#f5a0a5;background:transparent;cursor:pointer;display:none;align-items:center;gap:6px;">
+  <button id="loopStop" title="Ferma loop" style="display:none;font-size:13px;font-weight:600;padding:5px 12px;border:1px solid var(--danger);border-radius:var(--radius);color:var(--danger);background:transparent;cursor:pointer;display:none;align-items:center;gap:6px;">
     &#9632; Stop
   </button>
-  <select id="loopSpeed" style="font-size:13px;padding:4px 8px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);cursor:pointer;">
+  <select id="loopSpeed" style="font-size:13px;padding:4px 8px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-card);color:var(--text);cursor:pointer;">
     <option value="1500">Lenta</option>
     <option value="900" selected>Normale</option>
     <option value="400">Veloce</option>
@@ -931,5 +934,6 @@ document.getElementById('loopStop').addEventListener('click', stopLoop);
 })();
 </script>
 
+</main>
 </body>
 </html>

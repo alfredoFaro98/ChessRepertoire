@@ -1,4 +1,5 @@
 {% extends "repertoire/base.html" %}
+{% load static %}
 {% block title %}{{ capitolo.nome }} — Finali{% endblock %}
 {% block content %}
 <style>
@@ -22,20 +23,20 @@
 }
 .sort-btn {
   padding: 5px 14px; border: 1px solid var(--border);
-  border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600;
+  border-radius: var(--radius); cursor: pointer; font-size: 13px; font-weight: 600;
   background: var(--bg-card); color: var(--text-muted);
   transition: background .15s, color .15s, border-color .15s;
 }
-.sort-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.sort-btn.active { background: var(--accent); color: var(--accent-foreground); border-color: var(--accent); }
 .sort-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
 .dir-btn {
   padding: 5px 12px; border: 1px solid var(--border);
-  border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 700;
+  border-radius: var(--radius); cursor: pointer; font-size: 13px; font-weight: 700;
   background: var(--bg-card); color: var(--text-muted);
   transition: background .15s, color .15s, border-color .15s; min-width: 42px;
 }
-.dir-btn.active { background: #334155; color: #e2e8f0; border-color: #475569; }
-html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-color: #94a3b8; }
+.dir-btn.active { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
 
 /* ── Lista linee ── */
 .linee-list { display: flex; flex-direction: column; gap: 8px; }
@@ -43,7 +44,7 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
 .linea-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -53,7 +54,7 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
   transition: box-shadow .18s, border-color .18s, transform .18s;
 }
 .linea-card:hover {
-  box-shadow: 0 4px 18px rgba(0,0,0,0.11);
+  box-shadow: none;
   border-color: var(--accent);
   transform: translateX(2px);
   color: var(--text);
@@ -80,13 +81,24 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 800; flex-shrink: 0;
 }
-.c-zero   { background: #3d2020; color: #c4898a; }
-.c-low    { background: #3d3020; color: #c4a96a; }
-.c-mid    { background: #1e3228; color: #6dba84; }
-.c-high   { background: #1e2840; color: #7da8d8; }
+.c-zero   { background: var(--danger-soft); color: var(--danger); }
+.c-low    { background: var(--warning-soft); color: var(--warning); }
+.c-mid    { background: var(--accent-soft); color: var(--accent); }
+.c-high   { background: var(--accent-soft); color: var(--accent); }
 
 .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+.position-section { margin-top: 32px; }
+.position-section h2 { font-size: 20px; margin-bottom: 6px; }
+.position-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; margin-top: 16px; }
+.position-card { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+.position-card h3 { font-size: 16px; margin: 0 0 8px; }
+.position-turn { font-size: 13px; color: var(--text-muted); }
+.theory-board { width: min(100%, 280px); margin: 16px auto; }
+.position-card details { font-size: 14px; line-height: 1.6; }
+.position-card summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.position-card details p { margin-bottom: 0; }
 </style>
+<link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 
 <div class="page">
   <div class="breadcrumb">
@@ -156,14 +168,44 @@ html:not(.dark) .dir-btn.active { background: #e2e8f0; color: #1e293b; border-co
   </div>
   {% endif %}
 
-  {% if not linee %}
+  {% if posizioni %}
+  <section class="position-section" aria-labelledby="theoryTitle">
+    <h2 id="theoryTitle">Posizioni da riconoscere</h2>
+    <p class="page-desc">Osserva il tratto e cerca il piano prima di aprire la spiegazione.</p>
+    <div class="position-grid">
+      {% for posizione in posizioni %}
+      <article class="position-card">
+        <h3>{{ posizione.titolo }}</h3>
+        <div class="position-turn">{% if " w " in posizione.fen %}Muove il Bianco{% else %}Muove il Nero{% endif %} · {{ posizione.get_difficolta_display }}</div>
+        <div id="theoryBoard{{ posizione.id }}" class="theory-board" data-fen="{{ posizione.fen }}" role="img" aria-label="Posizione: {{ posizione.titolo }}"></div>
+        {% if posizione.note %}
+        <details><summary>Mostra la spiegazione</summary><p>{{ posizione.note|linebreaksbr }}</p></details>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if not linee and not posizioni %}
   <div class="empty-state">
     <p>Nessuna linea o posizione ancora. Aggiungile dall'<a href="/admin/repertoire/finalecapitolo/{{ capitolo.id }}/change/">area di amministrazione</a>.</p>
   </div>
   {% endif %}
 </div>
 
+<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script>
+<script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script>
 <script>
+const theoryBoards = [];
+document.querySelectorAll('.theory-board').forEach(element => {
+  theoryBoards.push(Chessboard(element.id, {
+    position: element.dataset.fen,
+    draggable: false,
+    pieceTheme: "{% static 'vendor/chessboardjs/img/' %}{piece}.svg",
+  }));
+});
+window.addEventListener('resize', () => theoryBoards.forEach(board => board.resize()));
 const lineList = document.getElementById('lineList');
 if (lineList) {
   let currentSort = null, currentDir = 'asc';

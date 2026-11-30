@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -74,11 +75,30 @@ WSGI_APPLICATION = 'chessrepertoire.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+# SQL Server is the only application and test database backend.
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+        'ENGINE': 'mssql',
+        'NAME': os.environ.get('CHESSREPERTOIRE_SQLSERVER_NAME', 'ChessRepertoire'),
+        'HOST': os.environ.get('CHESSREPERTOIRE_SQLSERVER_HOST', 'localhost'),
+        'PORT': os.environ.get('CHESSREPERTOIRE_SQLSERVER_PORT', ''),
+        # With no USER/PASSWORD, the backend uses Windows authentication.
+        'USER': os.environ.get('CHESSREPERTOIRE_SQLSERVER_USER', ''),
+        'PASSWORD': os.environ.get('CHESSREPERTOIRE_SQLSERVER_PASSWORD', ''),
+        'OPTIONS': {
+            'driver': 'ODBC Driver 18 for SQL Server',
+            'extra_params': os.environ.get(
+                'CHESSREPERTOIRE_SQLSERVER_EXTRA_PARAMS',
+                'Encrypt=yes;TrustServerCertificate=yes',
+            ),
+            'connection_timeout': 10,
+            'connection_retries': 1,
+        },
+        'TEST': {
+            'NAME': os.environ.get('CHESSREPERTOIRE_SQLSERVER_TEST_NAME', 'test_ChessRepertoire'),
+            'COLLATION': 'Latin1_General_100_BIN2',
+        },
+    },
 }
 
 

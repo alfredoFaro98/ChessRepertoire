@@ -3,6 +3,8 @@
 import django.db.models.deletion
 from django.db import migrations, models
 
+# Keep fresh SQL Server installs indexable from this migration onward.
+# Migration 0018 also updates databases where 0015 was already applied.
 
 class Migration(migrations.Migration):
 
@@ -65,7 +67,7 @@ class Migration(migrations.Migration):
             name='FinaleLineMistake',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('fen', models.TextField()),
+                ('fen', models.CharField(max_length=255)),
                 ('wrong_move', models.CharField(max_length=30)),
                 ('expected_move', models.CharField(max_length=30)),
                 ('move_index', models.PositiveIntegerField(default=0)),
@@ -85,7 +87,7 @@ class Migration(migrations.Migration):
             name='OpeningLineMistake',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('fen', models.TextField()),
+                ('fen', models.CharField(max_length=255)),
                 ('wrong_move', models.CharField(max_length=30)),
                 ('expected_move', models.CharField(max_length=30)),
                 ('move_index', models.PositiveIntegerField(default=0)),

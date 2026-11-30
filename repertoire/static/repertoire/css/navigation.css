@@ -1,0 +1,67 @@
+:root { --suite-sidebar-width:216px; }
+html.nav-collapsed { --suite-sidebar-width:76px; }
+body.suite-layout { margin:0; box-sizing:border-box; padding-left:var(--suite-sidebar-width); min-height:100dvh; background:var(--bg); color:var(--text); font-family:var(--font-family); }
+:where(.suite-layout) *, :where(.suite-layout) *::before, :where(.suite-layout) *::after { box-sizing:border-box; }
+.suite-layout a { text-decoration:none; color:var(--text); }
+.suite-layout a:hover { color:var(--accent); }
+.suite-layout .ui-icon { display:inline-block; width:20px; height:20px; flex:0 0 20px; vertical-align:middle; }
+.suite-layout .site-main { width:100%; max-width:1600px; margin:0 auto; padding:0 18px 32px; min-height:100dvh; }
+.suite-layout .page-wrapper { max-width:1200px; padding:20px; margin:0 auto; }
+.suite-sidebar { position:fixed; z-index:1100; inset:0 auto 0 0; width:var(--suite-sidebar-width); background:var(--bg-card); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:22px 14px 12px; text-align:left; font-size:14px; line-height:1.4; }
+.suite-brand-row { display:flex; align-items:center; justify-content:space-between; padding:0 2px 24px; }
+.suite-sidebar .suite-brand { display:flex; align-items:center; gap:12px; color:var(--text); font-size:14px; letter-spacing:.1px; line-height:1.25; }
+.suite-brand img { flex:0 0 36px; width:36px; height:36px; }
+.suite-brand strong { font-size:16px; }
+.suite-nav-links { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; padding:0 0 12px; scrollbar-width:thin; }
+.suite-nav-caption { font-size:10px; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); padding:14px 10px 6px; font-weight:700; white-space:nowrap; }
+.suite-nav-caption:first-child { padding-top:0; }
+.suite-sidebar .suite-nav-link { display:flex; width:100%; align-items:center; gap:11px; padding:8px 10px; min-height:36px; margin:2px 0; border:1px solid transparent; border-radius:var(--radius); background:transparent; color:var(--text-muted); font:inherit; font-weight:500; font-size:13px; text-decoration:none; cursor:pointer; text-align:left; white-space:nowrap; }
+.suite-sidebar .suite-nav-link:hover { color:var(--text); background:var(--surface-alt); }
+.suite-sidebar .suite-nav-link[aria-current=page] { color:var(--accent); background:var(--accent-soft); font-weight:700; }
+.suite-nav-footer { padding-top:12px; border-top:1px solid var(--border); }
+.suite-nav-footer small { display:block; margin:14px 10px 0; font-size:10px; color:var(--text-muted); white-space:nowrap; }
+.suite-icon-button, .suite-mobile-toggle { display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); color:var(--text); cursor:pointer; }
+.suite-close, .suite-mobile-toggle { display:none; }
+.suite-nav-backdrop { position:fixed; z-index:1090; inset:0; background:#07120bc0; }
+.suite-skip { position:fixed; left:230px; top:-80px; z-index:2000; padding:12px 16px; background:var(--bg-card); border:2px solid var(--accent); border-radius:var(--radius); }
+.suite-skip:focus { top:12px; }
+html.nav-collapsed .suite-brand span, html.nav-collapsed .suite-nav-link span, html.nav-collapsed .suite-nav-footer small { display:none; }
+html.nav-collapsed .suite-sidebar { padding-left:12px; padding-right:12px; }
+html.nav-collapsed .suite-brand-row { justify-content:center; }
+html.nav-collapsed .suite-nav-caption { height:18px; padding:0; font-size:0; }
+html.nav-collapsed .suite-nav-link { justify-content:center; padding:10px 0; }
+.suite-layout.suite-focus { display:block; height:auto; }
+.suite-focus .suite-focus-content { width:100%; min-height:100dvh; }
+.suite-line-detail .suite-focus-content { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 16px; --study-board-size:min(480px, calc(100vw - var(--suite-sidebar-width) - 92px)); }
+.suite-focus .context-toolbar { position:static; width:100%; background:transparent; color:var(--text-muted); padding:8px 4px; border:none; border-radius:0; box-shadow:none; font-size:13px; }
+.suite-line-detail .context-toolbar { max-width:900px; margin-bottom:14px; }
+.suite-line-detail .container { margin-top:0; max-width:100%; flex-wrap:wrap; justify-content:center; }
+.suite-line-detail .board { width:var(--study-board-size); height:var(--study-board-size); }
+.suite-line-detail .board-wrapper { width:var(--study-board-size); }
+.suite-line-detail #arrowLayer { width:100%; height:100%; }
+.suite-line-detail .sidebar { flex:1 1 260px; min-width:250px; max-width:100%; }
+.suite-focus .mini-context-toolbar { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.suite-focus .mini-context-toolbar h1 { font-size:20px; margin:0; }
+.suite-mini .feedback-banner { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+.suite-mini .feedback-meta { justify-content:flex-start; }
+@media(max-width:900px) {
+  html { overflow:auto; height:auto; }
+  body.suite-layout { padding-left:0; }
+  .suite-layout .site-main { padding:60px 10px 24px; }
+  .suite-sidebar, html.nav-collapsed .suite-sidebar { width:240px; padding:22px 14px 12px; transform:translateX(-100%); visibility:hidden; transition:transform .18s, visibility .18s; }
+  .suite-nav-open .suite-sidebar { transform:translateX(0); visibility:visible; }
+  body.suite-nav-open { overflow:hidden; }
+  .suite-mobile-toggle { display:flex; position:fixed; top:12px; left:12px; z-index:1080; }
+  .suite-close { display:flex; }
+  .suite-collapse { display:none !important; }
+  html.nav-collapsed .suite-brand span, html.nav-collapsed .suite-nav-link span, html.nav-collapsed .suite-nav-footer small { display:block; }
+  html.nav-collapsed .suite-brand-row { justify-content:space-between; }
+  html.nav-collapsed .suite-nav-link { justify-content:flex-start; padding:10px; }
+  html.nav-collapsed .suite-nav-caption { height:auto; padding:20px 10px 8px; font-size:10px; }
+  .suite-focus .context-toolbar, .suite-focus .mini-context-toolbar { min-height:48px; padding-left:52px; }
+  .suite-focus .page-shell, .suite-focus .app-shell { height:auto; min-height:100dvh; }
+  body.suite-focus { overflow:auto; }
+  .suite-line-detail .suite-focus-content { --study-board-size:min(480px, calc(100vw - 92px)); padding:12px 16px; }
+  .suite-line-detail .suite-focus-content > .context-toolbar { padding-left:48px; }
+  .suite-skip { left:60px; }
+}

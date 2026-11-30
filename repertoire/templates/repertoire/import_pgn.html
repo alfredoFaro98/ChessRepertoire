@@ -4,42 +4,42 @@
 <style>
   .import-page { max-width: 780px; margin: 0 auto; padding: 28px 16px; }
   h2 {
-    color: #2c3e50;
+    color: var(--text);
     margin: 0 0 6px;
     display: flex;
     align-items: center;
     gap: 10px;
   }
   .page-icon { width: 22px; height: 22px; color: var(--accent); }
-  .subtitle { color: #888; font-size: 14px; margin-bottom: 24px; }
+  .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
   .card {
-    background: #fff;
-    border-radius: 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
     padding: 24px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+    box-shadow: none;
     margin-bottom: 20px;
   }
   .card h3 {
     margin: 0 0 16px;
     font-size: 16px;
-    color: #2c3e50;
+    color: var(--text);
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  label { display: block; font-size: 14px; font-weight: 600; color: #555; margin-bottom: 6px; }
+  label { display: block; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
   textarea {
     width: 100%;
     height: 200px;
     font-family: monospace;
     font-size: 13px;
     padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
     resize: vertical;
     box-sizing: border-box;
   }
-  textarea:focus { outline: none; border-color: #1976d2; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
   input[type="file"] {
     display: block;
     margin-top: 4px;
@@ -48,16 +48,16 @@
   select, input[type="text"] {
     width: 100%;
     padding: 9px 12px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
     font-size: 14px;
     box-sizing: border-box;
     margin-bottom: 12px;
   }
-  select:focus, input[type="text"]:focus { outline: none; border-color: #1976d2; }
+  select:focus, input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
   .or-divider {
     text-align: center;
-    color: #aaa;
+    color: var(--text-muted);
     font-size: 13px;
     margin: 10px 0;
     position: relative;
@@ -68,15 +68,15 @@
     top: 50%;
     width: 42%;
     height: 1px;
-    background: #e0e0e0;
+    background: var(--surface-alt);
   }
   .or-divider::before { left: 0; }
   .or-divider::after { right: 0; }
   .btn-submit {
-    background: #1976d2;
-    color: white;
+    background: var(--accent);
+    color: var(--accent-foreground);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 11px 24px;
     font-size: 15px;
     font-weight: 700;
@@ -86,10 +86,10 @@
     align-items: center;
     gap: 8px;
   }
-  .btn-submit:hover { background: #145ca1; }
+  .btn-submit:hover { background: var(--accent); }
   .alert {
     padding: 12px 16px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     margin-bottom: 20px;
     font-size: 14px;
     font-weight: 600;
@@ -98,25 +98,25 @@
     gap: 10px;
   }
   .alert .ui-icon { width: 18px; height: 18px; }
-  .alert-error { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
-  .alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .alert-error { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+  .alert-success { background: var(--bg-card); color: var(--accent); border: 1px solid var(--accent-border); }
   .success-link {
-    color: #1565c0;
+    color: var(--accent);
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
   .help {
-    background: #f5f5f5;
-    border-radius: 8px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
     padding: 14px 16px;
     font-size: 13px;
-    color: #666;
+    color: var(--text-muted);
     line-height: 1.7;
   }
   .help code {
-    background: #e0e0e0;
+    background: var(--surface-alt);
     padding: 1px 5px;
     border-radius: 3px;
     font-family: monospace;
@@ -130,6 +130,7 @@
     <span>Importa linee da PGN</span>
   </h2>
   <p class="subtitle">Incolla o carica un file PGN. Puoi importare la sola main line oppure tutte le varianti foglia in modo normalizzato.</p>
+  <p class="help">Vuoi revisionare una partita giocata? Usa <a class="success-link" href="{% url 'games_import' %}">Le mie partite → Importa partita</a>, con archivio, analisi e ripasso degli errori.</p>
 
   {% if error %}
     <div class="alert alert-error">
@@ -184,7 +185,7 @@
       <label>Nome nuova apertura:</label>
       <input type="text" name="new_root_name" placeholder="es. Partita Italiana">
 
-      <p style="font-size:12px;color:#aaa;margin:0;">
+      <p style="font-size:12px;color:var(--text-muted);margin:0;">
         Se compili entrambi i campi, viene usato il nome della nuova apertura.
       </p>
     </div>

@@ -4,9 +4,9 @@
 <style>
   .dash { max-width: 1180px; margin: 0 auto; padding: 24px 16px 40px; }
   .hero {
-    background: linear-gradient(135deg, rgba(47,111,94,0.14), rgba(24,33,43,0.12));
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 22px 22px 18px;
     margin-bottom: 22px;
   }
@@ -20,39 +20,27 @@
     flex-wrap: wrap;
     margin: 18px 0 0;
   }
-  .review-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .review-tab,
   .filter-select {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 40px;
     padding: 0 14px;
-    border-radius: 10px;
-    border: 1px solid rgba(143, 212, 163, 0.34);
-    background: rgba(143, 212, 163, 0.05);
-    color: #8fd4a3;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-radius: var(--radius);
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: none;
     font-size: 13px;
     font-weight: 700;
     transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
   }
-  .review-tab:hover,
   .filter-select:hover {
-    background: rgba(143, 212, 163, 0.08);
-    color: #d7f7e1;
-    border-color: rgba(143, 212, 163, 0.7);
-    box-shadow: 0 10px 24px rgba(95, 207, 128, 0.12), 0 0 18px rgba(95, 207, 128, 0.12);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    box-shadow: none;
     transform: translateY(-1px);
-  }
-  .review-tab.active {
-    background: rgba(143, 212, 163, 0.12);
-    color: #d7f7e1;
-    border-color: rgba(143, 212, 163, 0.75);
   }
   .filter-form {
     display: flex;
@@ -80,20 +68,20 @@
     margin-bottom: 24px;
   }
   .stat-card {
-    background: #fff;
-    border-radius: 14px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
     padding: 18px 16px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.09);
+    box-shadow: none;
   }
   .stat-card .num {
     font-size: 34px;
     font-weight: 800;
-    color: #2c3e50;
+    color: var(--text);
     line-height: 1;
     margin-bottom: 6px;
   }
-  .stat-card .label { font-size: 13px; color: #777; }
+  .stat-card .label { font-size: 13px; color: var(--text-muted); }
   .section { margin-bottom: 30px; }
   .section-header {
     display: flex;
@@ -104,7 +92,7 @@
     flex-wrap: wrap;
   }
   h2 {
-    color: #2c3e50;
+    color: var(--text);
     margin: 0;
     font-size: 20px;
     display: flex;
@@ -121,9 +109,9 @@
     color: var(--text-muted);
   }
   .card-shell {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.09);
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: none;
     padding: 16px;
   }
   .due-list,
@@ -137,10 +125,10 @@
   .progress-item,
   .fragile-item,
   .resume-item {
-    background: #fff;
-    border-radius: 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
     padding: 14px 16px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    box-shadow: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -158,7 +146,7 @@
   .item-title {
     font-size: 15px;
     font-weight: 700;
-    color: #2c3e50;
+    color: var(--text);
   }
   .item-subtitle {
     font-size: 12px;
@@ -169,7 +157,7 @@
   }
   .item-preview {
     font-size: 13px;
-    color: #16a085;
+    color: var(--accent);
     font-family: monospace;
     white-space: nowrap;
     overflow: hidden;
@@ -188,58 +176,58 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
-    border: 1px solid rgba(148,163,184,0.26);
-    background: rgba(148,163,184,0.08);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
     color: var(--text-muted);
   }
-  .pill.kind { color: #8fd4a3; border-color: rgba(143,212,163,0.28); background: rgba(143,212,163,0.08); }
-  .pill.status { color: #8fc7ff; border-color: rgba(143,199,255,0.28); background: rgba(143,199,255,0.08); }
-  .pill.warn { color: #f59e0b; border-color: rgba(245,158,11,0.26); background: rgba(245,158,11,0.08); }
-  .pill.danger { color: #f87171; border-color: rgba(248,113,113,0.26); background: rgba(248,113,113,0.08); }
+  .pill.kind { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+  .pill.status { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+  .pill.warn { color: var(--warning); border-color: var(--warning); background: var(--warning-soft); }
+  .pill.danger { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
   .btn-train,
   .btn-detail {
     background: transparent;
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 8px 14px;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: none;
     transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
     display: inline-flex;
     align-items: center;
     gap: 8px;
   }
   .btn-train {
-    color: #8fc7ff;
-    border: 1px solid rgba(143, 199, 255, 0.42);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
   }
   .btn-train:hover {
-    background: rgba(143, 199, 255, 0.08);
-    color: #dcedff;
-    border-color: rgba(143, 199, 255, 0.72);
-    box-shadow: 0 10px 24px rgba(80, 145, 255, 0.12), 0 0 18px rgba(80, 145, 255, 0.12);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    box-shadow: none;
     transform: translateY(-1px);
   }
   .btn-detail {
-    color: #8fd4a3;
-    border: 1px solid rgba(143, 212, 163, 0.42);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
   }
   .btn-detail:hover {
-    background: rgba(143, 212, 163, 0.08);
-    color: #d7f7e1;
-    border-color: rgba(143, 212, 163, 0.7);
-    box-shadow: 0 10px 24px rgba(95, 207, 128, 0.12), 0 0 18px rgba(95, 207, 128, 0.12);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    box-shadow: none;
     transform: translateY(-1px);
   }
   .empty-state {
-    background: #fff;
-    border-radius: 14px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
     padding: 28px;
     text-align: center;
-    color: #888;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    color: var(--text-muted);
+    box-shadow: none;
   }
   .empty-state .state-icon {
     width: 40px;
@@ -258,27 +246,27 @@
   }
   .progress-name {
     font-weight: 700;
-    color: #2c3e50;
+    color: var(--text);
     font-size: 14px;
     text-decoration: none;
   }
   .progress-pct { font-size: 13px; color: var(--text-muted); }
   .progress-bar-bg {
     height: 8px;
-    background: #e0e0e0;
+    background: var(--surface-alt);
     border-radius: 4px;
     overflow: hidden;
   }
   .progress-bar-fill {
     height: 100%;
     border-radius: 4px;
-    background: linear-gradient(90deg, #43a047 0%, #86efac 100%);
+    background: var(--accent);
     transition: width 0.4s;
   }
   .resume-item {
     display: none;
     margin-bottom: 18px;
-    border: 1px dashed rgba(143,199,255,0.34);
+    border: 1px dashed var(--accent-border);
   }
   .resume-item.visible {
     display: flex;
@@ -297,8 +285,6 @@
       gap: 10px;
       margin-top: 14px;
     }
-
-    .review-tabs { gap: 6px; }
 
     .filter-form { width: 100%; }
     .filter-select { flex: 1; min-width: 0; }
@@ -378,14 +364,7 @@
     <p>Qui trovi la coda reale di ciò che merita attenzione oggi: linee nuove, linee scadute, linee fragili e finali da consolidare. L'idea è studiare meno cose, ma al momento giusto.</p>
 
     <div class="review-toolbar">
-      <div class="review-tabs">
-        <a href="{% url 'ripasso' %}?filtro=tutti&difficolta={{ difficolta }}" class="review-tab {% if filtro == 'tutti' %}active{% endif %}">Tutte</a>
-        <a href="{% url 'ripasso' %}?filtro=attacchi&difficolta={{ difficolta }}" class="review-tab {% if filtro == 'attacchi' %}active{% endif %}">Attacchi</a>
-        <a href="{% url 'ripasso' %}?filtro=difese&difficolta={{ difficolta }}" class="review-tab {% if filtro == 'difese' %}active{% endif %}">Difese</a>
-      </div>
-
       <form method="get" class="filter-form">
-        <input type="hidden" name="filtro" value="{{ filtro }}">
         <label for="difficultyFilter" class="section-note">Difficoltà</label>
         <select id="difficultyFilter" name="difficolta" class="filter-select" onchange="this.form.submit()">
           <option value="tutte" {% if difficolta == 'tutte' %}selected{% endif %}>Tutte</option>
@@ -415,6 +394,17 @@
       <div class="label">Da ripassare oggi</div>
     </div>
   </div>
+
+  {% if personal_due %}
+  <div class="section">
+    <h2>Dalle tue partite</h2>
+    <p class="section-note">Posizioni personali da rivedere oggi.</p>
+    <div class="due-list">
+      {% for item in personal_due %}<div class="due-item"><div class="item-main"><strong>{{ item.title }}</strong><div class="section-note">{{ item.successes }}/{{ item.attempts }} risposte corrette</div></div><a class="btn" href="{% url 'personal_exercises' %}?id={{ item.id }}">Allena →</a></div>{% endfor %}
+    </div>
+    <p><a href="{% url 'personal_exercises' %}">Apri tutti gli esercizi personali →</a></p>
+  </div>
+  {% endif %}
 
   <div id="continueLastSession" class="resume-item">
     <div class="item-main">

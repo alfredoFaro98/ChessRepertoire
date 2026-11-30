@@ -1,0 +1,23 @@
+Stockfish.js 19.0.1 - full NNUE engine, single-threaded WebAssembly
+
+Release: https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.1
+Source: https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+Source archive: https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.1.tar.gz
+License: GNU GPL v3, see COPYING.txt and the copyright header in the JS file.
+
+Unmodified release assets, verified against the release API SHA-256 digests:
+stockfish-19-single.js
+  28130 bytes
+  8071dee87312f74805a859de933e1a1ef465579ab1a51fbd597388cdce9d444d
+stockfish-19-single.wasm
+  99169054 bytes
+  991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740
+
+UCI identity: Stockfish 19 WASM
+Full NNUE network: nn-1a298aa575a0.nnue (embedded in the WASM).
+This is the full engine, not the lite or ASM-JS build.
+Keep both assets adjacent: the worker loads its matching WASM by filename.
+Single-threaded build requires no cross-origin isolation headers.
+All runtime assets are served locally; no external engine service is used.
+
+The previous stockfish.js is retained as a historical asset, not loaded by the app.
