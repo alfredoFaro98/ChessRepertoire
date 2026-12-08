@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Chess Repertoire</title>
+  <title>ChessTrainer</title>
   <rect width="64" height="64" rx="15" fill="#20382b"/>
   <g fill="#dff4e7">
     <path d="M29 9h6v6h6v5h-6v6h-6v-6h-6v-5h6z"/>

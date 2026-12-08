@@ -1,6 +1,16 @@
 {% load static %}
-<link rel="icon" type="image/svg+xml" href="{% static 'repertoire/img/favicon.svg' %}?v=nav2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="icon" type="image/svg+xml" href="{% static 'repertoire/img/favicon.svg' %}?v=20261208-chesstrainer">
 <meta name="theme-color" content="#20382b">
-<link rel="stylesheet" href="{% static 'repertoire/css/navigation.css' %}?v=nav2">
+<script src="{% static 'repertoire/js/appearance.js' %}?v=20261208-settings"></script>
+<link rel="stylesheet" href="{% static 'repertoire/css/appearance.css' %}?v=20261208-settings">
+<link rel="stylesheet" href="{% static 'repertoire/css/settings.css' %}?v=20261208-settings">
+<script src="{% static 'repertoire/js/settings-modal.js' %}?v=20261208-settings" defer></script>
+<link rel="stylesheet" href="{% static 'repertoire/css/navigation.css' %}?v=20261208-menu-cleanup">
 <script>try { if(localStorage.getItem('chessSidebarCollapsed')==='1') document.documentElement.classList.add('nav-collapsed'); } catch (_) {}</script>
-<script src="{% static 'repertoire/js/navigation.js' %}?v=nav2" defer></script>
+<script src="{% static 'repertoire/js/navigation.js' %}?v=20261208-settings" defer></script>
+<link rel="stylesheet" href="{% static 'repertoire/css/thinking-modal.css' %}?v=20261208-modal">
+<script src="{% static 'repertoire/js/thinking-modal.js' %}?v=20261208-modal" defer></script>
+<link rel="stylesheet" href="{% static 'repertoire/css/typography.css' %}?v=20261208-manrope">

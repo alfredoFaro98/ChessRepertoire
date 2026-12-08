@@ -1,0 +1,32 @@
+<dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+  <header class="settings-header">
+    <h2 id="settingsTitle">Impostazioni</h2>
+    <button id="settingsClose" class="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="settings-tabs" role="tablist" aria-label="Aspetto di ChessTrainer">
+    <button id="settingsTab-board" type="button" role="tab" aria-selected="true" aria-controls="settingsPanel-board" data-settings-tab="board">Scacchiere</button>
+    <button id="settingsTab-pieces" type="button" role="tab" aria-selected="false" aria-controls="settingsPanel-pieces" tabindex="-1" data-settings-tab="pieces">Pezzi</button>
+    <button id="settingsTab-background" type="button" role="tab" aria-selected="false" aria-controls="settingsPanel-background" tabindex="-1" data-settings-tab="background">Sfondo</button>
+    <button id="settingsTab-presets" type="button" role="tab" aria-selected="false" aria-controls="settingsPanel-presets" tabindex="-1" data-settings-tab="presets">Preimpostati</button>
+  </div>
+  <div class="settings-body">
+    <div class="settings-options">
+      <section id="settingsPanel-board" class="settings-panel" role="tabpanel" aria-labelledby="settingsTab-board" data-settings-panel="board"><div id="settingsBoards" class="settings-choice-grid" role="group" aria-label="Stile della scacchiera"></div></section>
+      <section id="settingsPanel-pieces" class="settings-panel" role="tabpanel" aria-labelledby="settingsTab-pieces" data-settings-panel="pieces" hidden><div id="settingsPieces" class="settings-choice-grid settings-piece-grid" role="group" aria-label="Stile dei pezzi"></div></section>
+      <section id="settingsPanel-background" class="settings-panel" role="tabpanel" aria-labelledby="settingsTab-background" data-settings-panel="background" hidden>
+        <h3 class="settings-field-label">Tema</h3><div id="settingsThemes" class="settings-themes" role="group" aria-label="Tema dell’app"></div>
+        <h3 class="settings-field-label">Sfondo</h3><div id="settingsBackgrounds" class="settings-choice-grid" role="group" aria-label="Colore dello sfondo"></div>
+      </section>
+      <section id="settingsPanel-presets" class="settings-panel" role="tabpanel" aria-labelledby="settingsTab-presets" data-settings-panel="presets" hidden><div id="settingsPresets" class="settings-presets" role="group" aria-label="Combinazioni preimpostate"></div></section>
+    </div>
+    <figure id="settingsPreview" class="settings-preview">
+      <div id="settingsPreviewBoard" class="settings-preview-board" role="img" aria-label="Anteprima della scacchiera e dei pezzi"></div>
+      <figcaption><span>Anteprima</span><strong id="settingsPreviewCaption"></strong></figcaption>
+    </figure>
+  </div>
+  <footer class="settings-footer">
+    <button id="settingsReset" class="settings-reset" type="button">Ripristina predefiniti</button>
+    <span id="settingsStatus" class="settings-status" role="status" aria-live="polite"></span>
+    <button id="settingsSave" class="settings-save" type="button">Salva</button>
+  </footer>
+</dialog>

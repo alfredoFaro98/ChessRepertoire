@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from . import games
 from .game_views import GameImportForm
-from .models import PlayedGame, GamePositionAnalysis, PersonalExercise, PersonalExerciseAttempt, OpeningRoot, OpeningLine
+from .models import PlayedGame, GamePositionAnalysis, OpeningRoot, OpeningLine
 
 PGN = '''[Event "Test"]
 [White "Alice"]
@@ -29,6 +29,22 @@ def make_game(text=PGN):
 
 
 class GameImportTests(TestCase):
+    def test_import_and_player_labels_work_without_saved_profiles(self):
+        from .game_views import game_data
+        text = PGN.replace('[White "Alice"]', '[White "Alice"]\n[WhiteElo "1234"]\n[BlackElo "?"]')
+        response = self.client.post(reverse('games_import'), {'pgn_text': text, 'nickname': 'ALICE'})
+        self.assertEqual(response.status_code, 302)
+        game = PlayedGame.objects.get()
+        self.assertEqual(game.player_side, 'w')
+        self.assertEqual(game_data(game)['players'], {
+            'w': {'name': 'Alice', 'rating': 1234},
+            'b': {'name': 'Bob', 'rating': None},
+        })
+        page = self.client.get(response.url)
+        self.assertEqual(page.status_code, 200)
+        self.assertNotContains(page, '/profilo/')
+        self.assertNotContains(page, 'profiles.css')
+
     def test_bare_fen_preserves_all_fields_and_has_one_frame(self):
         values=games.parse_import(FEN,'Posizione da studiare')[0]
         game=PlayedGame.objects.create(**values)
@@ -101,20 +117,49 @@ class GameImportTests(TestCase):
         self.assertFalse(games.repertoire_match(game)['matched'])
 
 
+class RemovedPersonalExercisesTests(TestCase):
+    def test_removed_exercise_pages_and_actions_are_unavailable(self):
+        game = make_game()
+        for path in ('/partite/esercizi/', '/partite/esercizi/1/risultato/',
+                     f'/partite/{game.pk}/esercizio/', f'/partite/{game.pk}/esercizi-errori/'):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, 404)
+                self.assertEqual(self.client.post(path, {'ply': 0}).status_code, 404)
+        self.assertTrue(PlayedGame.objects.filter(pk=game.pk).exists())
+
+    def test_archive_review_and_puzzles_have_no_exercise_controls_or_counters(self):
+        game = make_game()
+        for url in (reverse('games_list'), reverse('game_detail', args=[game.pk]),
+                    reverse('tattica'), reverse('game_delete', args=[game.pk])):
+            with self.subTest(url=url):
+                page = self.client.get(url)
+                self.assertEqual(page.status_code, 200)
+                for removed in ('Esercizi personali', 'esercizi personali collegati',
+                                'Esercizi da ripassare', 'Posizioni salvate', 'Dalle mie partite',
+                                'Salva per il ripasso', 'Riprova questa posizione',
+                                'id="savePosition"', 'id="retryPosition"', '/partite/esercizi/'):
+                    self.assertNotContains(page, removed)
+        review = self.client.get(reverse('game_detail', args=[game.pk]))
+        self.assertNotIn('exercises', review.context['game_data'])
+        self.assertNotIn('exercise', review.context['game_urls'])
+        self.assertNotIn('batch_exercises', review.context['game_urls'])
+        self.assertContains(review, 'id="reviewBoard"')
+        self.assertContains(review, 'id="evalChart"')
+        self.assertContains(review, 'id="bestLine"')
+
+
 class GameDeleteTests(TestCase):
     def setUp(self):
         self.game=make_game()
         self.other=make_game(PGN.replace('[White "Alice"]','[White "Carol"]'))
         self.url=reverse('game_delete',args=[self.game.pk])
-        for game,key in [(self.game,'a'*32),(self.other,'b'*32)]:
+        for game in (self.game, self.other):
             GamePositionAnalysis.objects.create(game=game,ply=0,cp=0,pv=['e2e4'],depth=14)
-            exercise=PersonalExercise.objects.create(game=game,ply=0,fen=game.start_fen,solution=['e2e4'],title='Ripasso')
-            PersonalExerciseAttempt.objects.create(exercise=exercise,key=key,move='e2e4',success=True)
 
     def test_get_shows_confirmation_and_counts_without_deleting(self):
         response=self.client.get(self.url)
         self.assertContains(response,'Alice — Bob')
-        self.assertContains(response,'1 posizioni analizzate · 1 esercizi personali collegati.')
+        self.assertContains(response,'1 posizioni analizzate.')
         self.assertContains(response,'Elimina definitivamente')
         self.assertEqual(PlayedGame.objects.count(),2)
 
@@ -128,8 +173,6 @@ class GameDeleteTests(TestCase):
         self.assertFalse(PlayedGame.objects.filter(pk=self.game.pk).exists())
         self.assertEqual(list(PlayedGame.objects.values_list('pk',flat=True)),[self.other.pk])
         self.assertEqual(GamePositionAnalysis.objects.get().game_id,self.other.pk)
-        self.assertEqual(PersonalExercise.objects.get().game_id,self.other.pk)
-        self.assertEqual(PersonalExerciseAttempt.objects.get().key,'b'*32)
         self.assertEqual(self.client.post(self.url,{'confirm':'delete'}).status_code,404)
 
     def test_delete_requires_csrf(self):
@@ -306,76 +349,3 @@ class RepertoireComparisonTests(TestCase):
         match=games.repertoire_match(make_game())
         self.assertNotIn('deviation_ply',match)
         self.assertIn('termina qui',match['message'])
-
-
-class PersonalExerciseTests(TestCase):
-    def test_standalone_fen_can_be_analysed_and_saved_as_an_exercise(self):
-        game=PlayedGame.objects.create(**games.parse_import(FEN)[0])
-        frames,_=games.game_frames(game)
-        board=chess.Board(frames[0]['fen'])
-        move=next(iter(board.legal_moves)).uci()
-        payload={'ply':0,'fen':frames[0]['fen'],'cp':20,'mate':None,'depth':14,'movetime':500,'pv':[move]}
-        self.assertEqual(self.post(reverse('game_analysis',args=[game.pk]),payload).status_code,200)
-        response=self.post(reverse('game_save_exercise',args=[game.pk]),{'ply':0})
-        self.assertEqual(response.status_code,200)
-        exercise=PersonalExercise.objects.get(game=game)
-        exercise.full_clean()
-        self.assertEqual(exercise.solution,[move])
-
-    def setUp(self):
-        self.game=make_game()
-        GamePositionAnalysis.objects.create(game=self.game,ply=0,cp=0,pv=['d2d4','d7d5'],depth=14,movetime=500)
-        self.save_url=reverse('game_save_exercise',args=[self.game.pk])
-
-    def post(self,url,data): return self.client.post(url,data=json.dumps(data),content_type='application/json')
-
-    def exercise(self):
-        self.assertEqual(self.post(self.save_url,{'ply':0}).status_code,200)
-        exercise=PersonalExercise.objects.get()
-        page=self.client.get(reverse('personal_exercises')+f'?id={exercise.pk}')
-        return exercise,page.context['exercise_data']
-
-    def test_save_is_unique_and_answer_is_not_in_initial_exercise_payload(self):
-        exercise,data=self.exercise()
-        self.post(self.save_url,{'ply':0})
-        self.assertEqual(PersonalExercise.objects.count(),1)
-        self.assertNotIn('solution',data)
-        self.assertContains(self.client.get(reverse('ripasso')),exercise.title)
-
-    def test_correct_answer_is_scheduled_once_even_after_retry(self):
-        exercise,data=self.exercise()
-        payload={'token':data['token'],'action':'move','move':'d2d4'}
-        url=reverse('personal_exercise_result',args=[exercise.pk])
-        self.assertTrue(self.post(url,payload).json()['success'])
-        self.post(url,payload)
-        exercise.refresh_from_db()
-        self.assertEqual(exercise.attempts,1)
-        self.assertEqual(exercise.successes,1)
-        self.assertEqual(PersonalExerciseAttempt.objects.count(),1)
-        self.assertGreater(exercise.due_at,timezone.now()+timedelta(hours=23))
-
-    def test_showing_solution_is_assisted_and_returns_to_review(self):
-        exercise,data=self.exercise()
-        result=self.post(reverse('personal_exercise_result',args=[exercise.pk]),{'token':data['token'],'action':'reveal'}).json()
-        self.assertFalse(result['success'])
-        self.assertTrue(result['assisted'])
-        self.assertEqual(result['san'],['d4','d5'])
-        exercise.refresh_from_db()
-        self.assertEqual(exercise.streak,0)
-
-    def test_wrong_legal_move_is_recorded_as_failure(self):
-        exercise,data=self.exercise()
-        result=self.post(reverse('personal_exercise_result',args=[exercise.pk]),{'token':data['token'],'action':'move','move':'e2e4'}).json()
-        self.assertFalse(result['success'])
-
-    def test_invalid_move_token_and_changed_solution_are_rejected(self):
-        exercise,data=self.exercise()
-        url=reverse('personal_exercise_result',args=[exercise.pk])
-        self.assertEqual(self.post(url,{'token':data['token'],'action':'move','move':'e2e5'}).status_code,400)
-        self.assertEqual(self.post(url,{'token':'bad','action':'reveal'}).status_code,400)
-        exercise.solution=['e2e4'];exercise.save()
-        self.assertEqual(self.post(url,{'token':data['token'],'action':'reveal'}).status_code,400)
-        self.assertEqual(PersonalExerciseAttempt.objects.count(),0)
-
-    def test_position_without_analysis_cannot_be_saved(self):
-        self.assertEqual(self.post(self.save_url,{'ply':2}).status_code,400)

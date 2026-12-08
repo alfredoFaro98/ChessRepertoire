@@ -1,0 +1,162 @@
+{
+  "repository": "https://github.com/lichess-org/lila",
+  "commit": "63b61af64fcb1e58e0f35c0c742b242ed22d58f3",
+  "sets": {
+    "merida": {
+      "author": "Armando Hernandez Marroquin",
+      "license": "GPL-2.0-or-later",
+      "license_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt"
+    },
+    "chessnut": {
+      "author": "Alexis Luengas",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/LexLuengas/chessnut-pieces/blob/master/LICENSE.txt"
+    }
+  },
+  "files": [
+    {
+      "path": "merida/wK.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/wK.svg",
+      "sha256": "3d029fd614be242e2281c3e308ffb10167880496b31d7b3eb4bd94b4423e8ac6",
+      "bytes": 3459
+    },
+    {
+      "path": "merida/wQ.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/wQ.svg",
+      "sha256": "af2097f7174a0a02ed33c62cede5ed85b96c2a01e4802ce1dd38215330858a3a",
+      "bytes": 4120
+    },
+    {
+      "path": "merida/wR.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/wR.svg",
+      "sha256": "e278fefe31910848aed6fa378ccc2d366db843aeb3fdeba5ec0635fea0e0616b",
+      "bytes": 977
+    },
+    {
+      "path": "merida/wB.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/wB.svg",
+      "sha256": "6de6976b55afe25791ddb0cc70cace85dc410253f43a4b7b87db1bd8ad0e01d4",
+      "bytes": 4500
+    },
+    {
+      "path": "merida/wN.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/wN.svg",
+      "sha256": "081d2ca7d7a168fc84b292326923a9086a3178db028b564c70f8eab8a96eaa01",
+      "bytes": 3945
+    },
+    {
+      "path": "merida/wP.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/wP.svg",
+      "sha256": "2d49d36334cd2836836ce7c25d63353222d10352b80d541bce77645e93707645",
+      "bytes": 2026
+    },
+    {
+      "path": "merida/bK.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/bK.svg",
+      "sha256": "6838fd128b1f2fc4f483e5a16cccf59848b0923c95ac75e3894f41eb1b3b2797",
+      "bytes": 4539
+    },
+    {
+      "path": "merida/bQ.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/bQ.svg",
+      "sha256": "5c5bf0da5453c6fef7bb3df00d94f28b86a22a38bd63988949d391f58d7f2516",
+      "bytes": 2554
+    },
+    {
+      "path": "merida/bR.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/bR.svg",
+      "sha256": "e76c948d92145b5e43f6e84c35481465cbb2271047ef568ac5dbb1ce1527cebe",
+      "bytes": 990
+    },
+    {
+      "path": "merida/bB.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/bB.svg",
+      "sha256": "5fd6779102126554c70f5ed99232008386a4dbb4913e10f88e6e2f4185750c4e",
+      "bytes": 3070
+    },
+    {
+      "path": "merida/bN.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/bN.svg",
+      "sha256": "16068e0d7f8bf3de6aa92d4577867f60b19a3e3507006cfdf619c515b8e8cc1e",
+      "bytes": 2991
+    },
+    {
+      "path": "merida/bP.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/merida/bP.svg",
+      "sha256": "09fe0648e683e4f2b24e39164644ae54db7ef5f61122dcb0c7ee927975b7a7c2",
+      "bytes": 933
+    },
+    {
+      "path": "chessnut/wK.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/wK.svg",
+      "sha256": "f64f2d088fe96a10fa77104cd1a42339e5495f56d6dcfda491298decbda7b2fa",
+      "bytes": 3740
+    },
+    {
+      "path": "chessnut/wQ.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/wQ.svg",
+      "sha256": "2d20b17499c7c268ca87f3c4038a3b1335e0a087010037b0d854f2f7f84aa254",
+      "bytes": 2110
+    },
+    {
+      "path": "chessnut/wR.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/wR.svg",
+      "sha256": "57d662b9b905a603e1cf28e36d61576dfd1a50695b23724c7189cd0f15736f03",
+      "bytes": 2235
+    },
+    {
+      "path": "chessnut/wB.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/wB.svg",
+      "sha256": "ec62a67ea0212ec75e151ff673b2ef27e33e1732665839148dfdd27c357ab096",
+      "bytes": 3719
+    },
+    {
+      "path": "chessnut/wN.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/wN.svg",
+      "sha256": "f0fac07e481f7b31d1b074e458908f8fcad9ee4abdc76d84c274b8c4f438e388",
+      "bytes": 881
+    },
+    {
+      "path": "chessnut/wP.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/wP.svg",
+      "sha256": "81cde9f22edf3f750a282335a6d1367f011642d5a9bb8a94c6c6859ab1b326ea",
+      "bytes": 658
+    },
+    {
+      "path": "chessnut/bK.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/bK.svg",
+      "sha256": "9e3c0ec404aec41dfabea96a204712c3feae80a456496ec0398499a1a77e642f",
+      "bytes": 2309
+    },
+    {
+      "path": "chessnut/bQ.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/bQ.svg",
+      "sha256": "cf47f78c1ad9a99163e942f70365f8dd2b6d911011a5d8298be3d0596ad924a2",
+      "bytes": 5090
+    },
+    {
+      "path": "chessnut/bR.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/bR.svg",
+      "sha256": "b588445132bd2295989b94b058d6ed91605b5dffbb5b4533a2f782848cae1684",
+      "bytes": 2051
+    },
+    {
+      "path": "chessnut/bB.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/bB.svg",
+      "sha256": "933697379921e0a36f17a6863f5324e7f05fa73b243dab3d94e5ce8c37d064c2",
+      "bytes": 3490
+    },
+    {
+      "path": "chessnut/bN.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/bN.svg",
+      "sha256": "8842b49915174de6d224273f9dffd2a84f65dc5fc2b67c83441cfbe1b423d008",
+      "bytes": 921
+    },
+    {
+      "path": "chessnut/bP.svg",
+      "url": "https://raw.githubusercontent.com/lichess-org/lila/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/chessnut/bP.svg",
+      "sha256": "22da60dfa9fc6bfb54b1ee369dc9e3555e567e43eaea0fccad2e0211259ff0aa",
+      "bytes": 764
+    }
+  ]
+}

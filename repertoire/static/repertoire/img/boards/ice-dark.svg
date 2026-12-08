@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <filter id="mineral" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="8" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#86a7ba" d="M0 0h256v256H0z"/>
+  <path fill="#e4f0f5" opacity=".13" d="m0 72 64-35 77 25 115-41v42L141 94 64 69 0 103zm0 124 90-35 77 29 89-30v29l-89 33-77-29-90 32z"/>
+  <path d="M0 0h256v256H0z" filter="url(#mineral)" opacity=".18"/>
+</svg>

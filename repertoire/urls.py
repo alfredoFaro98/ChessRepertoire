@@ -2,29 +2,35 @@ from django.urls import path
 from . import views
 from . import game_views
 from . import mate_views
+from . import puzzle_views
+from . import tactic_sessions
 
 urlpatterns = [
+    path('tattica/api/sessione/', tactic_sessions.begin, name='tactics_session_begin'),
+    path('tattica/api/sessione/fine/', tactic_sessions.finish, name='tactics_session_finish'),
+    path('tattica/sessioni/', tactic_sessions.history, name='tactics_sessions'),
+    path('tattica/sessione/', puzzle_views.start_session, name='tactics_start'),
+    path('tattica/storico/', puzzle_views.history, name='tactics_history'),
+    path('tattica/importa/', puzzle_views.import_catalog, name='tactics_import'),
+    path('tattica/preferiti/<int:pk>/', puzzle_views.favorite, name='puzzle_favorite'),
+    path('tattica/segnalazioni/', puzzle_views.reports, name='puzzle_reports'),
+    path('tattica/segnalazioni/<int:pk>/', puzzle_views.report_puzzle, name='puzzle_report'),
     path('matti/', mate_views.mates_list, name='mates_list'),
     path('matti/<slug:key>/esempi/<int:example>/completato/', mate_views.mate_example_complete, name='mate_example_complete'),
     path('matti/<slug:key>/', mate_views.mate_detail, name='mate_detail'),
     path('partite/', game_views.games_list, name='games_list'),
     path('partite/importa/', game_views.games_import, name='games_import'),
-    path('partite/esercizi/', game_views.personal_exercises, name='personal_exercises'),
-    path('partite/esercizi/<int:pk>/risultato/', game_views.personal_exercise_result, name='personal_exercise_result'),
     path('partite/<int:pk>/', game_views.game_detail, name='game_detail'),
     path('partite/<int:pk>/elimina/', game_views.game_delete, name='game_delete'),
     path('partite/<int:pk>/pgn/', game_views.game_download, name='game_download'),
     path('partite/<int:pk>/impostazioni/', game_views.game_settings, name='game_settings'),
     path('partite/<int:pk>/analisi/', game_views.game_analysis, name='game_analysis'),
-    path('partite/<int:pk>/esercizio/', game_views.game_save_exercise, name='game_save_exercise'),
     path('', views.main_menu, name='home'),
-    path('ripasso/', views.home, name='ripasso'),
     path('openings/', views.opening_list, name='opening_list'),
     path('openings/reset-progress/', views.openings_reset_all_progress, name='openings_reset_all_progress'),
     path('opening/<int:opening_id>/', views.opening_detail, name='opening_detail'),
     path('opening/<int:opening_id>/reset-progress/', views.opening_reset_progress, name='opening_reset_progress'),
     path('opening/<int:root_id>/line/<int:line_num>/', views.line_detail, name='line_detail'),
-    path('analisi-domande/', views.analisi_domande, name='analisi_domande'),
     path('minigiochi/', views.minigiochi, name='minigiochi'),
     path("opening/<int:pk>/download/", views.download_opening_lines, name="download_opening_lines"),
     path("opening/<int:pk>/favorite/", views.toggle_opening_favorite, name="toggle_opening_favorite"),

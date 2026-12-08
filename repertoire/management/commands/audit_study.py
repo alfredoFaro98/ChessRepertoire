@@ -1,7 +1,7 @@
 import json
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
-from repertoire.models import OpeningLine, FinaleLine, FinalePosizione, FinaleCapitolo, Puzzle, PlayedGame, GamePositionAnalysis, PersonalExercise
+from repertoire.models import OpeningLine, FinaleLine, FinalePosizione, FinaleCapitolo, Puzzle, PlayedGame, GamePositionAnalysis
 from repertoire.validation import position_board
 
 
@@ -14,9 +14,9 @@ class Command(BaseCommand):
 
     def handle(self, **options):
         issues, counts = [], {}
-        for model in (OpeningLine, FinaleLine, FinalePosizione, FinaleCapitolo, Puzzle, PlayedGame, GamePositionAnalysis, PersonalExercise):
+        for model in (OpeningLine, FinaleLine, FinalePosizione, FinaleCapitolo, Puzzle, PlayedGame, GamePositionAnalysis):
             counts[model.__name__] = model.objects.count()
-            for item in model.objects.all():
+            for item in model.objects.all().iterator(chunk_size=1000):
                 try:
                     if model is FinaleCapitolo:
                         if item.fen_preview:

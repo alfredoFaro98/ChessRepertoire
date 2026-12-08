@@ -2,11 +2,10 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261129">
+<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261208-manrope">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allenamento - {{ line.root.nome }} - Linea {{ line.numero }}</title>
-<script>(function(){ if(localStorage.getItem('darkMode')!=='0') document.documentElement.classList.add('dark'); })();</script>
 
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 <style>
@@ -64,21 +63,7 @@
   .breadcrumb-header a:hover { color: var(--accent); }
   .breadcrumb-header span { color: inherit; }
 
-  #darkToggle {
-    background: none;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    padding: 7px;
-    border-radius: var(--radius);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-  }
 
-  html:not(.dark) #darkToggle {
-    border-color: var(--border);
-  }
 
   .container {
     min-height: 0;
@@ -593,7 +578,7 @@
     gap: 4px;
     padding: 4px 8px;
     border-radius: var(--radius);
-    font-family: 'Segoe UI', monospace;
+    font-family:var(--font-family);
   }
 
   .move-chip.mine { background: var(--accent-soft); }
@@ -635,7 +620,7 @@
   <div class="context-toolbar">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <div class="breadcrumb-header">
-        <a href="{% url 'opening_list' %}">ChessRepertoire</a> &gt;
+        <a href="{% url 'opening_list' %}">ChessTrainer</a> &gt;
         <a href="{% url 'opening_detail' line.root.id %}">{{ line.root.nome }}</a> &gt;
         <span>Allenamento - Linea {{ line.numero }}</span>
         <p id="comp-count" style="margin:2px 0 0;font-size:13px;opacity:0.8;">Completata {{ line.completamenti }} volte</p>
@@ -647,7 +632,7 @@
     <section class="panel board-stage">
       <div class="board-stage-head">
         <div class="board-stage-label">Allenamento attivo</div>
-        <h1 class="board-stage-title">{{ line.root.nome }} - Linea {{ line.numero }}</h1>
+        <h1 class="board-stage-title">{% if line.titolo %}{{ line.titolo }}{% else %}{{ line.root.nome }} - Linea {{ line.numero }}{% endif %}</h1>
       </div>
 
       <div id="boardStage" class="board-stage-body" style="gap: 12px;">
@@ -712,6 +697,12 @@
         <div id="feedback"></div>
         <p id="trainingSaveStatus" class="ta-muted" role="status"></p>
         <button id="retryTrainingBtn" type="button" class="btn light" hidden>Riprova salvataggio</button>
+      {% if line.note %}
+      <details class="engine-analysis opening-lesson">
+        <summary>Guida della linea · piani ed errori tipici</summary>
+        <div style="font-size:14px;line-height:1.55;padding:10px 0;max-height:200px;overflow-y:auto;">{{ line.note|linebreaksbr }}</div>
+      </details>
+      {% endif %}
       <details class="engine-analysis">
         <summary>Analisi del motore</summary>
         <button id="flipAnalysisBoard" class="btn light" type="button">Ruota scacchiera</button>
@@ -1201,22 +1192,6 @@
 })();
 </script>
 
-<script>
-(function(){
-  var btn = document.getElementById('darkToggle');
-  if (!btn) return;
-  btn.innerHTML = document.documentElement.classList.contains('dark')
-    ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-    : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-  btn.addEventListener('click', function(){
-    var isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('darkMode', isDark ? '1' : '0');
-    btn.innerHTML = isDark
-      ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-      : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-  });
-})();
-</script>
 
 </main>
 </body>

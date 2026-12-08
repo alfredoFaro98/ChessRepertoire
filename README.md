@@ -1,10 +1,26 @@
-# Chess Repertoire su Windows
+# ChessTrainer su Windows
 
 Applicazione Django locale disponibile su http://127.0.0.1:5076.
 
 ## Aspetto
 
-La pagina iniziale `/` e il **Menu principale**, con dodici accessi a studio,
+La voce **Impostazioni** in fondo alla sidebar apre un modale condiviso da
+tutte le pagine. Le sezioni Scacchiere, Pezzi, Sfondo e Preimpostati offrono sei
+scacchiere (incluse texture legno e ghiaccio), tre set di pezzi, tema chiaro o
+scuro, quattro sfondi e quattro abbinamenti pronti. Le selezioni aggiornano
+soltanto l'anteprima fino a **Salva**; chiudere annulla le modifiche. Ripristina
+predefiniti prepara i valori iniziali nell'anteprima, da confermare con Salva.
+
+Le preferenze sono conservate nel browser e sincronizzate tra le schede dello
+stesso browser. La precedente preferenza `darkMode` viene riconosciuta. Colori,
+texture e pezzi si applicano a scacchiere interattive e miniature SVG senza
+modificare posizioni, orientamento, evidenziazioni o progressi. Non occorre
+scaricare risorse esterne durante l'uso: pezzi e texture sono serviti dal PC.
+Le fonti e le licenze dei set aggiunti sono in
+`repertoire/static/repertoire/pieces/{merida,chessnut}/ATTRIBUTION.md` e
+`LICENSE.txt`, con manifest delle fonti fissate e hash in `pieces/SOURCES.json`.
+
+La pagina iniziale `/` e il **Menu principale**, con sette accessi a studio,
 allenamento, analisi e importazione. Le aperture hanno la pagina dedicata
 `/openings/`; il logo e la voce Menu principale riportano sempre alla scelta
 delle funzionalita.
@@ -76,11 +92,31 @@ dall'applicazione e non sostituiscono un backup aggiornato di SQL Server.
 
 ## Avvio automatico
 
-Apollo Suite richiama `scripts/start-chess.ps1` all'accesso a Windows tramite il
-collegamento gia presente nella cartella Esecuzione automatica. Usa SQL Server;
+Apollo Suite richiama `scripts/start-chess.ps1` all'accesso a Windows tramite
+l'attività pianificata **Apollo Suite - Avvio automatico**. Usa SQL Server;
 non servono variabili impostate nella sessione di migrazione.
 Non e un servizio Windows eseguito prima del login. Apollo mostra la scheda su
 http://localhost:5050.
+
+Lo script attende che il database configurato risponda a `SELECT 1` prima di
+avviare Django (fino a 180 secondi), perché all'accesso il servizio SQL Server
+può essere avviato ma non ancora pronto ad accettare connessioni. Il comando
+`python manage.py wait_for_database --timeout 180 --interval 3` effettua questo
+controllo senza modificare dati o eseguire migrazioni. I tentativi usano timeout
+brevi e non cambiano la configurazione delle normali connessioni dell'app.
+
+L'avvio resta nascosto, impedisce avvii simultanei e riprova fino a tre volte
+se il server termina durante la partenza. Viene considerato riuscito solo
+dopo una risposta HTTP 200 da `/openings/`, che legge il database. Un server
+già attivo viene riutilizzato. I log sono in `.local/startup.log`,
+`.local/database-ready*.log`, `.local/stdout.log` e `.local/stderr.log`.
+Per un controllo manuale o un riavvio dopo che l'app si è chiusa:
+
+```powershell
+.\scripts\start-chess.ps1
+```
+
+Non occorre aprire manualmente SQL Server né il terminale dopo ogni accesso.
 
 ## Aggiornamenti e controlli
 
@@ -170,26 +206,14 @@ La sezione `/partite/` conserva le partite giocate separatamente dal repertorio:
    rotazione della scacchiera; senza analisi disponibile il flag e disabilitato.
    Colore e simbolo restano sulla casa di arrivo effettiva del pezzo giocato,
    anche quando la freccia del confronto e visibile.
-5. Usare "Riprova questa posizione" oppure "Salva per il ripasso". La risposta
-   resta nascosta fino al tentativo o alla richiesta della soluzione. Si allena
-   la prima mossa proposta dall'analisi salvata; altre mosse possono essere
-   giocabili. Un altro scacco matto immediato viene comunque accettato. La
-   variante completa disponibile serve a studiare il seguito.
-
 Una FEN viene conservata con tutti i sei campi, inclusi arrocco, en passant e
 contatori, ed esportata come PGN con intestazioni SetUp/FEN. Si analizza una sola
-posizione, senza inventare uno storico. Dalla variante calcolata si puo salvare
-un esercizio personale anche senza mosse precedenti. Le FEN non valide vengono
-rifiutate prima di creare dati.
+posizione, senza inventare uno storico. Le FEN non valide vengono rifiutate
+prima di creare dati.
 
-Gli esercizi personali sono visibili anche nella pagina Ripasso quando scadono.
-Una risposta corretta pianifica intervalli di 1, 2, 4, 8, 16 e fino a 30 giorni;
-errore o soluzione mostrata fanno tornare la posizione dopo 12 ore. Questi
-esercizi non cambiano il rating dei puzzle Lichess. I tentativi firmati evitano
-duplicati quando un salvataggio viene ripetuto. Il browser conserva nella
-sessione la risposta ancora da inviare e la ritenta alla riapertura dell'esercizio.
-Se si aggiorna solo la variante, i progressi restano; se cambia la prima mossa
-proposta, l'esercizio torna da ripassare.
+La funzionalità Esercizi personali è stata eliminata: pagina, contatori,
+salvataggio dalle analisi e tentativi dedicati non sono più disponibili.
+La migrazione `0029_remove_personal_exercises` rimuove i relativi modelli.
 
 Il confronto col repertorio indica la sequenza coperta e la prima deviazione,
 specificando chi l'ha giocata e le alternative memorizzate. Rispetta le mosse
@@ -206,9 +230,9 @@ mancanti e cambi di motore interrompono la curva. Senza analisi compare
 "Analisi da avviare"; una FEN singola mostra il diagramma senza inventare uno
 storico. Aprire l'archivio non avvia il motore. Ogni partita o FEN ha un pulsante
 "Elimina": apre una pagina
-di conferma con il contenuto selezionato e i conteggi di analisi ed esercizi
-collegati. La conferma elimina definitivamente anche questi dati e i tentativi
-degli esercizi; "Annulla" torna all'elenco. Filtri e pagina vengono mantenuti.
+di conferma con il contenuto selezionato e il conteggio delle analisi
+collegate. La conferma elimina definitivamente anche questi dati;
+"Annulla" torna all'elenco. Filtri e pagina vengono mantenuti.
 La cancellazione richiede un POST protetto da CSRF.
 Tutti i dati dei nuovi modelli sono inclusi nei backup SQL Server.
 
@@ -258,17 +282,18 @@ il passaggio al successivo attende la conferma del server.
 
 ### Prima di muovere
 
-La voce **Prima di muovere** nel menu apre `/analisi-domande/`, ampliando la
-pagina esistente senza cambiare indirizzo. Contiene sei controlli rapidi
-spuntabili e 37 domande con spiegazioni su minacce avversarie, sicurezza,
-candidate, calcolo, scambi, apertura, finale e gestione del tempo. Ricerca e
-filtri permettono di consultare soltanto la situazione pertinente.
+Il pulsante flottante verde **+**, disponibile anche durante revisione e
+allenamenti, apre il modale **Prima di muovere**. Non ha più una pagina o una
+voce nel menu: `/analisi-domande/` è stata rimossa. Il contenuto è una lista
+semplice di sei controlli spuntabili; **Altre domande** raccoglie le 37 domande
+originali in gruppi richiudibili, senza card interne.
 
-Le spunte sono una routine temporanea: **Nuova posizione**, ricaricamento e
-ritorno alla pagina le azzerano, senza modificare rating o progressi. Non
-certificano la correttezza della mossa. I testi sono promemoria didattici
-originali e non sono attribuiti a un campione; la pagina evita tempi fissi per
-mossa e chiarisce che uno scacco non e automaticamente una buona scelta.
+Il modale si chiude con X, Escape o clic sullo sfondo, ripristinando il focus
+sul pulsante. Le scorciatoie della scacchiera restano sospese mentre è aperto.
+Le spunte rimangono alla riapertura sulla stessa pagina; **Azzera spunte** e
+il ricaricamento le azzerano. Non modificano rating o progressi. Il contenuto
+è condiviso tramite il tag `thinking_modal` della libreria `study_tools`;
+stile e comportamento sono in `thinking-modal.css` e `thinking-modal.js`.
 
 ### Raccolta di matti
 
@@ -328,7 +353,7 @@ Per installarli o ripristinarli eseguire:
 Il comando e ripetibile e conserva rating, tentativi e ripassi dei puzzle gia
 presenti. L'allenamento usa `/tattica/allena/?raccolta=matti`: scelta del tema,
 misto, punti deboli, ripasso e quiz restano nella raccolta di matti. I progressi
-sono condivisi con gli stessi puzzle gia presenti in Tattica.
+sono condivisi con gli stessi puzzle gia presenti in Puzzle.
 Fonti e condizioni di selezione sono in `repertoire/data/MATES-SOURCES.txt`.
 
 Il pacchetto tattico iniziale comprende 341 puzzle reali su 33 temi, con almeno 12 puzzle
@@ -390,3 +415,175 @@ punti deboli e ripasso separati dai matti. Fonti e limiti della verifica sono in
 `seed_re_e_pedone.py` e uno script facoltativo di sostituzione del capitolo,
 non una migrazione: cancella il contenuto esistente del capitolo e i progressi
 associati. Non va eseguito durante un aggiornamento ordinario.
+
+
+## Giocatori PGN e cataloghi tattici
+
+La revisione mostra nome, colore e rating PGN dei due giocatori sopra e sotto
+la scacchiera. Le etichette seguono la rotazione e il giocatore al tratto viene
+evidenziato. Il rating assente non viene inventato. I nomi sono semplici
+etichette: la funzionalità Andamento e la pagina `/profilo/` sono state
+eliminate, insieme ai profili e agli alias salvati. Il colore durante
+l’importazione si può indicare direttamente oppure tramite nickname.
+
+Da `/tattica/` è possibile salvare la configurazione della prossima sessione:
+fonte, tema, intervallo di rating, difficoltà adattiva, tag dell'apertura,
+numero di esercizi, tempo massimo, intervallo prima delle ripetizioni, pesi del
+misto e aggiornamento facoltativo del rating. Nuovi, errori dell'ultimo
+tentativo, ripassi dovuti, consolidamento, punti deboli e preferiti hanno
+selezioni distinte. I pesi iniziali sono 70/20/10 e regolano la probabilità fra
+categorie disponibili: non promettono quote esatte in ogni piccola sessione.
+Il tempo massimo impedisce di caricare un altro esercizio; quello in corso
+può essere completato.
+
+L'identità della posizione è l'hash della FEN dopo la mossa iniziale avversaria,
+con pezzi, turno, arrocco ed en passant legale, senza i contatori. Le sessioni
+escludono anche duplicati con ID diversi. Solo nuovi esclude tutte le posizioni
+già tentate; gli altri filtri non vengono allargati silenziosamente quando la
+selezione termina. Configurazione e preferiti sono nel database; sessione in
+corso e salvataggio in sospeso sono nella sessionStorage del browser, con token
+firmato e invio ripetibile. Non svuotare i dati del browser con eventi pendenti.
+
+`/tattica/storico/` conserva gli esiti, distingue aiuti e soluzione mostrata,
+mostra tempi e consente di riaprire un esercizio. I rating interni di Lichess e
+Chess.com sono calcolati separatamente e non sono i rating ufficiali degli
+account. La modalità libera conserva lo storico senza aggiornare il rating.
+
+`/tattica/importa/` legge il catalogo Chess.com di
+https://github.com/IchNukeDichWeg/chess.com-puzzles (snapshot v2 del 16 settembre
+2026). Sono supportati CSV, ZIP CSV e campioni JSON fino a 20 MB. Il CSV viene
+letto progressivamente, il TCN viene convertito in UCI e ogni sequenza viene
+validata. Il catalogo non fornisce temi tattici o tag di apertura; questi filtri
+restano disponibili per i puzzle Lichess che li possiedono. Gli ID Chess.com
+sono conservati come `cc:<id>`. Le importazioni aggiungono soltanto nuove
+posizioni, a blocchi; in caso di interruzione, i blocchi già salvati restano e
+si può riprendere senza duplicarli.
+
+Il catalogo ZIP completo scaricato è in
+`.local/catalogs/chesscom-puzzles-csv.zip`. La prima importazione ha aggiunto
+12.000 posizioni ai precedenti 863 puzzle Lichess. Dalla pagina di importazione
+si possono aggiungere altri gruppi, anche filtrando il rating, usando il pulsante
+per il catalogo locale senza doverlo caricare di nuovo. Comando equivalente:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_chesscom_puzzles --download --limit 12000
+# --file permette di importare un CSV/ZIP CSV/JSON già disponibile.
+# --min-rating, --max-rating e --min-attempts aggiungono filtri.
+```
+
+La migrazione `0024_profiles_puzzle_catalog` aggiunge profili, preferenze,
+preferiti e indice delle posizioni, indicizzando anche i puzzle precedenti.
+La successiva `0028_delete_playerprofile` rimuove il modello dei profili dopo
+l'eliminazione della funzionalità Andamento; partite e storico Puzzle restano
+indipendenti da questo modello.
+Prima dell'aggiornamento è stato creato e verificato il backup SQL Server
+`D:\Sqlserver\MSSQL17.MSSQLSERVER\MSSQL\Backup\ChessRepertoire-before-profiles-puzzles-20261207.bak`.
+
+
+### Catalogo completo e segnalazioni dei puzzle
+
+L'importazione completa del 7 dicembre 2026 ha esaminato tutte le **952.898**
+righe dello ZIP v2: **950.991** puzzle Chess.com disponibili, **1.907** posizioni
+duplicate escluse, **0** soluzioni non valide, **0** record mancanti inattesi.
+Con i precedenti **863** puzzle Lichess, il totale è **951.854**. Sono state
+aggiunte **938.991** posizioni rispetto al primo caricamento. La riconciliazione
+completa con il file sorgente è in `.local/full-catalog-audit.json`.
+
+Il caricamento usa blocchi atomici e array ODBC con buffer limitati; conserva
+ID e progressi già presenti e può essere ripreso. Le statistiche per tema
+vengono aggregate nel database. La migrazione `0025` aggiunge gli indici per
+fonte/rating, tentativi e ultima attività, per mantenere utilizzabile la raccolta
+completa. L'audit dei dati legge gli oggetti progressivamente.
+
+Durante l'allenamento, **⚑ Segnala errore nel puzzle** permette di salvare una
+nota facoltativa fino a 1000 caratteri. Non registra un tentativo sbagliato e
+non cambia il rating né i tentativi già registrati. Il puzzle segnalato può
+essere saltato senza incrementare i completamenti e viene escluso da tutte
+le selezioni automatiche, anche preferiti e ripasso. Resta apribile direttamente
+per verificarlo. Il flag si può rimuovere dalla scacchiera o da
+`/tattica/segnalazioni/`; la nota resta consultabile nella vista di tutte le
+segnalazioni. Le annotazioni sono soltanto locali e non vengono inviate a
+Chess.com o Lichess. La migrazione `0026` le conserva in una tabella separata
+dai tentativi e dal catalogo.
+
+Verifica: 143 test Django superati, più prova nel browser di segnalazione,
+ricaricamento, salto senza penalità, elenco e rimozione del flag. I test nel
+browser hanno usato un database separato. Tutte le righe del catalogo sono
+state riconciliate con gli ID e le posizioni importate.
+
+
+### Allenamento compatto, attività e sessioni persistenti
+
+La pagina Puzzle si apre con un grafico a linee degli ultimi 30 giorni:
+numero giornaliero di esercizi affrontati, corretti senza aiuti e da rivedere.
+Il grafico usa i tentativi reali già salvati e non rappresenta il rating.
+I giorni senza attività valgono zero. Il pulsante Play accanto al grafico
+avvia un nuovo allenamento misto, con contatori inizialmente a zero.
+La configurazione **La tua prossima sessione** è chiusa per default e si apre
+con un clic; errori di validazione la riaprono per poterli correggere.
+
+Il pannello della scacchiera riunisce i comandi in una sola scheda compatta,
+con modalità, statistiche e azioni allineate. Mostra **Di fila** per i corretti
+consecutivi senza errori o aiuti, oltre a esercizi affrontati, corretti,
+da rivedere e serie migliore della sessione. **Termina** conclude la sessione;
+lo storico è in `/tattica/sessioni/`, con dettaglio dei singoli esercizi.
+Ogni avvio dal Play, dai selettori di modalità o dalla configurazione genera
+una sessione distinta. Ricaricare la pagina riprende la stessa sessione.
+
+La migrazione `0027` aggiunge TacticSession e il collegamento facoltativo sui
+tentativi. I contatori vengono aggiornati dal server nella stessa transazione
+del risultato e sono protetti dalle ricevute dei tentativi: ritentare un
+salvataggio non aumenta due volte i conteggi o la serie. Un errore viene
+contato al primo risultato registrato per quell'esercizio; correggere poi
+la mossa nello stesso tentativo non lo trasforma in un successo autonomo.
+Aiuti e soluzioni mostrate contano come esercizi da rivedere e interrompono
+la serie. I flag dei problemi del catalogo non sono tentativi sbagliati.
+
+Le sessioni non vengono ricostruite retroattivamente dai vecchi tentativi,
+perché non era registrato dove iniziavano e finivano. Questi tentativi restano
+nel loro storico e contribuiscono al grafico giornaliero. Le nuove sessioni
+rimangono nel database anche dopo aver chiuso il browser; quelle lasciate
+senza premere Termina sono indicate come non concluse.
+
+La selezione delle case usa un unico flusso di eventi pointer per mouse e
+schermi touch, evitando la doppia attivazione attraverso eventi sintetici.
+Gli indicatori delle mosse legali vengono ripristinati anche dopo animazioni,
+snapback e ridimensionamento. Provati nel browser un puzzle di tre risposte,
+la persistenza dei contatori al ricaricamento, un nuovo avvio dal Play,
+lo storico di sessioni separate e l'apertura/chiusura delle impostazioni.
+
+## Repertori contro il Gambetto di Donna
+
+`python manage.py seed_queens_gambit` aggiunge due gruppi per il Nero:
+
+- **Gambetto di Donna Rifiutato**: 16 linee, sistema ortodosso, liberazione
+  di Capablanca, cambio/Carlsbad, Bf4, sviluppo con e3, Catalana e trasposizioni.
+- **Difesa Slava**: 16 linee, classica con ...dxc4 e ...Bf5, cambio, e3,
+  Qb3, Ne5, Bled, Geller, fianchetto e diramazione ...a6 contro Nc3/e3.
+
+Le prime sei linee di ciascun gruppo costituiscono il percorso iniziale;
+le altre approfondiscono deviazioni e ordini di mosse. Le note originali
+spiegano piani ed errori tipici e sono consultabili nella **Guida della linea**,
+chiusa per default sia nel dettaglio sia nell'allenamento. Sono esempi di
+risposte del Bianco, non varianti forzate né un repertorio completo contro
+qualsiasi seconda mossa dopo 1.d4.
+
+Il pacchetto è in `repertoire/data/queens-gambit-repertoires.json`, con fonti
+e attribuzioni (nomenclatura ECO confrontata con lichess-org/chess-openings,
+CC0). Tutte le mosse sono validate con python-chess; il controllo rileva anche
+risposte del Nero discordanti dopo trasposizioni. Le risposte sono state
+riesaminate con Stockfish 19 WASM. Non è una promessa di valutazione perfetta
+o di copertura esaustiva delle alternative avversarie.
+
+L'importazione è atomica e ripetibile: conserva descrizioni, note, mosse e
+progressi già presenti; riconosce le linee per titolo oppure PGN e aggiunge
+numeri dopo quelli esistenti. Se entrambi vengono modificati, la linea non
+è più riconoscibile dal pacchetto e va gestita manualmente prima di importare
+di nuovo. Collisioni ambigue o gruppi omonimi per il Bianco interrompono
+l'importazione senza modifiche parziali. Le nuove linee sono orientate al Nero.
+La lista mostra i titoli e segue inizialmente i numeri, come i pulsanti di
+navigazione dell'allenamento; ordinare per mosse o completamenti mantiene
+visibile il numero reale della linea.
+
+Prima dell'importazione è stato verificato un backup SQL Server con CHECKSUM:
+`D:\Sqlserver\MSSQL17.MSSQLSERVER\MSSQL\Backup\ChessRepertoire-before-queens-gambit-20261207.bak`.

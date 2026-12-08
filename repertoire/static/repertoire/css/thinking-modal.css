@@ -1,0 +1,70 @@
+html.thinking-modal-open,
+html.thinking-modal-open body { overflow:hidden; }
+
+.thinking-fab {
+  position:fixed; right:20px; bottom:20px; z-index:1200;
+  display:grid; place-items:center; width:56px; height:56px; padding:0;
+  border:1px solid var(--accent-border); border-radius:50%;
+  background:var(--accent); color:var(--accent-foreground);
+  box-shadow:0 4px 16px #0004; cursor:pointer;
+}
+.thinking-fab:hover { background:var(--accent-strong); }
+body.suite-nav-open .thinking-fab { visibility:hidden; pointer-events:none; }
+.thinking-fab svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; }
+.thinking-fab:focus-visible,
+.thinking-dialog button:focus-visible,
+.thinking-dialog summary:focus-visible,
+.thinking-dialog input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.thinking-fab:focus-visible { outline-color:var(--text); }
+
+dialog.thinking-dialog {
+  box-sizing:border-box; width:min(640px, calc(100vw - 32px));
+  max-width:none; max-height:calc(100dvh - 40px); margin:auto; padding:0;
+  border:1px solid var(--border); border-radius:12px;
+  background:var(--bg-card); color:var(--text); font-family:var(--font-family);
+  box-shadow:0 18px 70px #0006; overflow:hidden;
+}
+dialog.thinking-dialog[open] { display:flex; flex-direction:column; }
+.thinking-dialog::backdrop { background:#07110cb3; backdrop-filter:blur(3px); }
+.thinking-modal-header {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  flex:0 0 auto; padding:16px 18px 12px; border-bottom:1px solid var(--border);
+}
+.thinking-modal-header h2 { margin:0; font-size:21px; line-height:1.3; }
+.thinking-dialog .thinking-close {
+  display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px;
+  padding:0; border:0; border-radius:6px; background:transparent; color:var(--text-muted); cursor:pointer;
+}
+.thinking-dialog .thinking-close:hover { background:var(--surface-alt); color:var(--text); }
+.thinking-close svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.thinking-modal-body { padding:4px 20px 18px; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.thinking-quick-list { margin:0; padding:0; list-style:none; counter-reset:thinking-check; }
+.thinking-quick-list > li { margin:0; padding:0; border-bottom:1px solid var(--border); }
+.thinking-dialog .thinking-check { display:flex; align-items:flex-start; gap:12px; margin:0; padding:14px 0; cursor:pointer; }
+.thinking-check input[type=checkbox] { width:18px; height:18px; flex:0 0 18px; margin:2px 0 0; accent-color:var(--accent); cursor:pointer; }
+.thinking-check > span { min-width:0; }
+.thinking-check strong { display:block; font-size:14px; line-height:1.45; font-weight:700; }
+.thinking-check small { display:block; margin-top:4px; color:var(--text-muted); font-size:12px; line-height:1.5; }
+.thinking-check:has(input:checked) strong { color:var(--accent); }
+.thinking-check-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0 16px; font-size:12px; }
+.thinking-dialog .thinking-reset { border:0; background:transparent; padding:5px 0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; }
+#thinkingStatus { color:var(--text-muted); font-variant-numeric:tabular-nums; }
+.thinking-more { border-top:1px solid var(--border); padding-top:14px; }
+.thinking-more > summary { color:var(--text); font-size:14px; font-weight:700; cursor:pointer; }
+.thinking-topics { margin-top:10px; }
+.thinking-topic { border-bottom:1px solid var(--border); }
+.thinking-topic > summary { padding:12px 0; font-size:13px; font-weight:600; cursor:pointer; }
+.thinking-question-list { margin:0; padding:0 0 2px 18px; }
+.thinking-question-list li { margin:0 0 14px; padding-left:2px; }
+.thinking-question-list strong { font-size:13px; line-height:1.5; }
+.thinking-question-list p { margin:4px 0 0; color:var(--text-muted); font-size:12px; line-height:1.6; }
+
+@media (max-width:640px) {
+  .thinking-fab { width:48px; height:48px; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .thinking-fab svg { width:24px; height:24px; }
+  dialog.thinking-dialog { width:calc(100vw - 20px); max-height:calc(100dvh - 24px); border-radius:10px; }
+  .thinking-modal-header { padding:12px 14px 10px; }
+  .thinking-modal-header h2 { font-size:19px; }
+  .thinking-modal-body { padding:2px 14px 14px; }
+  .thinking-dialog .thinking-check { gap:10px; padding:12px 0; }
+}

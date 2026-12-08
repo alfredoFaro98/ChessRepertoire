@@ -244,6 +244,8 @@ class Puzzle(models.Model):
     game_url = models.CharField(max_length=200, blank=True, default="")
     opening_tags = models.CharField(max_length=200, blank=True, default="")
     source = models.CharField(max_length=20, blank=True, default="")
+    position_key = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    favorite = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     attempt_count = models.PositiveIntegerField(default=0)
@@ -255,20 +257,61 @@ class Puzzle(models.Model):
 
     class Meta:
         ordering = ["rating", "id"]
+        indexes = [
+            models.Index(fields=['source', 'rating', 'id'], name='puzzle_source_rating_idx'),
+            models.Index(fields=['attempt_count'], name='puzzle_attempt_count_idx'),
+            models.Index(fields=['last_attempt_at'], name='puzzle_last_attempt_idx'),
+        ]
 
     def __str__(self):
         return f"Puzzle {self.lichess_id} ({self.rating})"
 
     @property
     def lichess_url(self):
+        if self.source == 'chesscom':
+            return f"https://www.chess.com/puzzles/problem/{self.lichess_id.removeprefix('cc:')}"
         return f"https://lichess.org/training/{self.lichess_id}"
+
+    @property
+    def provider(self):
+        return 'chesscom' if self.source == 'chesscom' else 'lichess'
+
+    def save(self, *args, **kwargs):
+        from .puzzle_catalog import position_key
+        self.position_key = position_key(self.fen, self.moves)
+        if kwargs.get('update_fields') and ({'fen', 'moves'} & set(kwargs['update_fields'])):
+            kwargs['update_fields'] = set(kwargs['update_fields']) | {'position_key'}
+        super().save(*args, **kwargs)
 
     def clean(self):
         from .validation import puzzle_line
         puzzle_line(self.fen, self.moves)
 
 
+class PuzzleReport(models.Model):
+    puzzle = models.OneToOneField(Puzzle, on_delete=models.CASCADE, related_name='issue_report')
+    active = models.BooleanField(default=True, db_index=True)
+    note = models.CharField(max_length=1000, blank=True, default='')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class TacticSession(models.Model):
+    id = models.CharField(max_length=32, primary_key=True)
+    mode = models.CharField(max_length=20, default='misto')
+    config = models.JSONField(default=dict)
+    started_at = models.DateTimeField(default=timezone.now, db_index=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+    total = models.PositiveIntegerField(default=0)
+    correct = models.PositiveIntegerField(default=0)
+    errors = models.PositiveIntegerField(default=0)
+    assisted = models.PositiveIntegerField(default=0)
+    streak = models.PositiveIntegerField(default=0)
+    best_streak = models.PositiveIntegerField(default=0)
+
+
 class PuzzleAttempt(models.Model):
+    session = models.ForeignKey(TacticSession, null=True, blank=True, on_delete=models.SET_NULL, related_name='attempts')
     submission_key = models.CharField(max_length=32, unique=True, null=True, blank=True)
     puzzle = models.ForeignKey(Puzzle, on_delete=models.CASCADE, related_name="attempts")
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
@@ -300,6 +343,10 @@ class TrainingEventReceipt(models.Model):
     scope = models.CharField(max_length=120)
     response = models.JSONField()
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class TacticsPreference(models.Model):
+    config = models.JSONField(default=dict)
 
 
 class PlayedGame(models.Model):
@@ -363,47 +410,6 @@ class GamePositionAnalysis(models.Model):
             frames, _ = game_frames(self.game)
             validated_analysis(dict(analysis_payload(self),fen=frames[self.ply]['fen']),self.game)
         except (ValueError, TypeError, IndexError) as exc: raise ValidationError(str(exc)) from exc
-
-
-class PersonalExercise(models.Model):
-    game = models.ForeignKey(PlayedGame, on_delete=models.CASCADE, related_name='exercises')
-    ply = models.PositiveIntegerField()
-    fen = models.CharField(max_length=255)
-    solution = models.JSONField(default=list)
-    title = models.CharField(max_length=200)
-    notes = models.TextField(blank=True)
-    attempts = models.PositiveIntegerField(default=0)
-    successes = models.PositiveIntegerField(default=0)
-    streak = models.PositiveIntegerField(default=0)
-    due_at = models.DateTimeField(default=timezone.now, db_index=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ['due_at', 'id']
-        constraints = [models.UniqueConstraint(fields=['game', 'ply'], name='uniq_personal_exercise_ply')]
-
-    def clean(self):
-        from django.core.exceptions import ValidationError
-        from .games import game_frames
-        from .validation import position_board
-        try:
-            frames, _ = game_frames(self.game)
-            if not 0 <= self.ply < len(frames) or frames[self.ply]['fen'] != self.fen:
-                raise ValueError('La posizione non corrisponde alla partita di origine.')
-            if not isinstance(self.solution,list) or not 1 <= len(self.solution) <= 8:
-                raise ValueError('Soluzione non valida.')
-            board = position_board(self.fen)
-            for uci in self.solution: board.push_uci(uci)
-        except (ValueError, TypeError, IndexError) as exc: raise ValidationError(str(exc)) from exc
-
-
-class PersonalExerciseAttempt(models.Model):
-    key = models.CharField(max_length=32, primary_key=True)
-    exercise = models.ForeignKey(PersonalExercise, on_delete=models.CASCADE, related_name='results')
-    move = models.CharField(max_length=5, blank=True)
-    success = models.BooleanField(default=False)
-    assisted = models.BooleanField(default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
 
 
 class MateExampleCompletion(models.Model):

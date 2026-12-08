@@ -19,8 +19,9 @@ function harness(position=false,existing=[],scenario={}) {
   const $=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);};
   const board=new Chess(scenario.fen),frames=[{fen:board.fen()}],moves=[];
   if(!position) for(const san of scenario.sans || ['e4','e5']) {const m=board.move(san);moves.push(Object.assign({ply:moves.length+1,label:san,side:m.color,uci:m.from+m.to+(m.promotion || ''),category:'pending',quality:'Da analizzare',loss:null,best:'',pv:[]},scenario.review));frames.push({fen:board.fen()});}
-  const data={frames,moves,analyses:existing,is_position:position,engine_name:scenario.engineName,exercises:[],side:'',repertoire:{matched:false,message:'Confronto'}};
-  $('game-data').textContent=JSON.stringify(data);$('game-urls').textContent=JSON.stringify({analysis:'/analysis/',exercise:'/exercise/',settings:'/settings/'});
+  const data={frames,moves,analyses:existing,is_position:position,engine_name:scenario.engineName,side:scenario.side || '',players:scenario.players,repertoire:{matched:false,message:'Confronto'}};
+  $('game-data').textContent=JSON.stringify(data);$('game-urls').textContent=JSON.stringify({analysis:'/analysis/',settings:'/settings/'});
+  $('evalChart').clientWidth=scenario.chartWidth || 600;
   $('showBestMove').checked=/<input\b[^>]*id="showBestMove"[^>]*\bchecked\b/.test(template);
   class Runner {
     constructor(options){this.options=options;this.running=false;runner=this;}
@@ -28,9 +29,9 @@ function harness(position=false,existing=[],scenario={}) {
     pause(){this.paused=true;}
     finish(ply){const analysis={ply,cp:30,mate:null,depth:14,movetime:500,engine:'Test',pv:[ply?'e7e5':'e2e4']};this.options.analyses.set(ply,analysis);this.options.onSaved({analysis,reviews:[]});this.running=false;this.resolve({paused:false});}
   }
-  const boardState={fen:frames[0].fen,orientation:'white'};
+  const boardState={fen:frames[0].fen,orientation:scenario.side==='b'?'black':'white'};
   const context={Chess,ChessReviewRunner:Runner,ChessEngine:{label:item=>String(item.cp),line:()=> 'e4'},
-    document:{cookie:'csrftoken=csrf',getElementById:$,createElement:()=>new Element(),createElementNS:()=>new Element(),createTextNode:text=>text,addEventListener(){}},
+    document:{cookie:'csrftoken=csrf',getElementById:$,createElement:tag=>Object.assign(new Element(),{tag}),createElementNS:()=>new Element(),createTextNode:text=>text,addEventListener(){}},
     window:{addEventListener(){}},Chessboard:()=>({position(fen){boardState.fen=fen;},orientation(side){if(side)boardState.orientation=side;return boardState.orientation;},flip(){boardState.orientation=boardState.orientation==='white'?'black':'white';}}),AbortController,setTimeout:()=>1,clearTimeout(){},
     fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return {ok:true,json:async()=>({ok:true,created:true,url:'/train/'})};},
   };
@@ -63,10 +64,10 @@ test('a complete legacy review exposes an engine upgrade instead of claiming it 
   h.nodes.get('startReview').listeners.click();
   assert.equal(h.runs[0].engineName,'Stockfish 19 WASM');
 });
-test('a single FEN analyses only position zero and can save that position as an exercise',async()=>{
+test('a single FEN analyses only position zero and shows its variation without exercise controls',async()=>{
   const h=harness(true);assert.deepEqual(Array.from(h.runs[0].indices),[0]);h.runner.finish(0);await new Promise(setImmediate);
-  assert.equal(h.nodes.get('evalChart').hidden,true);assert.equal(h.nodes.get('savePosition').disabled,false);
-  await h.nodes.get('savePosition').listeners.click();assert.equal(h.requests[0].ply,0);
+  assert.equal(h.nodes.get('evalChart').hidden,true);assert.equal(h.nodes.get('bestLineDetails').open,true);
+  assert.equal(h.nodes.has('savePosition'),false);assert.equal(h.nodes.has('retryPosition'),false);assert.equal(h.nodes.has('exerciseStatus'),false);assert.equal(h.requests.length,0);
 });
 
 const analysis=(ply,pv)=>({ply,cp:20,mate:null,pv,depth:14,movetime:500});
@@ -199,4 +200,109 @@ test('a checked toggle updates when analysis arrives and recognizes a played bes
   assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,undefined);
   assert.equal(h.boardState.fen,h.frames[2].fen);
   assert.match(h.nodes.get('bestMoveStatus').textContent,/Hai giocato la migliore: 1\.\.\. e5/);
+});
+
+
+test('player names and optional ratings follow board orientation without profile links',()=>{
+  const h=harness(false,[],{players:{w:{name:'Alice <test>',rating:1200},b:{name:'Bob',rating:null}}});
+  const top=h.nodes.get('reviewPlayerTop'),bottom=h.nodes.get('reviewPlayerBottom');
+  assert.equal(top.children[1].tag,'span');assert.equal(bottom.children[1].tag,'span');
+  assert.equal(top.children[1].href,undefined);assert.equal(bottom.children[1].href,undefined);
+  assert.equal(top.children[1].textContent,'Bob');assert.equal(top.children[2].textContent,'');
+  assert.equal(bottom.children[1].textContent,'Alice <test>');assert.equal(bottom.children[2].textContent,1200);
+  assert.equal(top.children[0].src,'/static/vendor/chessboardjs/img/bK.svg');assert.equal(top.children[0].alt,'Nero');
+  assert.equal(bottom.children[0].src,'/static/vendor/chessboardjs/img/wK.svg');assert.equal(bottom.children[0].alt,'Bianco');
+  h.nodes.get('gameFlip').listeners.click();
+  assert.equal(top.children[1].textContent,'Alice <test>');assert.equal(bottom.children[1].textContent,'Bob');
+  assert.equal(top.children[0].src,'/static/vendor/chessboardjs/img/wK.svg');assert.equal(top.children[0].alt,'Bianco');
+  assert.equal(bottom.children[0].src,'/static/vendor/chessboardjs/img/bK.svg');assert.equal(bottom.children[0].alt,'Nero');
+  assert.equal(top.attrs['data-turn'],'true');
+});
+
+const chartAnalyses=[200,0,-200].map((cp,ply)=>({ply,cp,mate:null,depth:16,engine:'Test',pv:[]}));
+const chartDots=h=>h.nodes.get('evalChart').children.filter(node=>'cy' in node.attrs).map(node=>[Number(node.attrs.cx),Number(node.attrs.cy)]);
+const chartAreas=h=>h.nodes.get('evalChart').children.filter(node=>'height' in node.attrs).map(node=>[node.attrs.class,Number(node.attrs.y)]);
+
+test('with White at the bottom, White advantages are below zero and Black advantages above it',()=>{
+  const h=harness(false,chartAnalyses);
+  assert.deepEqual(chartDots(h),[[0,85],[300,65],[600,45]]);
+  assert.deepEqual(chartAreas(h),[['chart-black-area',0],['chart-white-area',65]]);
+  assert.equal(h.nodes.get('evalChartContainer').attrs['data-orientation'],'white');
+  assert.match(h.nodes.get('evalChart').attrs['aria-label'],/sopra lo zero vantaggio del Nero, sotto lo zero vantaggio del Bianco/);
+  assert.equal(h.nodes.get('positionScore').textContent,'200');
+});
+
+test('saved Black orientation and repeated board flips mirror the chart without changing scores or time order',()=>{
+  const h=harness(false,chartAnalyses,{side:'b'});
+  assert.deepEqual(chartDots(h),[[0,45],[300,65],[600,85]]);
+  assert.deepEqual(chartAreas(h),[['chart-white-area',0],['chart-black-area',65]]);
+  assert.equal(h.nodes.get('evalChartContainer').attrs['data-orientation'],'black');
+  h.nodes.get('gameFlip').listeners.click();
+  assert.deepEqual(chartDots(h),[[0,85],[300,65],[600,45]]);
+  assert.equal(h.nodes.get('evalChartContainer').attrs['data-orientation'],'white');
+  assert.equal(h.nodes.get('positionScore').textContent,'200');
+  assert.equal(h.requests.length,0);
+  h.nodes.get('gameFlip').listeners.click();
+  assert.deepEqual(chartDots(h),[[0,45],[300,65],[600,85]]);
+  assert.match(h.nodes.get('evalChart').attrs['aria-label'],/sopra lo zero vantaggio del Bianco, sotto lo zero vantaggio del Nero/);
+});
+
+test('chart coordinates match the available width so colored markers are not stretched',()=>{
+  const h=harness(false,chartAnalyses,{chartWidth:420});
+  assert.equal(h.nodes.get('evalChart').attrs.viewBox,'0 0 420 130');
+  assert.deepEqual(chartDots(h),[[0,85],[210,65],[420,45]]);
+  h.nodes.get('evalChart').clientWidth=900;
+  h.nodes.get('gameFlip').listeners.click();
+  assert.equal(h.nodes.get('evalChart').attrs.viewBox,'0 0 900 130');
+  assert.deepEqual(chartDots(h),[[0,45],[450,65],[900,85]]);
+});
+
+test('mate advantages and final checkmate follow the matching board side too',()=>{
+  const analyses=[{...chartAnalyses[0],mate:3,cp:null},{...chartAnalyses[1],mate:-2,cp:null}];
+  const h=harness(false,analyses);
+  assert.deepEqual(chartDots(h),[[0,125],[300,5]]);
+  h.nodes.get('gameFlip').listeners.click();
+  assert.deepEqual(chartDots(h),[[0,5],[300,125]]);
+  const terminal=harness(false,[{...chartAnalyses[0],ply:4,mate:0,cp:null}],{sans:['f3','e5','g4','Qh4#']});
+  assert.deepEqual(chartDots(terminal),[[600,5]]);
+});
+
+const qualityPoints=h=>h.nodes.get('evalChart').children.filter(node=>'data-quality' in node.attrs);
+
+test('markers use the quality of the move reaching each position, including both players',()=>{
+  const categories=['best','good','inaccuracy','mistake','blunder'];
+  const existing=Array.from({length:6},(_,ply)=>({...chartAnalyses[0],ply}));
+  const h=harness(false,existing,{sans:['e4','e5','Nf3','Nc6','Bb5']});
+  h.runner.options.onSaved({reviews:categories.map((category,i)=>({ply:i+1,label:(i+1)+'. test',side:i%2?'b':'w',category,quality:category,loss:category==='blunder'?450:0}))});
+  const points=qualityPoints(h);
+  assert.deepEqual(points.map(point=>point.attrs['data-quality']),['pending',...categories]);
+  assert.deepEqual(points.map(point=>point.attrs['data-ply']),['0','1','2','3','4','5']);
+  assert.match(points[4].children[0].textContent,/4\. test · mistake · Valutazione: 200/);
+  assert.ok(Number(points[5].attrs.r)>Number(points[2].attrs.r));
+  assert.match(points[0].children[0].textContent,/Posizione iniziale/);
+});
+
+test('clicking a colored marker selects its exact position and updates the cursor without saving anything',()=>{
+  const h=harness(false,chartAnalyses);
+  let stopped=false;
+  qualityPoints(h)[2].listeners.click({stopPropagation(){stopped=true;}});
+  assert.equal(stopped,true);
+  assert.equal(h.boardState.fen,h.frames[2].fen);
+  assert.equal(h.nodes.get('positionScore').textContent,'-200');
+  assert.match(qualityPoints(h)[2].attrs.class,/is-current/);
+  assert.doesNotMatch(qualityPoints(h)[0].attrs.class,/is-current/);
+  assert.equal(h.requests.length,0);
+});
+
+test('markers retain their move quality after board flips and are absent from missing evaluations',()=>{
+  const h=harness(false,[chartAnalyses[0],chartAnalyses[2]],{review:{category:'mistake',quality:'Errore',loss:220}});
+  const before=qualityPoints(h).map(point=>({ply:point.attrs['data-ply'],quality:point.attrs['data-quality'],y:Number(point.attrs.cy)}));
+  assert.deepEqual(before.map(point=>point.ply),['0','2']);
+  h.nodes.get('gameFlip').listeners.click();
+  const after=qualityPoints(h);
+  after.forEach((point,i)=>{
+    assert.equal(point.attrs['data-ply'],before[i].ply);
+    assert.equal(point.attrs['data-quality'],before[i].quality);
+    assert.equal(Number(point.attrs.cy)+before[i].y,130);
+  });
 });

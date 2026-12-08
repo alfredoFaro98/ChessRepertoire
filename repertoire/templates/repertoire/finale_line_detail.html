@@ -3,12 +3,11 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261129">
+<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261208-manrope">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ capitolo.nome }} — Linea {{ line.numero }}</title>
 <!-- Anti-FOUC dark mode -->
-<script>(function(){ if(localStorage.getItem('darkMode')!=='0') document.documentElement.classList.add('dark'); })();</script>
 <style>
   body {
     font-family: var(--font-family);
@@ -151,21 +150,6 @@
     flex: 0 0 auto;
   }
   .controls button .ui-icon {
-    width: 26px;
-    height: 26px;
-  }
-  #darkToggle {
-    background:none;
-    border:none;
-    cursor:pointer;
-    padding:6px;
-    border-radius:var(--radius);
-    color:var(--text);
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-  }
-  #darkToggle .ui-icon {
     width: 26px;
     height: 26px;
   }
@@ -782,22 +766,6 @@ document.getElementById('loopBtn').addEventListener('click', startLoop);
 document.getElementById('loopStop').addEventListener('click', stopLoop);
 </script>
 
-<script>
-(function(){
-  var btn = document.getElementById('darkToggle');
-  if (!btn) return;
-  btn.innerHTML = document.documentElement.classList.contains('dark')
-    ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-    : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-  btn.addEventListener('click', function(){
-    var isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('darkMode', isDark ? '1' : '0');
-    btn.innerHTML = isDark
-      ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-      : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-  });
-})();
-</script>
 </main>
 </body>
 </html>

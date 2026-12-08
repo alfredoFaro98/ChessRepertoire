@@ -1,5 +1,5 @@
 {% extends "repertoire/base.html" %}
-{% block title %}Importa PGN - Chess Repertoire{% endblock %}
+{% block title %}Importa PGN - ChessTrainer{% endblock %}
 {% block content %}
 <style>
   .import-page { max-width: 780px; margin: 0 auto; padding: 28px 16px; }
@@ -31,7 +31,7 @@
   textarea {
     width: 100%;
     height: 200px;
-    font-family: monospace;
+    font-family:var(--font-family);
     font-size: 13px;
     padding: 10px;
     border: 2px solid var(--border);
@@ -119,7 +119,7 @@
     background: var(--surface-alt);
     padding: 1px 5px;
     border-radius: 3px;
-    font-family: monospace;
+    font-family:var(--font-family);
     font-size: 12px;
   }
 </style>
@@ -130,7 +130,6 @@
     <span>Importa linee da PGN</span>
   </h2>
   <p class="subtitle">Incolla o carica un file PGN. Puoi importare la sola main line oppure tutte le varianti foglia in modo normalizzato.</p>
-  <p class="help">Vuoi revisionare una partita giocata? Usa <a class="success-link" href="{% url 'games_import' %}">Le mie partite → Importa partita</a>, con archivio, analisi e ripasso degli errori.</p>
 
   {% if error %}
     <div class="alert alert-error">

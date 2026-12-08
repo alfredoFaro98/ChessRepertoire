@@ -14,12 +14,10 @@ from .models import (
     PuzzleAttempt,
 )
 from .utils import trova_parent
-from .models import PlayedGame, GamePositionAnalysis, PersonalExercise, PersonalExerciseAttempt
+from .models import PlayedGame, GamePositionAnalysis
 
 admin.site.register(PlayedGame)
 admin.site.register(GamePositionAnalysis)
-admin.site.register(PersonalExercise)
-admin.site.register(PersonalExerciseAttempt)
 
 
 class LeafFilter(admin.SimpleListFilter):

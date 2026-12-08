@@ -1,0 +1,11 @@
+/* Shared presentation for puzzle attempts, sessions and reports. */
+.history-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
+.history-stats strong { display:block; font-size:28px; font-variant-numeric:tabular-nums; }
+.history-stats span { color:var(--text-muted); font-size:13px; }
+.history-filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+.history-filters label { flex:1; min-width:120px; }
+.history-filters input, .history-filters select { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; color:var(--text); background:var(--input-bg); }
+.history-table-wrap { overflow:auto; }
+.history-table { width:100%; border-collapse:collapse; text-align:left; }
+.history-table th, .history-table td { padding:12px 10px; border-bottom:1px solid var(--border); font-size:14px; }
+.history-table th { color:var(--text-muted); font-weight:600; }

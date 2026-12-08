@@ -1,11 +1,11 @@
 {% extends "repertoire/base.html" %}
 {% load static %}
-{% block title %}{% if collection %}{{ collection_title }}{% else %}Allenamento tattico{% endif %} - Chess Repertoire{% endblock %}
+{% block title %}{% if collection %}{{ collection_title }}{% else %}Allenamento tattico{% endif %} - ChessTrainer{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 <style>
-  .ta-page { max-width: 1180px; margin: 0 auto; padding: 20px 12px 32px; }
-  .ta-layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 18px; align-items: start; }
+  .ta-page { width: 100%; margin: 0 auto; padding: 20px 12px 32px; min-height: calc(100dvh - 32px); display: flex; flex-direction: column; justify-content: center; }
+  .ta-layout { display: grid; width: 100%; grid-template-columns: minmax(0, var(--tactics-board-size, 640px)) 370px; justify-content: center; gap: 18px; align-items: start; }
   .ta-board-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   #boardWrap { width: 100%; max-width: 640px; }
   #board { border-radius: var(--radius); overflow: hidden; box-shadow: var(--board-shadow); }
@@ -22,31 +22,38 @@
   }
   .ta-board-meta { width: 100%; max-width: 640px; display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
 
-  .ta-side { display: flex; flex-direction: column; gap: 12px; }
+  .ta-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .ta-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-  .ta-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ta-console { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .ta-console > .ta-card { background: transparent; border: 0; border-radius: 0; padding: 12px 14px; }
+  .ta-filters { display: block; }
+  .ta-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--surface-alt); border-radius: 10px; }
   .ta-chip {
-    font-size: 13px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
-    border: 1px solid var(--border); color: var(--text); text-decoration: none;
+    font-size: 12px; line-height: 1.3; font-weight: 600; padding: 7px 3px; border-radius: 7px;
+    color: var(--text-muted); text-decoration: none; text-align: center; white-space: nowrap;
   }
-  .ta-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
-  html.dark .ta-chip.active { color: var(--accent-foreground); }
+  .ta-chip.active { background: var(--accent); color: var(--accent-foreground); }
+  .ta-chip:hover:not(.active) { background: var(--bg-card); color: var(--text); }
   .ta-filters select {
-    margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: var(--radius);
-    border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 14px;
+    margin-top: 9px; width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 13px;
   }
 
-  .ta-prompt { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
-  .ta-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #64748b; flex: 0 0 auto; }
+  .ta-prompt { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; }
+  .ta-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #64748b; flex: 0 0 auto; }
   .ta-dot.w { background: #f8fafc; }
   .ta-dot.b { background: #111827; }
-  #feedback { margin-top: 8px; min-height: 22px; font-size: 14px; line-height: 1.45; }
+  #feedback { margin-top: 5px; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
   #feedback.ok { color: var(--accent); }
   #feedback.bad { color: var(--danger); }
-  .ta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .ta-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface-alt); }
-  .ta-pill .delta.up { color: var(--accent); }
-  .ta-pill .delta.down { color: var(--danger); }
+  .ta-metrics { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .ta-stat { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; font-size: 12px; min-width: 0; }
+  .ta-stat-label { color: var(--text-muted); font-size: 11px; }
+  .ta-stat strong { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .ta-stat .delta { font-size: 11px; }
+  .ta-stat .delta.up { color: var(--accent); }
+  .ta-stat .delta.down { color: var(--danger); }
+  .ta-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .ta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .ta-btn {
@@ -59,6 +66,25 @@
   html.dark .ta-btn.primary { color: var(--accent-foreground); }
   .ta-btn[hidden] { display: none; }
   .ta-btn:disabled { opacity: .45; cursor: default; }
+  .ta-main-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-top: 2px !important; }
+  .ta-main-actions .ta-btn { justify-content: center; min-height: 36px; font-size: 12px; padding: 8px 6px; white-space: nowrap; }
+  .ta-main-actions #nextBtn, .ta-main-actions #saveStatus, .ta-main-actions #retrySaveBtn { grid-column: 1 / -1; }
+  #saveStatus { margin: 2px 0 0; font-size: 12px; line-height: 1.45; }
+  #saveStatus:empty, #feedback:empty { display: none; }
+  .ta-run-summary { border-top: 1px solid var(--border) !important; }
+  .ta-run-counts { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--text-muted); }
+  .ta-run-counts strong { color: var(--text); font-size: 14px; margin-left: 3px; font-variant-numeric: tabular-nums; }
+  .ta-run-footer { display: flex; gap: 14px; align-items: center; margin-top: 9px; font-size: 11px; color: var(--text-muted); }
+  .ta-run-footer>a { margin-left: auto; }
+  .ta-run-footer button { border: 0; background: none; padding: 0; font: inherit; color: var(--text-muted); cursor: pointer; }
+  .ta-run-footer button:hover,.ta-run-footer a:hover { color: var(--accent); }
+  .ta-console > .ta-report { border-top: 1px solid var(--border); padding: 11px 14px; }
+  .ta-report summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font-size: 12px; color: var(--text-muted); }
+  .ta-report summary::-webkit-details-marker { display: none; }
+  .ta-report summary::after { content: '⌄'; font-size: 15px; }
+  .ta-report[open] summary::after { transform: rotate(180deg); }
+  .ta-report summary:hover { color: var(--text); }
+  .ta-report p, .ta-report label { font-size: 12px; line-height: 1.5; }
 
   .ta-quiz h3, .ta-themes h3 { margin: 0 0 10px; font-size: 15px; }
   .ta-quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -80,11 +106,13 @@
   .ta-theme ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
   .ta-link { font-size: 13px; color: var(--accent); }
 
+  .ta-layout.empty-state { grid-template-columns:1fr; max-width:760px; margin:0 auto; }
+  .ta-layout.empty-state .ta-board-col, .ta-layout.empty-state .ta-filters { display:none; }
   .ta-empty { text-align: center; padding: 24px 12px; }
 
   @media (max-width: 900px) {
     .ta-layout { grid-template-columns: 1fr; }
-    .ta-page { padding: 12px 4px 24px; }
+    .ta-page { padding: 12px 4px 24px; min-height: 0; }
   }
 </style>
 
@@ -101,11 +129,12 @@
 
     <aside class="ta-side">
       {% if collection %}<div class="ta-card"><a class="ta-link" href="{{ collection_url }}">← Raccolta di {{ collection }}</a><h2 style="margin:10px 0 0">{% if theme_name %}{{ theme_name }}{% else %}{{ collection_title }}{% endif %}</h2><p class="ta-muted">{% if collection == 'finali' %}Trova la continuazione nel finale: promozione, vantaggio o risorsa difensiva.{% else %}Trova il matto e riconosci lo schema.{% endif %} Gli errori entrano nel ripasso.</p></div>{% endif %}
-      <div class="ta-card ta-filters">
+      <div class="ta-console">
+      <div class="ta-card ta-filters"><div class="ta-modes" role="navigation" aria-label="Modalità di allenamento">
         <a class="ta-chip {% if mode == 'misto' and not puzzle_id %}active{% endif %}" href="?mode=misto{% if collection %}&amp;raccolta={{ collection }}{% endif %}{% if theme %}&tema={{ theme }}{% endif %}">Misto</a>
         <a class="ta-chip {% if mode == 'deboli' %}active{% endif %}" href="?mode=deboli{% if collection %}&amp;raccolta={{ collection }}{% endif %}">Punti deboli</a>
         <a class="ta-chip {% if mode == 'ripasso' %}active{% endif %}" href="?mode=ripasso{% if collection %}&amp;raccolta={{ collection }}{% endif %}{% if theme %}&tema={{ theme }}{% endif %}">Ripasso errori</a>
-        <select id="themeSelect" aria-label="Tema">
+        </div><select id="themeSelect" aria-label="Tema">
           <option value="">{% if collection == 'matti' %}Tutti i matti{% elif collection == 'finali' %}Tutti i finali{% else %}Tutti i temi{% endif %}</option>
           {% for key, nome in themes %}
             <option value="{{ key }}" {% if key == theme %}selected{% endif %}>{{ nome }}</option>
@@ -116,16 +145,16 @@
       <div class="ta-card">
         <div class="ta-prompt"><span class="ta-dot" id="turnDot"></span><span id="prompt">Caricamento puzzle...</span></div>
         <div id="feedback"></div>
-        <div class="ta-pills">
-          <span class="ta-pill">Il tuo rating: <span id="userRating">{{ rating }}</span> <span class="delta" id="ratingDelta"></span></span>
-          <span class="ta-pill">Puzzle: <span id="puzzleRating">?</span></span>
-          <span class="ta-pill">Serie: <span id="streak">0</span></span>
+        <div class="ta-metrics" aria-label="Statistiche del puzzle">
+          <div class="ta-stat" title="Rating tattico interno della fonte del puzzle"><span class="ta-stat-label">Rating<span class="ta-sr-only"> interno <span id="ratingSource">Lichess</span></span></span><strong id="userRating">{{ rating }}</strong><span class="delta" id="ratingDelta"></span></div>
+          <div class="ta-stat"><span class="ta-stat-label">Puzzle</span><strong id="puzzleRating">?</strong></div>
+          <div class="ta-stat" title="Soluzioni consecutive senza aiuti"><span class="ta-stat-label">Di fila</span><strong id="streak">0</strong></div>
         </div>
       </div>
 
-      <div class="ta-card ta-actions">
-        <button class="ta-btn" id="hintBtn" type="button" title="Evidenzia il pezzo da muovere (conta come errore)">Suggerimento</button>
-        <button class="ta-btn" id="solutionBtn" type="button">Mostra soluzione</button>
+      <div class="ta-card ta-actions ta-main-actions"><button class="ta-btn" id="favoriteBtn" type="button" title="Aggiungi o rimuovi dai preferiti" aria-pressed="false" disabled>☆ Preferito</button>
+        <button class="ta-btn" id="hintBtn" type="button" title="Evidenzia il pezzo da muovere (conta come errore)" aria-label="Suggerimento">Aiuto</button>
+        <button class="ta-btn" id="solutionBtn" type="button" aria-label="Mostra soluzione" title="Mostra la soluzione del puzzle">Soluzione</button>
         <button class="ta-btn primary" id="nextBtn" type="button" hidden>
           <span>Prossimo</span><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
         </button>
@@ -133,6 +162,9 @@
         <button class="ta-btn" id="retrySaveBtn" type="button" hidden>Riprova il salvataggio</button>
       </div>
 
+      <div class="ta-card ta-run-summary"><div class="ta-run-counts"><span>Fatti <strong id="sessionTotal">0</strong></span><span>Corretti <strong id="sessionCorrect">0</strong></span><span>Da rivedere <strong id="sessionErrors">0</strong></span></div><div class="ta-run-footer"><span>Serie migliore <strong id="sessionBest">0</strong></span><a href="{% url 'tactics_sessions' %}">Storico</a><button id="endTrainingSession" type="button">Termina</button></div></div>
+      <details class="ta-card ta-report" id="puzzleReportPanel"><summary aria-label="Segnala errore nel puzzle"><span>⚑ Segnala un problema</span></summary><p class="ta-muted">Se trovi un problema nella posizione o nella soluzione, aggiungi un flag locale. Il puzzle sarà escluso dalle selezioni automatiche. La segnalazione non cambia il rating né i tentativi già registrati.</p><label for="puzzleReportNote">Descrivi il problema (facoltativo)</label><textarea id="puzzleReportNote" rows="3" maxlength="1000" style="width:100%;margin:8px 0;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px"></textarea><div class="ta-actions"><button class="ta-btn" id="reportPuzzleBtn" type="button" disabled>Segnala ed escludi</button><button class="ta-btn" id="clearPuzzleReport" type="button" hidden>Rimuovi flag</button></div><p id="puzzleReportStatus" class="ta-muted" role="status" aria-live="polite"></p><a class="ta-link" href="{% url 'puzzle_reports' %}">Tutti i puzzle segnalati</a></details>
+      </div>
       <div class="ta-card ta-quiz" id="quizCard" hidden>
         <h3>Che tema era?</h3>
         <div class="ta-quiz-grid" id="quizOptions"></div>
@@ -147,8 +179,8 @@
       </div>
 
       <div class="ta-card ta-empty" id="emptyCard" hidden>
-        <p id="emptyMsg"></p>
-        {% if collection %}<a class="ta-btn primary" href="{{ collection_url }}">Torna alla raccolta {{ collection_label }}</a>{% else %}<a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Tattica</a>{% endif %}
+        <p id="emptyMsg"></p><button class="ta-btn" id="resetSession" type="button">Nuova sessione con questi filtri</button><a class="ta-btn" href="{% url 'tactics_history' %}">Storico</a>
+        {% if collection %}<a class="ta-btn primary" href="{{ collection_url }}">Torna alla raccolta {{ collection_label }}</a>{% else %}<a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Puzzle</a>{% endif %}
       </div>
 
       <div class="ta-card" id="analysisCard" hidden>
@@ -172,12 +204,17 @@
 <script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script>
 <script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script>
 <script src="{% static 'repertoire/js/promotion.js' %}?v=20261129"></script>
+{{ session_config|json_script:'tactics-session-config' }}
+<script src="{% static 'repertoire/js/tactics-session.js' %}?v=20261207-sessions2"></script>
+<script src="{% static 'repertoire/js/tactics-input.js' %}?v=20261207"></script>
 <script>
 (function () {
   const PIECE_BASE = "{% static 'vendor/chessboardjs/img/' %}";
   const URL_NEXT = "{% url 'tattica_api_next' %}";
   const URL_RESULT = "{% url 'tattica_api_result' %}";
   const URL_GUESS = "{% url 'tattica_api_guess' %}";
+  const CONFIG = JSON.parse(document.getElementById('tactics-session-config').textContent);
+  const sessionStore = new TacticsSession(CONFIG, sessionStorage, 'tactics-session:' + window.location.search);
   const COLLECTION = "{{ collection|escapejs }}";
   const MODE = "{{ mode }}";
   const THEME = "{{ theme }}";
@@ -197,9 +234,10 @@
   let startTime = 0;
   let resultPromise = null, resultData = null;
   let savePayload = null, wrongPosition = null, analysisEngine = null, reviewShown = false;
-  let selected = null;
-  const seen = [];
-  const session = { done: 0, solved: 0, streak: 0 };
+  let boardInput = null;
+  let lastMoveSquares = [];
+  const seen = sessionStore.state.seen;
+  const session = sessionStore.state;
 
   // ---------- Scacchiera ----------
   const board = Chessboard('board', {
@@ -212,16 +250,21 @@
       clearSelection();
       if (!tryUserMove(source, target)) return 'snapback';
     },
-    onSnapEnd: () => board.position(game.fen(), false),
+    onSnapEnd: () => { board.position(game.fen(), false); restoreBoardMarks(); },
+    onSnapbackEnd: () => restoreBoardMarks(),
+    onMoveEnd: () => restoreBoardMarks(),
   });
 
   function sizeBoard() {
     const wrap = $('boardWrap');
+    const layout = document.querySelector('.ta-layout');
     const maxByHeight = window.innerWidth > 900 ? window.innerHeight - 150 : 9999;
-    const size = Math.max(260, Math.min(640, wrap.parentElement.clientWidth, maxByHeight));
+    const availableWidth = layout.clientWidth - (window.innerWidth > 900 ? 388 : 0);
+    const size = Math.floor(Math.max(1, Math.min(640, availableWidth, maxByHeight)));
+    layout.style.setProperty('--tactics-board-size', size + 'px');
     wrap.style.width = size + 'px';
     board.resize();
-    markLastMove(lastMoveSquares);
+    restoreBoardMarks();
   }
   window.addEventListener('resize', sizeBoard);
   $('flipAnalysisBoard').addEventListener('click', () => {
@@ -230,7 +273,6 @@
 
   function sq(square) { return document.querySelector('#board .square-' + square); }
   function clearClass(cls) { document.querySelectorAll('#board .' + cls).forEach(el => el.classList.remove(cls)); }
-  let lastMoveSquares = [];
   function markLastMove(squares) {
     lastMoveSquares = squares || [];
     clearClass('last-move');
@@ -242,56 +284,14 @@
     el.classList.add('wrong');
     setTimeout(() => el.classList.remove('wrong'), 700);
   }
-  function clearSelection() {
-    selected = null;
-    clearClass('selected');
-    clearClass('target');
-  }
-  function selectSquare(square) {
-    clearSelection();
-    selected = square;
-    sq(square) && sq(square).classList.add('selected');
-    game.moves({ square: square, verbose: true }).forEach(m => { const el = sq(m.to); if (el) el.classList.add('target'); });
-  }
-
-  // click-to-move (oltre al drag & drop)
-  let press = null;
-  function pointFromEvent(e, end) {
-    const t = end ? (e.changedTouches && e.changedTouches[0]) : (e.touches && e.touches[0]);
-    return t ? { x: t.clientX, y: t.clientY } : { x: e.clientX, y: e.clientY };
-  }
-  function onPressStart(e) {
-    const node = e.target.closest('.square-55d63');
-    if (!node) { press = null; return; }
-    press = { square: node.getAttribute('data-square'), ...pointFromEvent(e, false) };
-  }
-  function onPressEnd(e) {
-    if (!press) return;
-    const p = pointFromEvent(e, true);
-    const square = press.square;
-    const moved = Math.abs(p.x - press.x) > 8 || Math.abs(p.y - press.y) > 8;
-    press = null;
-    if (moved || !canMove()) return;
-    const piece = game.get(square);
-    if (piece && piece.color === puzzle.player_color) {
-      if (selected === square) clearSelection(); else selectSquare(square);
-      return;
-    }
-    if (selected) {
-      const from = selected;
-      clearSelection();
-      tryUserMove(from, square);
-    }
-  }
-  const boardEl = $('board');
-  boardEl.addEventListener('mousedown', onPressStart, true);
-  boardEl.addEventListener('touchstart', onPressStart, { capture: true, passive: true });
-  document.addEventListener('mouseup', onPressEnd);
-  document.addEventListener('touchend', onPressEnd);
+  function clearSelection() { if(boardInput)boardInput.clear(); }
+  function restoreBoardMarks() { markLastMove(lastMoveSquares); if(boardInput)boardInput.render(); }
+  boardInput=new ChessBoardSelection({root:$('board'),document,game:()=>game,canMove,
+    playerColor:()=>puzzle.player_color,onMove:tryUserMove});
 
   // ---------- Logica puzzle ----------
   function canMove() {
-    return puzzle && !finished && !busy && game.turn() === puzzle.player_color;
+    return puzzle && !puzzle.reported && !finished && !busy && game.turn() === puzzle.player_color;
   }
   function uciObj(uci) {
     return { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length > 4 ? uci[4] : undefined };
@@ -371,6 +371,7 @@
       move_index: idx,
       hint_used: hintUsed,
     }, extra || {});
+    sessionStore.pending(savePayload);
     $('saveStatus').textContent = 'Salvataggio…';
     $('retrySaveBtn').hidden = true;
     resultPromise = fetch(URL_RESULT, {
@@ -383,6 +384,8 @@
       return data;
     }).then(data => {
       resultData = data;
+      sessionStore.sync(data.session); updateSessionMeta();
+      sessionStore.saved();
       if (data && data.ok) {
         $('userRating').textContent = data.rating;
         const d = data.rating_delta || 0;
@@ -412,15 +415,14 @@
     nextBtn.hidden = false;
     nextBtn.disabled = !(resultData && resultData.ok);
     $('puzzleRating').textContent = puzzle.rating;
-    session.done++;
+    sessionStore.complete(puzzle, outcome === 'solved' && !hintUsed && !failed);
     if (outcome === 'solved') {
-      session.solved++;
-      session.streak++;
+
       setFeedback('Risolto!', 'ok');
       promptEl.textContent = 'Ottimo!';
       sendResult(true);
     } else {
-      session.streak = 0;
+
       if (outcome === 'shown') {
         setFeedback('Questa era la soluzione. Il puzzle tornerà in ripasso domani.', 'bad');
       } else {
@@ -429,7 +431,7 @@
       promptEl.textContent = 'Puzzle concluso';
     }
     $('streak').textContent = session.streak;
-    $('sessionMeta').textContent = `Sessione: ${session.solved}/${session.done}`;
+    updateSessionMeta();
     $('analysisCard').hidden = false;
     $('analyseErrorBtn').hidden = !wrongPosition;
     if (!resultPromise) sendResult(false);
@@ -524,6 +526,7 @@
       list.appendChild(div);
     });
     $('lichessLink').href = puzzle.lichess_url;
+    $('lichessLink').textContent = 'Apri la fonte: ' + puzzle.source_label;
     themesCard.hidden = false;
   }
 
@@ -590,29 +593,48 @@
   }
 
   function startPuzzle(p) {
+    initialPuzzleId='';
+    document.querySelector('.ta-layout').classList.remove('empty-state');
     puzzle = p;
+    sessionStore.begin(p);
     resetUi();
+    $('userRating').textContent = p.user_rating;
+    $('ratingSource').textContent = p.source_label;
+    $('favoriteBtn').textContent = p.favorite ? '★ Salvato' : '☆ Preferito';
+    $('favoriteBtn').disabled = false;
+    $('favoriteBtn').setAttribute('aria-pressed', String(p.favorite));
+    $('reportPuzzleBtn').disabled = $('clearPuzzleReport').disabled = true;
+    $('puzzleReportNote').value = p.report_note || '';
+    $('clearPuzzleReport').hidden = !p.reported;
+    $('reportPuzzleBtn').textContent = p.reported ? 'Salva nota' : 'Segnala ed escludi';
+    $('puzzleReportStatus').textContent = p.reported ? '⚑ Segnalazione attiva: puzzle escluso dalle selezioni automatiche.' : '';
     game = new Chess(p.fen);
     board.orientation(p.player_color === 'w' ? 'white' : 'black');
     board.position(p.fen, false);
     markLastMove([]);
     turnDot.className = 'ta-dot ' + p.player_color;
     promptEl.textContent = `Tocca al ${COLOR_NAME[p.player_color]}`;
-    const label = { ripasso: 'Ripasso', deboli: 'Punto debole', singolo: 'Puzzle', misto: 'Nuovo' }[p.mode] || 'Puzzle';
-    $('puzzleMeta').textContent = `${label} · #${p.lichess_id}`;
+    const label = { nuovi: 'Nuovo', errori: 'Errore da recuperare', consolidamento: 'Consolidamento', preferiti: 'Preferito', ripasso: 'Ripasso', deboli: 'Punto debole', singolo: 'Puzzle', misto: 'Nuovo' }[p.mode] || 'Puzzle';
+    $('puzzleMeta').textContent = `${label} · ${p.source_label} · #${p.lichess_id}`;
     busy = true;
     setTimeout(() => {
+      if(puzzle !== p)return;
+      $('reportPuzzleBtn').disabled=$('clearPuzzleReport').disabled=false;
       playMove(p.moves[0]);
       idx = 1;
       busy = false;
       startTime = Date.now();
-      setFeedback('Trova la mossa migliore.', '');
+      if (p.reported) showReportedPuzzle(); else setFeedback('Trova la mossa migliore.', '');
     }, 550);
   }
 
   function showEmpty(msg) {
+    document.querySelector('.ta-layout').classList.add('empty-state');
     puzzle = null;
     resetUi();
+    $('favoriteBtn').disabled=true;
+    $('reportPuzzleBtn').disabled=true;
+    $('clearPuzzleReport').hidden=true;
     hintBtn.disabled = true;
     solutionBtn.disabled = true;
     promptEl.textContent = 'Niente da allenare qui';
@@ -622,10 +644,19 @@
 
   let loading = false;
   async function loadNext() {
-    if (loading || (finished && nextBtn.disabled)) return;
+    if (loading || ((finished || (puzzle && puzzle.reported)) && nextBtn.disabled)) return;
+    if(puzzle && puzzle.reported){ sessionStore.state.current=null; sessionStore.save(); }
     loading = true;
-    if (puzzle) seen.push(puzzle.id);
-    const params = new URLSearchParams({ mode: MODE });
+    if (sessionStore.ended()) {
+      try{await closeTrainingSession();}catch(error){showEmpty(error.message);loading=false;return;}
+      showEmpty(`Sessione conclusa: ${session.solved} risolti senza aiuti su ${session.done} completati. Tutti i tentativi salvati sono nello storico.`);
+      promptEl.textContent = 'Sessione conclusa';
+      loading = false;
+      return;
+    }
+    const params = new URLSearchParams(CONFIG ? window.location.search : { mode: MODE });
+    params.delete('puzzle');
+    if(session.serverToken)params.set('session_token',session.serverToken);
     if (COLLECTION) params.set('raccolta', COLLECTION);
     if (THEME) params.set('tema', THEME);
     if (seen.length) params.set('exclude', seen.slice(-200).join(','));
@@ -633,9 +664,10 @@
     try {
       const resp = await fetch(URL_NEXT + '?' + params.toString());
       const data = await resp.json();
-      if (data.puzzle) startPuzzle(data.puzzle); else showEmpty(data.message || 'Nessun puzzle disponibile.');
+      if (!resp.ok || !data.ok) throw new Error(data.error || 'Caricamento non riuscito.');
+      if (data.puzzle) startPuzzle(data.puzzle); else { await closeTrainingSession(); showEmpty(data.message || 'Nessun puzzle disponibile.'); }
     } catch (err) {
-      showEmpty('Errore nel caricamento del puzzle.');
+      showEmpty('Errore nel caricamento: ' + err.message);
     } finally {
       loading = false;
     }
@@ -644,7 +676,14 @@
   hintBtn.addEventListener('click', showHint);
   solutionBtn.addEventListener('click', showSolution);
   nextBtn.addEventListener('click', loadNext);
-  $('retrySaveBtn').addEventListener('click', () => sendResult(false));
+  $('retrySaveBtn').addEventListener('click', async () => {
+    const pending = savePayload;
+    const result = await sendResult(false);
+    if(result && !puzzle && pending) {
+      sessionStore.complete({id:pending.puzzle_id},pending.success&&!pending.hint_used&&!pending.solution_shown);
+      loadNext();
+    }
+  });
   $('analyseStartBtn').addEventListener('click', () => {
     const start = new Chess(puzzle.fen);
     start.move(uciObj(puzzle.moves[0]));
@@ -654,18 +693,95 @@
   window.addEventListener('pagehide', () => { if (analysisEngine) analysisEngine.dispose(); });
   $('quizSkip').addEventListener('click', () => { quizCard.hidden = true; showThemes(); });
   $('themeSelect').addEventListener('change', e => {
-    const params = new URLSearchParams({ mode: MODE === 'deboli' ? 'misto' : MODE });
+    const params = new URLSearchParams(CONFIG ? window.location.search : { mode: MODE === 'deboli' ? 'misto' : MODE });
+    params.delete('puzzle'); params.delete('tema');params.set('run',crypto.randomUUID().replace(/-/g,''));
     if (COLLECTION) params.set('raccolta', COLLECTION);
     if (e.target.value) params.set('tema', e.target.value);
     window.location.search = params.toString();
   });
   document.addEventListener('keydown', e => {
-    if (!finished || nextBtn.disabled || e.target.tagName === 'SELECT') return;
+    if (!finished || nextBtn.disabled || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); loadNext(); }
   });
 
+  function updateSessionMeta() {
+    const remaining = sessionStore.remaining();
+    const clock = remaining === null ? '' : ` · ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`;
+    $('sessionMeta').textContent = `${session.done} esercizi · ${session.solved} corretti${CONFIG ? ' · obiettivo '+CONFIG.count : ''}${clock}`;
+    for(const [id,value] of [['streak',session.streak],['sessionTotal',session.done],['sessionCorrect',session.solved],['sessionErrors',session.errors||0],['sessionBest',session.best_streak||0]])$(id).textContent=value;
+  }
+  $('favoriteBtn').addEventListener('click', async () => {
+    if (!puzzle) return;
+    $('favoriteBtn').disabled=true;
+    try {
+      const response=await fetch('/tattica/preferiti/'+puzzle.id+'/', {method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify({favorite:!puzzle.favorite})});
+      const data=await response.json();if(!response.ok||!data.ok)throw new Error('Salvataggio non riuscito.');
+      puzzle.favorite=data.favorite;sessionStore.save();$('favoriteBtn').setAttribute('aria-pressed',String(data.favorite));$('favoriteBtn').textContent=data.favorite?'★ Salvato':'☆ Preferito';
+    } catch(error) { setFeedback(error.message,'bad'); }
+    finally { $('favoriteBtn').disabled=false; }
+  });
+  function showReportedPuzzle() {
+    busy=true;
+    hintBtn.disabled=solutionBtn.disabled=true;
+    nextBtn.hidden=false;
+    nextBtn.disabled=!!savePayload && !(resultData && resultData.ok);
+    promptEl.textContent='⚑ Puzzle segnalato';
+    setFeedback('Escluso dalle selezioni automatiche. Puoi passare al prossimo senza registrare un nuovo tentativo.','');
+  }
+  async function savePuzzleReport(active) {
+    if(!puzzle)return;
+    $('reportPuzzleBtn').disabled=$('clearPuzzleReport').disabled=true;
+    nextBtn.disabled=true;
+    $('puzzleReportStatus').textContent='Salvataggio segnalazione…';
+    try {
+      const response=await fetch('/tattica/segnalazioni/'+puzzle.id+'/',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify({active,note:$('puzzleReportNote').value})});
+      const data=await response.json();
+      if(!response.ok||!data.ok)throw new Error(data.error||'Segnalazione non salvata. Riprova.');
+      puzzle.reported=data.reported;puzzle.report_note=data.report_note;sessionStore.save();
+      $('clearPuzzleReport').hidden=!data.reported;
+      $('reportPuzzleBtn').textContent=data.reported?'Salva nota':'Segnala ed escludi';
+      if(data.reported){showReportedPuzzle();$('puzzleReportStatus').textContent='⚑ Segnalazione salvata. Il puzzle resta consultabile nell’elenco delle segnalazioni.';}
+      else {const current=puzzle;startPuzzle(current);$('puzzleReportStatus').textContent='Flag rimosso. Il puzzle è di nuovo disponibile.';}
+    } catch(error) {$('puzzleReportStatus').textContent=error.message;}
+    finally {$('reportPuzzleBtn').disabled=$('clearPuzzleReport').disabled=false;if(puzzle && !puzzle.reported && finished)nextBtn.disabled=!(resultData && resultData.ok);}
+  }
+  $('reportPuzzleBtn').addEventListener('click',()=>savePuzzleReport(true));
+  $('clearPuzzleReport').addEventListener('click',()=>savePuzzleReport(false));
+  async function closeTrainingSession(){
+    if(!session.serverToken || session.closed)return;
+    const response=await fetch('{% url 'tactics_session_finish' %}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify({session_token:session.serverToken})});
+    const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Impossibile concludere la sessione. Riprova.');sessionStore.sync(data.session);updateSessionMeta();
+  }
+  $('endTrainingSession').addEventListener('click',async()=>{
+    if(savePayload && !(resultData&&resultData.ok)){setFeedback('Salva prima il tentativo in attesa.','bad');return;}
+    try{await closeTrainingSession();session.current=null;sessionStore.save();showEmpty(`Sessione salvata: ${session.done} esercizi, ${session.solved} corretti, ${session.errors||0} da rivedere. Serie migliore: ${session.best_streak||0}.`);promptEl.textContent='Sessione conclusa';}
+    catch(error){setFeedback(error.message,'bad');}
+  });
+  $('resetSession').addEventListener('click',async()=>{if(session.pending){setFeedback('Salva prima il tentativo in attesa.','bad');return;}try{await closeTrainingSession();sessionStore.reset();window.location.reload();}catch(error){setFeedback(error.message,'bad');}});
+  updateSessionMeta();
+  const sessionTimer=setInterval(updateSessionMeta,1000);
+  window.addEventListener('pagehide',()=>clearInterval(sessionTimer));
+  document.querySelectorAll('.ta-chip').forEach(link=>{
+    const target=new URL(link.href,window.location.href),params=new URLSearchParams(CONFIG ? window.location.search : target.search);
+    params.set('mode',target.searchParams.get('mode'));params.set('run',crypto.randomUUID().replace(/-/g,''));params.delete('puzzle');link.href='?'+params.toString();
+  });
   sizeBoard();
-  loadNext();
+  (async()=>{
+    try {
+      const config=CONFIG||{mode:MODE,tema:THEME};
+      const response=await fetch('{% url 'tactics_session_begin' %}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify({key:session.key,config,bounded:!!CONFIG})});
+      const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Impossibile avviare la sessione.');
+      session.serverToken=data.session_token;sessionStore.sync(data.session);updateSessionMeta();
+    } catch(error){showEmpty(error.message);return;}
+    if(session.pending){
+      savePayload=session.pending;
+      const result=await sendResult(false);
+      if(!result){promptEl.textContent='Salvataggio da completare';setFeedback('C’è un tentativo in attesa. Premi Riprova il salvataggio prima di proseguire.','bad');$('retrySaveBtn').hidden=false;return;}
+      sessionStore.complete({id:savePayload.puzzle_id},savePayload.success&&!savePayload.hint_used&&!savePayload.solution_shown);
+    }
+    if(session.current && !sessionStore.ended() && session.current.session_id===session.serverID)startPuzzle(session.current);
+    else { if(session.current&&!sessionStore.ended())initialPuzzleId=String(session.current.id);loadNext(); }
+  })();
 })();
 </script>
 {% endblock %}

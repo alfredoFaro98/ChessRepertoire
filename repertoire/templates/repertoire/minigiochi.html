@@ -2,11 +2,10 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261129">
+<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261208-manrope">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minigiochi - Chess Repertoire</title>
-<script>(function(){ if(localStorage.getItem('darkMode')!=='0') document.documentElement.classList.add('dark'); })();</script>
+<title>Minigiochi - ChessTrainer</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
 
@@ -135,10 +134,6 @@
     box-shadow: none;
   }
 
-  #darkToggle {
-    width: 42px;
-    padding: 0;
-  }
 
   .stage {
     min-height: 0;
@@ -333,6 +328,7 @@
     margin-bottom: 4px;
   }
 
+  .feedback-sub:empty { display:none; }
   .feedback-sub {
     font-size: 14px;
     color: var(--text-muted);
@@ -565,9 +561,6 @@
       font-size: 13px;
     }
 
-    #darkToggle {
-      width: 36px;
-    }
 
     .stage {
       display: flex;
@@ -642,7 +635,8 @@
       font-size: 16px;
     }
 
-    .feedback-sub {
+    .feedback-sub:empty { display:none; }
+  .feedback-sub {
       display: none;
     }
 
@@ -696,7 +690,8 @@
       padding: 14px;
     }
 
-    .feedback-sub {
+    .feedback-sub:empty { display:none; }
+  .feedback-sub {
       display: none;
     }
   }
@@ -905,7 +900,7 @@
       <div id="feedbackBanner" class="feedback-banner">
         <div>
           <div id="feedbackMain" class="feedback-main">Allenamento pronto</div>
-          <div id="feedbackSub" class="feedback-sub">Premi Inizia e clicca subito la casa che compare a sinistra. Se vuoi, passa anche in schermo intero.</div>
+          <div id="feedbackSub" class="feedback-sub"></div>
         </div>
         <div class="feedback-meta">
           <span class="meta-pill">Orientamento: <strong id="orientationLabel" style="margin-left:6px;">Bianco</strong></span>
@@ -919,10 +914,6 @@
         </div>
       </div>
 
-      <div class="footer-note">
-        <span>La scacchiera si ridimensiona automaticamente per stare nel viewport.</span>
-        <span>Esc esce, oppure usa il bottone in alto.</span>
-      </div>
     </section>
 
     <aside class="panel times-panel" id="timesPanel">
@@ -940,22 +931,6 @@
   </div>
 </div>
 
-<script>
-  (function(){
-    var btn = document.getElementById('darkToggle');
-    if (!btn) return;
-    btn.innerHTML = document.documentElement.classList.contains('dark')
-      ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-      : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-    btn.addEventListener('click', function(){
-      var isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('darkMode', isDark ? '1' : '0');
-      btn.innerHTML = isDark
-        ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-        : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-    });
-  })();
-</script>
 
 <script>
   (function () {
@@ -1154,7 +1129,7 @@
       targetSquareEl.textContent = targetSquare;
       targetSquareEl.classList.remove("idle");
       questionStartTime = performance.now();
-      setFeedback("Clicca la casa richiesta", "Mantieni il ritmo: una risposta pulita e immediata vale piu' di una risposta lenta.", "");
+      setFeedback("Clicca la casa richiesta", "", "");
     }
 
     function handleGuess(square) {
@@ -1187,7 +1162,7 @@
       if (targetButton) targetButton.classList.add("target");
       if (elapsedMs !== null) addTimeEntry(targetSquare, square, elapsedMs);
       updateStats();
-      setFeedback(`No, era ${targetSquare}`, `Hai cliccato ${square}. Nessun problema: resta aggressivo, ma pulito.`, "bad");
+      setFeedback(`No, era ${targetSquare}`, `Hai cliccato ${square}.`, "bad");
       window.setTimeout(clearBoardStates, 500);
     }
 
@@ -1216,7 +1191,7 @@
       updateStats();
       targetSquareEl.textContent = "Premi Inizia";
       targetSquareEl.classList.add("idle");
-      setFeedback("Allenamento pronto", "Premi Inizia e clicca subito la casa che compare a sinistra. Se vuoi, passa anche in schermo intero.", "");
+      setFeedback("Allenamento pronto", "", "");
       startGameBtn.querySelector("span").textContent = "Inizia";
     }
 

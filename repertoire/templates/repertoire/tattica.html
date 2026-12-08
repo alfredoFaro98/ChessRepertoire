@@ -1,5 +1,6 @@
 {% extends "repertoire/base.html" %}
-{% block title %}Tattica - Chess Repertoire{% endblock %}
+{% load static %}
+{% block title %}Puzzle - ChessTrainer{% endblock %}
 {% block content %}
 <style>
   .tt-page { max-width: 1180px; margin: 0 auto; padding: 28px 16px 40px; }
@@ -12,6 +13,27 @@
   }
   .tt-hero h1 { margin: 0 0 6px; font-size: 28px; }
   .tt-page .tt-hero p { margin: 0; color: var(--text-muted); max-width: 760px; line-height: 1.6; }
+  .tt-overview { display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;margin:24px 0 10px; }
+  .tt-activity { min-width:0; }
+  .tt-activity-head { display:flex;align-items:start;justify-content:space-between;gap:12px; }
+  .tt-activity-head h2 { font-size:17px;margin:0 0 4px; }
+  .tt-activity-head p,.tt-activity-head a { font-size:12px;color:var(--text-muted); }
+  .tt-activity-head a { color:var(--accent);white-space:nowrap; }
+  .tt-volume { display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--text-muted); }
+  .tt-volume>strong { font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:var(--text); }
+  .tt-correct { color:var(--accent); }.tt-review { color:var(--danger); }
+  #tacticsActivity { width:100%;height:auto;display:block;margin-top:4px; }
+  #tacticsActivity text { fill:var(--text-muted);font:11px var(--font-family); }
+  #tacticsActivity circle:focus { outline:none;r:6;fill:var(--accent); }
+  .tt-chart-legend { display:flex;justify-content:center;gap:18px;font-size:11px;color:var(--text-muted); }
+  .tt-play-card { display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:11px;border:1px solid var(--accent-border);border-radius:16px;background:var(--accent-soft);padding:24px 16px;text-decoration:none;transition:background .18s,transform .18s; }
+  .tt-play-card:hover { transform:translateY(-2px);background:var(--surface-alt); }
+  .tt-play-circle { display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--accent);color:var(--accent-foreground);box-shadow:0 8px 26px rgba(0,0,0,.12); }
+  .tt-play-circle svg { width:38px;height:38px; }
+  .tt-play-card>strong { font-size:18px; }.tt-play-card>span:not(.tt-play-circle) { font-size:12px;color:var(--text-muted); }
+  .tt-play-card .tt-play-label { color:var(--accent) !important;font-weight:700;margin-top:5px; }
+  @media(max-width:720px){.tt-overview{grid-template-columns:1fr;gap:18px}.tt-play-card{display:grid;grid-template-columns:56px 1fr;text-align:left;gap:5px 16px;padding:16px}.tt-play-circle{grid-row:1/4;width:56px;height:56px}.tt-play-circle svg{width:30px;height:30px}.tt-activity-head{flex-wrap:wrap}.tt-chart-legend{gap:12px}}
+  @media(prefers-reduced-motion:reduce){.tt-play-card{transition:none}.tt-play-card:hover{transform:none}}
   .tt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
   .tt-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
   .tt-stat .num { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -71,25 +93,28 @@
   .tt-card-actions .count { margin-left: auto; font-size: 12px; color: var(--text-muted); }
   .tt-empty { text-align: center; padding: 30px 20px; }
   .tt-empty h2 { margin: 0 0 8px; }
+.tt-session{margin-bottom:20px}.tt-session>summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;align-items:center;gap:12px}.tt-session>summary::-webkit-details-marker{display:none}.tt-session>summary span{font-size:12px;font-weight:400;color:var(--text-muted);margin-left:auto}.tt-session>summary::after{content:"⌄";color:var(--text-muted)}.tt-session[open]>summary{margin-bottom:16px}.tt-session[open]>summary::after{transform:rotate(180deg)}.tt-session-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0}.tt-session-grid label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.tt-session-grid input:not([type=checkbox]),.tt-session-grid select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--input-bg);color:var(--text)}.errorlist{color:var(--danger)}
 </style>
 
 {% csrf_token %}
-<div class="tt-page">
+<div class="tt-page">{% for message in messages %}<div class="tt-panel" role="status" style="margin-bottom:16px">{{ message }}</div>{% endfor %}
   <section class="tt-hero">
-    <h1>Tattica</h1>
-    <p>Puzzle veri da partite Lichess, divisi per tema. Risolvi, poi indovina il tema per imparare a <strong>riconoscerlo</strong>. I puzzle sbagliati tornano in ripasso dopo 1, 3, 7 e 21 giorni.</p>
+    <h1>Puzzle</h1>
+    <p>Puzzle dai cataloghi Lichess e Chess.com. I temi sono disponibili dove forniti dalla fonte. Risolvi, poi indovina il tema per imparare a <strong>riconoscerlo</strong>. I puzzle sbagliati tornano in ripasso dopo 1, 3, 7 e 21 giorni.</p>
 
+    <div class="tt-overview">
+      <div class="tt-activity"><div class="tt-activity-head"><div><h2>Il tuo ritmo di allenamento</h2><p>Ultimi 30 giorni · numero di esercizi</p></div><a href="{% url 'tactics_sessions' %}">Le tue sessioni →</a></div><div class="tt-volume"><strong>{{ activity_chart.total }}</strong><span>esercizi svolti</span><span class="tt-correct">{{ activity_chart.correct }} corretti</span><span class="tt-review">{{ activity_chart.errors }} da rivedere</span></div><svg id="tacticsActivity" viewBox="0 0 780 218" role="img" aria-label="Numero di esercizi svolti al giorno negli ultimi trenta giorni: totale, corretti e da rivedere"></svg><div class="tt-chart-legend"><span>⋯ Totale</span><span class="tt-correct">● Corretti</span><span class="tt-review">● Da rivedere</span></div></div>
+      <a class="tt-play-card" href="{% url 'tattica_allena' %}?run={{ training_run }}" aria-label="Avvia un nuovo allenamento misto"><span class="tt-play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13l10-6.5z" fill="currentColor"/></svg></span><strong>Allenamento misto</strong><span>Un nuovo giro, un passo avanti.</span><span class="tt-play-label">Inizia a giocare →</span></a>
+    </div>
     <div class="tt-stats">
-      <div class="tt-stat"><div class="num">{{ rating }}</div><div class="lbl">Rating tattico stimato</div></div>
+      <div class="tt-stat"><div class="num">{{ rating }}</div><div class="lbl">Rating interno · Lichess</div></div>
       <div class="tt-stat"><div class="num">{% if success_pct is not None %}{{ success_pct }}%{% else %}-{% endif %}</div><div class="lbl">Successo su {{ total_attempts }} tentativi</div></div>
       <div class="tt-stat"><div class="num">{{ due_count }}</div><div class="lbl">Errori da ripassare oggi</div></div>
       <div class="tt-stat"><div class="num">{{ puzzle_nuovi }}</div><div class="lbl">Puzzle nuovi (su {{ puzzle_total }})</div></div>
     </div>
 
-    <div class="tt-cta"><a class="tt-btn" href="{% url 'mates_list' %}">Raccolta completa dei matti</a>
-      <a class="tt-btn primary {% if not puzzle_total %}disabled{% endif %}" href="{% url 'tattica_allena' %}">
-        <svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>Allenamento misto</span>
-      </a>
+    <div class="tt-cta"><a class="tt-btn" href="{% url 'puzzle_reports' %}">⚑ Puzzle segnalati</a><a class="tt-btn" href="{% url 'tactics_history' %}">Storico tentativi</a><a class="tt-btn" href="{% url 'tactics_import' %}">Aggiungi catalogo Chess.com</a><a class="tt-btn" href="{% url 'mates_list' %}">Raccolta completa dei matti</a>
+
       <a class="tt-btn {% if not puzzle_total %}disabled{% endif %}" href="{% url 'tattica_allena' %}?mode=deboli">
         <svg class="ui-icon" aria-hidden="true"><use href="#icon-target"></use></svg><span>Punti deboli</span>
       </a>
@@ -99,14 +124,7 @@
     </div>
   </section>
 
-  <section class="tt-panel" style="margin-bottom:20px;">
-    <details>
-      <summary style="color:var(--accent);cursor:pointer;font-weight:600;">Prima di muovere: scacchi, catture, minacce</summary>
-      <p><a href="{% url 'analisi_domande' %}">Apri la checklist completa “Prima di muovere” →</a></p>
-      <p class="tt-muted">Cerca prima gli scacchi, poi le catture e le minacce concrete. Controlla anche le risposte avversarie: pezzi indifesi, allineamenti e difensori sovraccarichi sono i segnali principali.</p>
-      <p class="tt-muted">Il rating cambia soltanto al primo tentativo autonomo. Suggerimenti e soluzione lasciano il rating invariato e inseriscono il puzzle nel ripasso. Dopo aver concluso puoi confrontare la posizione iniziale con il tuo errore usando Stockfish.</p>
-    </details>
-  </section>
+  <details class="tt-panel tt-session"{% if session_form.errors %} open{% endif %}><summary>La tua prossima sessione <span>Personalizza l’allenamento</span></summary><p class="tt-muted">{{ chesscom_count }} puzzle Chess.com disponibili · rating interno {{ chesscom_rating }}. Impostazioni conservate per la prossima volta. La sessione termina al numero scelto o al tempo massimo; il puzzle in corso si può completare.</p><form method="post" action="{% url 'tactics_start' %}">{% csrf_token %}{{ session_form.non_field_errors }}<div class="tt-session-grid">{% for field in session_form %}<div>{{ field.label_tag }} {{ field }}{{ field.errors }}</div>{% endfor %}</div><p class="tt-muted">I pesi regolano la probabilità delle categorie disponibili. I filtri restano sempre attivi. Il tema non viene mostrato prima della soluzione. “Solo mai affrontati” non ripropone posizioni già tentate; in caso di esaurimento puoi ampliare i filtri.</p><button class="tt-btn primary" type="submit">Avvia sessione personalizzata</button></form></details>
 
   <section class="tt-panel">
     {% if not puzzle_total %}
@@ -288,4 +306,5 @@
   });
 })();
 </script>
+{{ activity_chart|json_script:'tactics-activity-data' }}<script src="{% static 'repertoire/js/tactics-activity.js' %}?v=20261207"></script>
 {% endblock %}

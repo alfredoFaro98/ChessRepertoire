@@ -104,7 +104,7 @@ class ImportPgnTests(TestCase):
         self.assertContains(response, "Prime linee riconosciute")
 
 
-class DashboardAndErrorPageTests(TestCase):
+class ErrorPageTests(TestCase):
     def setUp(self):
         self.root = OpeningRoot.objects.create(nome="Caro-Kann", difesa=True)
         self.line = OpeningLine.objects.create(
@@ -126,12 +126,6 @@ class DashboardAndErrorPageTests(TestCase):
             pgn="1. Kf2 Kd3 2. Kf3",
         )
 
-    def test_ripasso_page_shows_due_sections(self):
-        response = self.client.get(reverse("ripasso"))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Coda Aperture Di Oggi")
-        self.assertContains(response, self.root.nome)
-        self.assertContains(response, self.capitolo.nome)
 
     def test_error_page_lists_logged_errors(self):
         OpeningLineMistake.objects.create(
@@ -150,35 +144,7 @@ class DashboardAndErrorPageTests(TestCase):
         self.assertContains(response, "Nc3")
         self.assertContains(response, "e4")
 
-    def test_ripasso_page_ignores_lines_without_number(self):
-        FinaleLine.objects.create(
-            capitolo=self.capitolo,
-            numero=None,
-            titolo="Legacy line",
-            fen_start="8/8/8/8/8/8/4k3/4K3 w - - 0 1",
-            pgn="1. Kf2",
-        )
 
-        response = self.client.get(reverse("ripasso"))
-        self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, "Linea None")
-
-    def test_ripasso_stats_ignore_lines_without_number(self):
-        self.line.completamenti = 1
-        self.line.save(update_fields=["completamenti"])
-        OpeningLine.objects.create(
-            root=self.root,
-            numero=None,
-            titolo="Legacy",
-            pgn="1. e4 c6 2. d4 d5",
-            completamenti=5,
-        )
-
-        response = self.client.get(reverse("ripasso"))
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context["total_lines"], 1)
-        self.assertEqual(response.context["lines_studied"], 1)
-        self.assertEqual(response.context["total_completions"], 1)
 
     def test_error_page_ignores_errors_for_lines_without_number(self):
         broken_line = OpeningLine.objects.create(
@@ -430,14 +396,38 @@ class OpeningFavoriteTests(TestCase):
 
 
 class MainMenuTests(TestCase):
+    def test_removed_player_progress_has_no_page_menu_or_links(self):
+        self.assertEqual(self.client.get('/profilo/').status_code, 404)
+        self.assertEqual(self.client.post('/profilo/', {'name': 'Alice'}).status_code, 404)
+        response = self.client.get(reverse('home'))
+        self.assertNotIn('player_profile', [item['key'] for item in response.context['menu_items']])
+        for route in ('home', 'games_list', 'games_import', 'opening_list', 'tattica',
+                      'tactics_history', 'tactics_sessions', 'puzzle_reports'):
+            with self.subTest(route=route):
+                page = self.client.get(reverse(route))
+                self.assertEqual(page.status_code, 200)
+                self.assertNotContains(page, 'href="/profilo/')
+                self.assertNotContains(page, 'title="Andamento"')
+                self.assertNotContains(page, 'profiles.css')
+
+    def test_removed_review_dashboard_is_not_routable_or_linked(self):
+        self.assertEqual(self.client.get('/ripasso/').status_code, 404)
+        response = self.client.get(reverse('home'))
+        self.assertNotContains(response, 'href="/ripasso/"')
+        self.assertNotIn('ripasso', [item['key'] for item in response.context['menu_items']])
+        for route in ('finali_list', 'opening_list', 'tattica'):
+            page = self.client.get(reverse(route))
+            self.assertEqual(page.status_code, 200)
+            self.assertNotContains(page, 'href="/ripasso/')
+
     def test_home_opens_the_function_menu_and_keeps_openings_separate(self):
         response=self.client.get(reverse('home'))
         self.assertTemplateUsed(response,'repertoire/main_menu.html')
-        self.assertEqual(len(response.context['menu_items']),9)
+        self.assertEqual(len(response.context['menu_items']),7)
         self.assertContains(response,'Tutte le funzionalità')
         self.assertNotContains(response,'id="searchInput"')
-        for route in ('opening_list','games_list','finali_list','mates_list','tattica','ripasso',
-                      'analisi_domande','games_import','import_pgn'):
+        for route in ('opening_list','games_list','finali_list','mates_list','tattica',
+                      'games_import','import_pgn'):
             self.assertIn(reverse(route),[item['url'] for item in response.context['menu_items']])
         self.assertContains(response,'aria-current="page" href="/" title="Menu principale"')
         self.assertNotContains(response,'aria-current="page" href="/openings/"')

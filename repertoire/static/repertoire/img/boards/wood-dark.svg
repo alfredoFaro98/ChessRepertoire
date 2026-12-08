@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .38" numOctaves="3" seed="14" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#986b41" d="M0 0h256v256H0z"/>
+  <path fill="#402813" opacity=".13" d="M0 16c64-6 192-6 256 0v9c-64-4-192-4-256 0zm0 88c64 5 192 5 256 0v7c-64 4-192 4-256 0zm0 99c64-5 192-5 256 0v11c-64-7-192-7-256 0z"/>
+  <g fill="none" stroke="#ead1a8" stroke-width=".7" opacity=".15">
+    <path d="M0 40c64-8 192-8 256 0M0 47c64-8 192-8 256 0M0 131c64 10 192 10 256 0M0 137c64 10 192 10 256 0M0 239c64-6 192-6 256 0M0 245c64-6 192-6 256 0"/>
+  </g>
+  <path d="M0 0h256v256H0z" filter="url(#grain)" opacity=".15"/>
+</svg>

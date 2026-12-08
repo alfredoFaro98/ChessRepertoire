@@ -1,6 +1,6 @@
 {% extends "repertoire/base.html" %}
 {% load static %}
-{% block title %}{{ opening.nome }} — Chess Repertoire{% endblock %}
+{% block title %}{{ opening.nome }} — ChessTrainer{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'repertoire/css/opening-progress.css' %}?v=3">
 <style>
@@ -72,13 +72,16 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
 
 .linea-pgn {
   flex: 1;
-  font-family: monospace;
+  font-family:var(--font-family);
   font-size: 13px;
   color: var(--accent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.linea-content { flex: 1; min-width: 0; }
+.linea-content .linea-pgn { display: block; }
+.linea-title { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
 
 .completamenti-badge {
   min-width: 28px; height: 28px; border-radius: 50%;
@@ -123,6 +126,7 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
   </div>
 
   <div id="sortControls" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+    <button class="sort-btn active" data-sort="numero">Numero</button>
     <button class="sort-btn" data-sort="mosse">Mosse</button>
     <button class="sort-btn" data-sort="completamenti">Completamenti</button>
     <span style="width:1px;height:20px;background:var(--border);margin:0 2px;"></span>
@@ -138,11 +142,15 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
          href="{% url 'line_training' line.root.id line.numero %}"
          data-completamenti="{{ line.completamenti }}"
          data-mosse="{{ line.count_moves }}"
+         data-numero="{{ line.numero }}"
          data-original-index="{{ forloop.counter0 }}">
 
-        <span class="linea-num">{{ forloop.counter }}</span>
+        <span class="linea-num">{{ line.numero }}</span>
 
-        <span class="linea-pgn">{{ line.pgn }}</span>
+        <span class="linea-content">
+          {% if line.titolo %}<span class="linea-title">{{ line.titolo }}</span>{% endif %}
+          <span class="linea-pgn">{{ line.pgn }}</span>
+        </span>
 
         {% with c=line.completamenti %}
         <span class="completamenti-badge {% if c == 0 %}c-zero{% elif c < 7 %}c-low{% elif c < 15 %}c-mid{% else %}c-high{% endif %}"
@@ -166,7 +174,7 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
       <svg id="treeSvg" style="display:block;"></svg>
     </div>
     <div style="margin-top:10px;font-size:12px;color:var(--text-muted);">
-      🔵 Nodo espanso &nbsp; 🟡 Nodo collassato (clicca per aprire) &nbsp; 🟢 Linea finale (clicca per aprirla) &nbsp;&nbsp; Scroll/pinch per zoom · trascina per muovere
+      🔵 Nodo espanso &nbsp; 🟡 Nodo collassato &nbsp; 🟢 Linea finale
     </div>
   </div>
 </div>
@@ -205,7 +213,7 @@ function loadD3() {
 // ── Sort (list view) ───────────────────────────────────────────────────────
 const lineList = document.getElementById('lineList');
 if (lineList) {
-  let currentSort = null, currentDir = 'asc';
+  let currentSort = 'numero', currentDir = 'asc';
 
   function applySort() {
     const cards = Array.from(lineList.querySelectorAll('.linea-card'));
@@ -218,8 +226,7 @@ if (lineList) {
         return currentDir === 'asc' ? va - vb : vb - va;
       });
     }
-    cards.forEach((c, i) => {
-      c.querySelector('.linea-num').textContent = i + 1;
+    cards.forEach(c => {
       lineList.appendChild(c);
     });
   }
@@ -330,7 +337,7 @@ function initGraph() {
 
     ndEnter.append('circle').attr('stroke-width', 2).attr('stroke', dark ? '#0f172a' : '#fff');
     ndEnter.append('text').attr('dy', '0.32em').style('pointer-events', 'none')
-      .style('font-size', '12px').style('font-family', 'monospace');
+      .style('font-size', '12px').style('font-family', 'var(--font-family)');
 
     const ndAll = ndEnter.merge(nd);
     ndAll.attr('transform', d => `translate(${ox + d.y},${oy + d.x})`);

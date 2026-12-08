@@ -2,11 +2,10 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261129">
+<link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261208-manrope">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allenamento - {{ capitolo.nome }} - Linea {{ line.numero }}</title>
-<script>(function(){ if(localStorage.getItem('darkMode')!=='0') document.documentElement.classList.add('dark'); })();</script>
 
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 <style>
@@ -64,21 +63,7 @@
   .breadcrumb-header a:hover { color: var(--accent); }
   .breadcrumb-header span { color: inherit; }
 
-  #darkToggle {
-    background: none;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    padding: 7px;
-    border-radius: var(--radius);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-  }
 
-  html:not(.dark) #darkToggle {
-    border-color: var(--border);
-  }
 
   .container {
     min-height: 0;
@@ -593,7 +578,7 @@
     gap: 4px;
     padding: 4px 8px;
     border-radius: var(--radius);
-    font-family: 'Segoe UI', monospace;
+    font-family:var(--font-family);
   }
 
   .move-chip.mine { background: var(--accent-soft); }
@@ -1201,22 +1186,6 @@
 })();
 </script>
 
-<script>
-(function(){
-  var btn = document.getElementById('darkToggle');
-  if (!btn) return;
-  btn.innerHTML = document.documentElement.classList.contains('dark')
-    ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-    : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-  btn.addEventListener('click', function(){
-    var isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('darkMode', isDark ? '1' : '0');
-    btn.innerHTML = isDark
-      ? '<svg class="ui-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>'
-      : '<svg class="ui-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-  });
-})();
-</script>
 
 </main>
 </body>

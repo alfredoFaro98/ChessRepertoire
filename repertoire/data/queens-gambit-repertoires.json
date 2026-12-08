@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "sources": [
+    {"url": "https://github.com/lichess-org/chess-openings", "license": "CC0-1.0", "use": "Nomenclatura ECO e confronto delle posizioni teoriche; selezione delle risposte e note didattiche curate per questo pacchetto."},
+    {"url": "https://www.chess.com/openings/Slav-Defense", "use": "Riferimento per struttura e varianti principali della Slava."}
+  ],
+  "groups": [
+    {
+      "key": "qgd-orthodox",
+      "name": "Gambetto di Donna Rifiutato",
+      "moves": "1. d4 d5 2. c4 e6",
+      "description": "Repertorio per il Nero: sistema ortodosso. Studia prima le linee 1–6, poi aggiungi le deviazioni 7–16. Sostieni d5, sviluppa i pezzi e arrocca; libera l'alfiere c8 con una rottura centrale preparata (...e5 oppure ...c5). Le linee sono esempi delle risposte del Bianco, non una sequenza forzata né una copertura di tutte le alternative a 1.d4.",
+      "lines": [
+        {
+          "key": "base",
+          "title": "Base · sviluppo ortodosso",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7",
+          "notes": "DA IMPARARE PER PRIMA. 2...e6 difende d5; 4...Be7 scioglie l'inchiodatura di Nf6 e prepara l'arrocco. Il cavallo b8 va in d7: sostiene una futura ...e5.\n\nPiano: contro Rc1 prepara ...c6, poi cerca il momento per ...dxc4 e ...Nd5. Il problema da risolvere è l'alfiere c8: non lasciarlo chiuso per tutta la partita.\n\nAttenzione: ...c6 ed ...e6 non bastano da sole. Completa lo sviluppo e prepara una rottura centrale."
+        },
+        {
+          "key": "capablanca",
+          "title": "Principale · liberazione di Capablanca",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Bxe7 Qxe7 11. O-O Nxc3 12. Rxc3 e5",
+          "notes": "Cuore del repertorio. Aspetta Bd3 prima di ...dxc4: il Bianco deve muovere di nuovo l'alfiere per recuperare il pedone. 9...Nd5 cerca scambi che riducano la pressione.\n\nDopo 11...Nxc3 12.Rxc3, ...e5 libera il centro e apre la diagonale dell'alfiere c8. Questa è la destinazione del tuo sviluppo, non una spinta da giocare a occhi chiusi prima degli scambi.\n\nRicorda la catena: ...c6, ...dxc4, ...Nd5, scambi, ...e5."
+        },
+        {
+          "key": "exchange-nf3",
+          "title": "Cambio · struttura di Carlsbad con Nf3",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 O-O 7. Bd3 Nbd7 8. Nf3 Re8 9. O-O c6 10. Qc2 Nf8",
+          "notes": "Su cxd5 riprendi con il pedone e6: cambia la struttura, non entrare nel piano di Capablanca automaticamente. ...Re8 libera f8, poi il cavallo d7 passa per f8 verso g6 o e6.\n\nIl Bianco può preparare b4-b5, l'attacco di minoranza. Sorveglia c6, cerca attività al centro o sul lato di re e valuta ...Ne4. L'alfiere c8 ora ha la diagonale c8-h3 aperta.\n\nNon avanzare tutti i pedoni del lato di donna senza calcolare: potresti creare bersagli permanenti."
+        },
+        {
+          "key": "harrwitz",
+          "title": "Bf4 · colpire il centro con ...c5",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bf4 O-O 6. e3 c5 7. dxc5 Bxc5 8. Qc2 Nc6",
+          "notes": "Senza Bg5 non serve ripetere tutte le mosse dell'ortodossa. Contro Bf4 scegli ...c5, attaccando d4 con il re già al sicuro. Se il Bianco prende in c5, l'alfiere f8 recupera sviluppandosi.\n\nPiano: completa lo sviluppo, porta una torre sulle colonne centrali e controlla e4. ...Nc6 qui è naturale perché il pedone c è già avanzato.\n\nNon confondere questa posizione con il sistema ...c6 e ...Nbd7 della linea 2."
+        },
+        {
+          "key": "quiet",
+          "title": "e3 e Bd3 · sviluppo tranquillo",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. e3 O-O 6. Bd3 c5 7. O-O Nc6 8. a3 dxc4 9. Bxc4 b6",
+          "notes": "Il Bianco rinuncia per il momento a Bg5 e Bf4. Rispondi con sviluppo e ...c5; dopo ...dxc4 puoi completare con ...Bb7.\n\n...b6 serve all'alfiere c8, non a conservare un pedone di gambetto. La colonna d può aprirsi: coordina torri e donna prima di altre spinte.\n\nSe il Bianco non gioca a3, non aspettarla: la linea rappresenta un esempio di sviluppo, e le alternative richiedono un controllo concreto."
+        },
+        {
+          "key": "nf3-order",
+          "title": "Ordine 3.Nf3 · tornare all'ortodossa",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. e3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5",
+          "notes": "Il Bianco sviluppa prima Nf3: la posizione rientra nell'ortodossa quando arrivano Nc3 e Bg5. Riconosci la posizione, non soltanto l'ordine delle mosse.\n\nIl piano è lo stesso della linea 2: aspetta Bd3 per ...dxc4, poi ...Nd5 e preparazione di ...e5. Studia questa linea per evitare di cambiare sistema senza motivo quando il Bianco inverte i cavalli."
+        },
+        {
+          "key": "exchange-ne2",
+          "title": "Cambio · Nge2 e spinta f3-e4",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 O-O 7. Bd3 Nbd7 8. Nge2 Re8 9. O-O c6 10. f3 Nf8",
+          "notes": "Nge2 lascia libero il pedone f: il Bianco prepara f3 ed e4. Il tuo percorso ...Re8, ...c6, ...Nf8 rimane coerente con la variante con Nf3.\n\nOra devi sorvegliare e4: valuta pressione centrale e la collocazione del cavallo f8 in g6 o e6. Non aspettare passivamente che il Bianco costruisca un centro indisturbato.\n\nLa stessa struttura di pedoni può richiedere piani diversi: Nf3 spesso accompagna l'attacco di minoranza, Nge2-f3 prepara il centro."
+        },
+        {
+          "key": "exchange-qc2",
+          "title": "Cambio · Qc2 prima del cavallo g1",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 O-O 7. Bd3 Nbd7 8. Qc2 Re8 9. Nge2 c6 10. O-O Nf8",
+          "notes": "Qc2 sostiene e4 e può precedere Nge2. Non hai bisogno di un'altra difesa: ...Re8, ...c6 e ...Nf8 portano alla stessa posizione della struttura di Carlsbad.\n\nControlla ogni volta eventuali minacce su h7, ma non indebolire l'arrocco con ...g6 senza necessità. Il tuo obiettivo rimane attività al centro."
+        },
+        {
+          "key": "rubinstein-qc2",
+          "title": "Ortodossa · Qc2, scambi e sviluppo in b7",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Qc2 Ne4 9. Bxe7 Qxe7 10. Bd3 Nxc3 11. Qxc3 dxc4 12. Bxc4 b6",
+          "notes": "Con Qc2 il Bianco cambia il momento dello sviluppo dell'alfiere. ...Ne4 sfrutta l'avamposto centrale sostenuto dal pedone d5 e propone scambi.\n\nDopo i cambi in e7 e c3 e la ricattura Bxc4, scegli ...b6 per sviluppare l'alfiere in b7. Non accelerare ...e5: qui il re bianco è ancora in e1 e la posizione è diversa dalla linea di Capablanca.\n\nLezione: la rottura centrale va preparata sulle caratteristiche della posizione, non ripetuta a memoria."
+        },
+        {
+          "key": "late-exchange",
+          "title": "Ortodossa · cambio ritardato in d5",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. cxd5 exd5 9. Bd3 Re8 10. O-O Nf8 11. Qc2 Ng6",
+          "notes": "Il Bianco può cambiare in d5 anche dopo ...c6. Riprendi con e6 e riconosci la Carlsbad: il piano ora è ...Re8 e ...Nf8-g6, non ...dxc4.\n\nIl cavallo in g6 controlla e5 e sostiene attività sul lato di re. Sorveglia comunque il piano b4-b5 del Bianco e la debolezza potenziale di c6."
+        },
+        {
+          "key": "early-bxf6",
+          "title": "Bxf6 anticipato · riprendere con l'alfiere",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. Bxf6 Bxf6 6. Nf3 O-O 7. e3 c5 8. dxc5 Qa5 9. Rc1 Nd7",
+          "notes": "Dopo ...Be7, su Bxf6 riprendi con l'alfiere e conserva una struttura sana. Hai la coppia degli alfieri: cerca un centro più aperto con ...c5.\n\nDopo dxc5, ...Qa5 esercita pressione su c3 e c5; ...Nd7 aggiunge un attaccante a c5. Non catturare automaticamente un pedone se questo lascia un pezzo indifeso o ritarda troppo lo sviluppo."
+        },
+        {
+          "key": "catalan",
+          "title": "g3 · Catalana aperta",
+          "difficulty": "difficile",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O dxc4 7. Qc2 a6 8. Qxc4 b5 9. Qc2 Bb7",
+          "notes": "Il fianchetto g3-Bg2 porta alla Catalana: qui scegliamo la versione aperta con ...dxc4. ...a6 prepara ...b5; dopo Qxc4 la spinta guadagna un tempo sulla donna e permette ...Bb7.\n\nLa priorità è sviluppare l'alfiere c8 e contestare la diagonale lunga. Non cercare di tenere c4 a ogni costo. Questa linea va studiata dopo il nucleo: il Bianco ha molte alternative alla ricattura con Qc2."
+        },
+        {
+          "key": "early-exchange",
+          "title": "3.cxd5 · riconoscere il cambio anticipato",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 e6 3. cxd5 exd5 4. Nc3 Nf6 5. Bg5 Be7 6. e3 O-O 7. Bd3 Nbd7 8. Nf3 Re8 9. O-O c6",
+          "notes": "Il cambio arriva già alla terza mossa. ...exd5 conduce alla stessa struttura della linea 3: impara a riconoscerla anche senza Nc3 e Nf6 già sulla scacchiera.\n\nContinua con sviluppo, arrocco e pressione centrale. Dopo ...c6 puoi trasferire Nd7 in f8. Non riprendere di donna soltanto per evitare una struttura asimmetrica."
+        },
+        {
+          "key": "early-e3",
+          "title": "3.e3 · fianchetto del Bianco con b3",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. e3 Nf6 4. Nf3 Be7 5. Bd3 O-O 6. O-O c5 7. b3 Nc6 8. Bb2 b6 9. Nc3 Bb7",
+          "notes": "Con e3 e b3 il Bianco sviluppa l'alfiere in b2. Rispondi con ...c5 e sviluppo armonico; ...b6 e ...Bb7 risolvono il problema del tuo alfiere c8.\n\nLe diagonali lunghe si fronteggiano: controlla tattiche sul centro prima di cambiare d5 o c5. Non confondere questo impianto con un obbligo di giocare ...c6."
+        },
+        {
+          "key": "early-bf4",
+          "title": "4.Bf4 · stesso piano, ordine diverso",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bf4 Be7 5. e3 O-O 6. Nf3 c5 7. dxc5 Bxc5 8. Qc2 Nc6",
+          "notes": "Bf4 può precedere Nf3. Ritrovi la posizione della linea 4 e scegli la stessa risposta ...c5.\n\nEsercizio di riconoscimento: confronta le posizioni finali delle due linee. Le mosse sono in ordine diverso, ma il piano del Nero non cambia."
+        },
+        {
+          "key": "bd3-before-rc1",
+          "title": "Bd3 prima di Rc1 · scegliere il momento del cambio",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Bd3 c6 8. O-O dxc4 9. Bxc4 Nd5 10. Bxe7 Qxe7 11. Rc1 Nxc3 12. Rxc3 e5",
+          "notes": "Il Bianco arrocca prima di Rc1. ...c6 e ...dxc4 rimangono coerenti: Bd3 è già stato giocato e il recupero costa un tempo all'alfiere.\n\nCon ...Nd5, cambi e ...e5 rientri nel piano di Capablanca. Riconosci quando il risultato è identico alla linea 2, anche se la torre arriva in c1 più tardi."
+        }
+      ]
+    },
+    {
+      "key": "slav-classical",
+      "name": "Difesa Slava",
+      "moves": "1. d4 d5 2. c4 c6",
+      "description": "Repertorio per il Nero: Slava classica con ...dxc4 e ...Bf5. Studia prima le linee 1–6, poi le deviazioni e le trasposizioni 7–16. Il pedone c6 sostiene d5 e lascia libero l'alfiere c8: fallo uscire quando è sicuro, prima di ...e6. Contro Nc3 ed e3 anticipati è inclusa una diramazione con ...a6. Le linee illustrano piani pratici; non coprono tutte le alternative a 1.d4.",
+      "lines": [
+        {
+          "key": "base",
+          "title": "Base · Slava classica fino all'arrocco",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O O-O",
+          "notes": "DA IMPARARE PER PRIMA. ...c6 sostiene d5 senza chiudere l'alfiere c8. Nella linea principale cambia in c4 prima di svilupparlo in f5. a4 impedisce ...b5 e il Bianco recupera poi il pedone.\n\n...Bf5 precede ...e6; ...Bb4 esercita pressione su c3 e aiuta a controllare e4. Completa con ...Nbd7.\n\nAttenzione: non giocare ...Bf5 automaticamente con entrambi i cavalli bianchi sviluppati e il pedone ancora in d5: cxd5 e Qb3 possono creare problemi su b7."
+        },
+        {
+          "key": "exchange",
+          "title": "Cambio · sviluppo simmetrico e alfiere attivo",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 Nf6 5. Nf3 Nc6 6. Bf4 Bf5 7. e3 e6 8. Bd3 Bxd3 9. Qxd3 Bd6 10. Bxd6 Qxd6 11. O-O O-O",
+          "notes": "Su cxd5 riprendi con il pedone c6: è il cambio della Slava, diverso dal cambio del Rifiutato con ...exd5. Sviluppa i cavalli in f6 e c6 e l'alfiere in f5 prima di ...e6.\n\nLa simmetria non significa che si possa copiare ogni mossa. In questa linea gli scambi in d3 e d6 portano a uno sviluppo semplice e al re sicuro. Cerca poi attività sulle colonne c ed e e controlla gli ingressi dei cavalli."
+        },
+        {
+          "key": "quiet",
+          "title": "4.e3 · uscire con l'alfiere prima di ...e6",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 Bf5 5. Nc3 e6 6. Bd3 Bxd3 7. Qxd3 Nbd7 8. O-O Bb4",
+          "notes": "Con e3 il Bianco chiude la diagonale dell'alfiere f1 e prepara Bd3. Qui ...Bf5 è la scelta del repertorio; dopo Nc3 consolida con ...e6.\n\nSu Bd3 cambia in d3 e completa lo sviluppo. ...Bb4 aumenta la pressione sul cavallo c3; l'arrocco è il prossimo obiettivo.\n\nDistingui questa posizione dalla principale con 4.Nc3: il momento dell'uscita dell'alfiere è diverso."
+        },
+        {
+          "key": "quiet-qb3",
+          "title": "4.e3 e Qb3 · difendere b7 con ...Qc8",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 Bf5 5. cxd5 cxd5 6. Qb3 Qc8 7. Nc3 e6 8. Bd2 Nc6",
+          "notes": "Qb3 attacca b7: rispondi con ...Qc8, che mantiene la difesa senza rimettere subito l'alfiere in c8. Dopo ...e6 sviluppa il cavallo in c6: il pedone c ha lasciato quella casa.\n\nNon ignorare Qb3 per giocare una mossa di sviluppo automatica. Prima controlla b7 e d5, poi completa lo sviluppo e l'arrocco."
+        },
+        {
+          "key": "early-e3-after-capture",
+          "title": "5.e3 senza a4 · guadagnare spazio con ...b5",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. e3 b5 6. a4 b4 7. Na2 e6 8. Bxc4 Be7 9. O-O O-O",
+          "notes": "Se il Bianco gioca e3 senza a4, ...b5 è possibile. Su a4 spingi ...b4, attaccando Nc3: dopo Na2 il Bianco recupera c4 ma il suo cavallo ha perso tempo.\n\nCompleta lo sviluppo, non sacrificare la sicurezza del re per trattenere c4. In questa variante l'alfiere c8 non è ancora uscito: cerca in seguito una diagonale utile, per esempio ...Bb7 se la posizione lo permette."
+        },
+        {
+          "key": "nc3-order",
+          "title": "Ordine 3.Nc3 · riconoscere la principale",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. Nf3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O O-O",
+          "notes": "Il Bianco sviluppa prima Nc3: quando segue Nf3, rientri esattamente nella linea 1.\n\nLa sequenza da riconoscere è: entrambi i cavalli sviluppati, ...dxc4, a4, ...Bf5, ...e6. Non cambiare piano soltanto perché i cavalli bianchi sono arrivati in ordine inverso."
+        },
+        {
+          "key": "central-e4",
+          "title": "Principale · e4 e ritirata dell'alfiere",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O O-O 9. Qe2 Nbd7 10. e4 Bg6",
+          "notes": "Dopo il recupero del pedone, il Bianco vuole e4. ...Nbd7 completa lo sviluppo; quando e4 attacca Bf5, ...Bg6 mantiene l'alfiere e sostiene il controllo delle case centrali.\n\nIl Bianco ha più spazio: cerca la rottura ...c5 oppure ...e5 quando i pezzi la sostengono. Non restare fermo aspettando e5 e un attacco sul re."
+        },
+        {
+          "key": "ne5",
+          "title": "6.Ne5 · contestare il cavallo centrale",
+          "difficulty": "difficile",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. Ne5 Nbd7 7. Nxc4 Nb6 8. Ne5 a5",
+          "notes": "Ne5 è un'alternativa seria a e3. ...Nbd7 contesta e5; dopo Nxc4, ...Nb6 attacca il cavallo e sostiene c4 e d5. ...a5 limita lo spazio sul lato di donna.\n\nNon cercare di conservare c4 con spinte improvvisate. Qui l'obiettivo è sviluppo e controllo centrale; ...e6 e ...Bb4 sono possibilità da verificare sulle prossime mosse del Bianco."
+        },
+        {
+          "key": "bled",
+          "title": "6.Nh4 · attacco di Bled e risposta centrale",
+          "difficulty": "difficile",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. Nh4 Bc8 7. e4 e5 8. dxe5 Qxd1+ 9. Nxd1 Nxe4 10. Bxc4 Bb4+ 11. Kf1 Nd7",
+          "notes": "Nh4 attacca l'alfiere. Qui scegliamo ...Bc8: la ritirata è parte di un piano concreto, perché su e4 arriva ...e5. Dopo dxe5 la colonna d permette il cambio delle donne con scacco.\n\n...Nxe4 recupera il pedone centrale; ...Bb4+ disturba l'arrocco del Bianco e ...Nd7 sviluppa l'ultimo cavallo.\n\nQuesta è una linea tattica da studiare dopo il nucleo. Non estendere ...Bc8 o ...e5 ad altre posizioni senza calcolare."
+        },
+        {
+          "key": "geller",
+          "title": "Gambetto Geller · rispondere a e4-e5",
+          "difficulty": "difficile",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. e4 b5 6. e5 Nd5 7. a4 e6 8. axb5 Nxc3 9. bxc3 cxb5",
+          "notes": "Con e4 il Bianco offre un pedone per un centro forte. ...b5 sostiene c4; su e5 sposta il cavallo in d5, poi ...e6 consolida il centro.\n\nNella sequenza mostrata ...Nxc3 precede ...cxb5: è importante calcolare la ricattura bxc3, che modifica la struttura bianca. Il Nero resta con il pedone in più ma deve svilupparsi rapidamente; il compenso del Bianco è reale.\n\nNon è una variante da improvvisare solo per vincere un pedone. Allena prima le linee tranquille."
+        },
+        {
+          "key": "quiet-bd3-order",
+          "title": "4.e3 e Bd3 · cambio prima di Nc3",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 Bf5 5. Bd3 Bxd3 6. Qxd3 e6 7. O-O Nbd7 8. Nc3 Bb4",
+          "notes": "Bd3 può arrivare prima di Nc3. Cambia l'alfiere, consolida con ...e6 e sviluppa ...Nbd7. Quando Nc3 arriva, ...Bb4 ritrova la posizione della linea 3.\n\nNon memorizzare una nuova strategia per la stessa posizione: usa questa linea per allenare il riconoscimento delle trasposizioni."
+        },
+        {
+          "key": "exchange-bf4-order",
+          "title": "Cambio · Bf4 prima dei cavalli",
+          "difficulty": "facile",
+          "pgn": "1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Bf4 Nf6 5. e3 Nc6 6. Nc3 Bf5 7. Nf3 e6 8. Bd3 Bxd3 9. Qxd3 Bd6",
+          "notes": "Nel cambio il Bianco può sviluppare subito Bf4. ...Nf6, ...Nc6 e ...Bf5 mantengono lo stesso impianto della linea 2.\n\nFai uscire l'alfiere prima di ...e6 e controlla le case e4 e c4. Dopo lo sviluppo completa l'arrocco, senza copiare spinte di pedone prive di uno scopo."
+        },
+        {
+          "key": "exchange-bg5",
+          "title": "Cambio · Bg5 e alfiere ancora in c8",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 Nf6 5. Nf3 Nc6 6. Bg5 e6 7. e3 Be7 8. Bd3 O-O 9. O-O h6 10. Bh4 b6",
+          "notes": "Bg5 inchioda Nf6 e rende meno comoda l'uscita immediata dell'alfiere c8. Qui scegli ...e6 e ...Be7: la sicurezza dei pezzi viene prima del desiderio di giocare sempre ...Bf5.\n\nDopo l'arrocco, ...h6 chiarisce la posizione dell'alfiere e ...b6 prepara ...Bb7. Anche nel cambio della Slava la struttura simmetrica può richiedere un piano diverso se cambia lo sviluppo del Bianco."
+        },
+        {
+          "key": "early-nc3-e3",
+          "title": "3.Nc3 e 4.e3 · diramazione con ...a6",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 a6 5. Nf3 b5 6. b3 Bg4 7. Be2 e6 8. O-O Nbd7",
+          "notes": "Con Nc3 ed e3 già giocati non forziamo ...Bf5: cxd5 e Qb3 meritano attenzione. Scegliamo una diramazione di tipo Chebanenko: ...a6 prepara ...b5, poi l'alfiere esce in g4 prima di ...e6.\n\n...b5 guadagna spazio, ma a4 può attaccare la catena: verifica ogni volta se rispondere ...b4 oppure cambiare. Completa l'arrocco e controlla il centro.\n\nÈ un'eccezione di ordine di mosse al nucleo classico, non un invito a giocare ...a6 in tutte le linee."
+        },
+        {
+          "key": "early-qc2",
+          "title": "4.Qc2 · sviluppo con tempo sulla donna",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Qc2 dxc4 5. Qxc4 Bf5 6. g3 e6 7. Bg2 Nbd7 8. O-O Nb6 9. Qb3 Be7",
+          "notes": "Qc2 prepara il recupero diretto del pedone. Dopo ...dxc4 Qxc4 puoi sviluppare l'alfiere in f5 e poi giocare ...e6. ...Nbd7-b6 guadagna un tempo attaccando la donna c4.\n\nNon inseguire la donna con tutti i pezzi: ...Be7 e l'arrocco completano il piano. La pressione sulla diagonale g2-b7 richiede sempre un controllo prima delle spinte di pedone."
+        },
+        {
+          "key": "early-g3",
+          "title": "4.g3 · contro il fianchetto",
+          "difficulty": "media",
+          "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. g3 dxc4 5. Bg2 Bf5 6. O-O e6 7. Ne5 Be4",
+          "notes": "Contro g3 scegliamo ...dxc4 e sviluppo dell'alfiere in f5 prima di ...e6. Su Ne5, ...Be4 contesta l'alfiere g2 e mette l'alfiere f5 al riparo da un eventuale e4.\n\nL'obiettivo non è difendere c4 a ogni costo: sviluppa il cavallo b8 e l'alfiere f8, poi arrocca. Non giocare ...Nbd7 automaticamente: in questa posizione l'alfiere f5 merita attenzione. Controlla la diagonale lunga prima di lasciare b7 indifeso."
+        }
+      ]
+    }
+  ]
+}

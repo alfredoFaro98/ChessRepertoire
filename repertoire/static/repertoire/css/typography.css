@@ -1,0 +1,119 @@
+/* Shared type scale; the light theme keeps its existing text palette. */
+:root {
+  --type-page-size: 30px;
+  --type-page-weight: 700;
+  --type-page-tracking: -0.025em;
+  --type-page-leading: 1.2;
+  --type-card-size: 17px;
+  --type-card-weight: 700;
+  --type-card-tracking: -0.01em;
+  --type-description-size: 14px;
+  --type-description-weight: 400;
+  --type-description-leading: 1.55;
+  --type-sidebar-size: 14.5px;
+  --type-sidebar-weight: 500;
+  --type-sidebar-active-weight: 600;
+  --type-caption-size: 11px;
+  --type-caption-weight: 700;
+  --type-caption-tracking: 0.09em;
+  --type-logo-size: 16px;
+  --type-card-color: var(--text);
+  --type-description-color: var(--text-muted);
+  --type-sidebar-color: var(--text);
+  --type-caption-color: var(--text-muted);
+  --type-logo-color: var(--text-muted);
+  --type-card-gap: 6px;
+  --type-card-padding: 18px;
+}
+html.dark {
+  --type-card-color: #f2f5f3;
+  --type-description-color: #a9b5ad;
+  --type-sidebar-color: #c9d2cc;
+  --type-caption-color: #7d8a82;
+  --type-logo-color: #c4cdc7;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--type-description-size);
+  font-weight: 400;
+  line-height: var(--type-description-leading);
+}
+/* More specific than page-local headings, including the standalone trainers. */
+body.suite-layout h1,
+body.suite-layout.suite-focus h1,
+body.suite-layout .page-title,
+body.suite-layout .import-page > h2 {
+  font-size: var(--type-page-size);
+  font-weight: var(--type-page-weight);
+  letter-spacing: var(--type-page-tracking);
+  line-height: var(--type-page-leading);
+}
+body.suite-layout :is(.main-menu-card, .games-card, .game-archive-card, .game-row,
+  .card, .endgame-card, .mate-card, .position-card, .tt-panel, .tt-card, .ta-card)
+  :is(h2, h3, h4) {
+  font-size: var(--type-card-size);
+  font-weight: var(--type-card-weight);
+  letter-spacing: var(--type-card-tracking);
+  line-height: 1.4;
+  color: var(--type-card-color);
+}
+body.suite-layout :is(.main-menu-card, .games-card, .card, .endgame-card,
+  .mate-card-body, .position-card, .tt-panel, .ta-card) > p,
+body.suite-layout .menu-card-body > p,
+body.suite-layout .games-card > div > p.games-muted {
+  font-size: var(--type-description-size);
+  font-weight: var(--type-description-weight);
+  line-height: var(--type-description-leading);
+  color: var(--type-description-color);
+  text-wrap: pretty;
+}
+body.suite-layout .card > h3 { margin:18px 18px var(--type-card-gap); }
+body.suite-layout .card > p { margin:0 18px 6px; }
+body.suite-layout .card > .card-bottom { padding:8px 18px 18px; }
+body.suite-layout :is(.main-menu-card, .games-card, .game-archive-card, .game-row,
+  .card, .endgame-card, .mate-card, .position-card) :is(h2, h3, h4) a { color:inherit; }
+body.suite-layout :is(.main-menu-card, .games-card, .game-archive-card, .game-row,
+  .card, .endgame-card, .mate-card, .position-card) :is(h2, h3, h4) a:hover { color:var(--accent); }
+body.suite-layout :is(.menu-card-body, .games-card, .endgame-card, .mate-card,
+  .position-card, .tt-panel, .tt-card, .ta-card) {
+  padding: var(--type-card-padding);
+}
+body.suite-layout :is(.menu-card-body, .games-card, .position-card, .tt-panel, .ta-card)
+  > :is(h2, h3, h4):has(+ p) {
+  margin-bottom: var(--type-card-gap);
+}
+body.suite-layout :is(.menu-card-body, .games-card, .position-card, .tt-panel, .ta-card)
+  > :is(h2, h3, h4) + p {
+  margin-top: 0;
+}
+body.suite-layout .suite-sidebar .suite-nav-link {
+  font-size: var(--type-sidebar-size);
+  font-weight: var(--type-sidebar-weight);
+  color: var(--type-sidebar-color);
+}
+body.suite-layout .suite-sidebar .suite-nav-link[aria-current=page] {
+  font-weight: var(--type-sidebar-active-weight);
+  color: var(--accent);
+}
+body.suite-layout .suite-sidebar .suite-nav-link:hover { color: var(--accent); }
+body.suite-layout .suite-nav-caption {
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  text-transform: uppercase;
+  letter-spacing: var(--type-caption-tracking);
+  color: var(--type-caption-color);
+}
+/* Collapsed captions remain hidden on desktop; the mobile drawer shows them. */
+@media (min-width:901px) {
+  html.nav-collapsed body.suite-layout .suite-nav-caption { font-size:0; }
+}
+body.suite-layout .suite-sidebar .suite-brand {
+  font-size: var(--type-logo-size);
+  font-weight: 500;
+  color: var(--type-logo-color);
+}
+body.suite-layout .suite-brand strong {
+  font-size: var(--type-logo-size);
+  font-weight: 800;
+  color: var(--text);
+}

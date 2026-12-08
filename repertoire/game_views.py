@@ -1,12 +1,8 @@
-import hashlib
 import json
-from datetime import timedelta
-from uuid import uuid4
 
 import chess
 from django import forms
 from django.contrib import messages
-from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
@@ -15,12 +11,11 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
 from django.urls import reverse
-from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_http_methods
 
 from . import games
-from .models import PlayedGame, GamePositionAnalysis, PersonalExercise, PersonalExerciseAttempt
+from .models import PlayedGame, GamePositionAnalysis
 
 
 class GameImportForm(forms.Form):
@@ -59,7 +54,7 @@ def error_response(exc):
 def games_list(request):
     from .game_archive import archive_preview
     query = request.GET.get('q','').strip()[:200]
-    items = PlayedGame.objects.annotate(position_count=Count('analyses', distinct=True), exercise_count=Count('exercises', distinct=True)).order_by('-created_at','-id').prefetch_related(
+    items = PlayedGame.objects.annotate(position_count=Count('analyses', distinct=True)).order_by('-created_at','-id').prefetch_related(
         Prefetch('analyses',queryset=GamePositionAnalysis.objects.only('game_id','ply','cp','mate','engine'),to_attr='archive_analyses'))
     if query: items = items.filter(Q(white__icontains=query) | Q(black__icontains=query) | Q(notes__icontains=query) | Q(pgn__icontains=query))
     result = request.GET.get('result','')
@@ -70,8 +65,7 @@ def games_list(request):
         game.progress = round(100*game.position_count/game.position_total)
         game.archive=archive_preview(game,game.archive_analyses)
     return render(request,'repertoire/games_list.html',{'page':page,'query':query,'result':result,
-        'total_games':PlayedGame.objects.count(),'exercise_count':PersonalExercise.objects.count(),
-        'due_exercises':PersonalExercise.objects.filter(due_at__lte=timezone.now()).count()})
+        'total_games':PlayedGame.objects.count()})
 
 
 def games_import(request):
@@ -112,8 +106,13 @@ def game_delete(request, pk):
     game = get_object_or_404(PlayedGame, pk=pk)
     return render(request, 'repertoire/game_delete.html', {
         'game': game, 'return_url': return_url,
-        'analysis_count': game.analyses.count(), 'exercise_count': game.exercises.count(),
+        'analysis_count': game.analyses.count(),
     })
+
+
+def rating_value(value):
+    value = str(value or '').strip()
+    return int(value) if value.isdecimal() and 0 < int(value) <= 5000 else None
 
 
 def game_data(game):
@@ -121,14 +120,16 @@ def game_data(game):
     analyses = list(game.analyses.all())
     return {'id':game.pk,'is_position':game.is_position,'engine_name':games.CURRENT_ENGINE,'frames':frames,'moves':games.review_moves(game,{a.ply:games.analysis_payload(a) for a in analyses}),
             'analyses':[games.analysis_payload(a) for a in analyses], 'side':game.player_side,
-            'exercises':list(game.exercises.values_list('ply',flat=True)), 'repertoire':games.repertoire_match(game)}
+            'repertoire':games.repertoire_match(game),
+            'players': {side: {'name': name, 'rating': rating_value(game.headers.get(tag))}
+                        for side, name, tag in [('w', game.white, 'WhiteElo'), ('b', game.black, 'BlackElo')]}}
 
 
 @ensure_csrf_cookie
 def game_detail(request, pk):
     game = get_object_or_404(PlayedGame,pk=pk)
     return render(request,'repertoire/game_detail.html',{'game':game,'game_data':game_data(game),
-        'game_urls':{'analysis':reverse('game_analysis',args=[pk]),'exercise':reverse('game_save_exercise',args=[pk]),
+        'game_urls':{'analysis':reverse('game_analysis',args=[pk]),
                      'settings':reverse('game_settings',args=[pk]),'worker':static(games.ENGINE_WORKER)}})
 
 
@@ -171,84 +172,3 @@ def game_analysis(request, pk):
         return JsonResponse({'ok':True,'analysis':games.analysis_payload(item),
                              'reviews':[move for move in reviews if move['ply'] in (ply,ply+1)]})
     except (ValueError, TypeError, ValidationError) as exc: return error_response(exc)
-
-
-@require_POST
-def game_save_exercise(request, pk):
-    game = get_object_or_404(PlayedGame,pk=pk)
-    try:
-        data = body(request)
-        ply = games.integer(data.get('ply'),0,len(game.moves))
-        frames, moves = games.game_frames(game)
-        with transaction.atomic():
-            PlayedGame.objects.select_for_update().get(pk=pk)
-            analysis = game.analyses.filter(ply=ply).first()
-            if not analysis or not analysis.pv: raise ValueError('Analizza prima questa posizione con Stockfish.')
-            label = f'Prima di {moves[ply]["label"]}' if ply < len(moves) else 'Posizione FEN' if game.is_position else 'Posizione finale'
-            notes = f'{label}. Analisi {analysis.engine}, profondità {analysis.depth}.'
-            exercise, created = PersonalExercise.objects.get_or_create(game=game,ply=ply,defaults={
-                'fen':frames[ply]['fen'],'solution':analysis.pv[:8], 'title':f'{label} · {game.display_title}'[:200],
-                'notes':notes})
-            if not created and exercise.solution != analysis.pv[:8]:
-                best_changed = exercise.solution[0] != analysis.pv[0]
-                exercise.solution = analysis.pv[:8]
-                if best_changed:
-                    exercise.streak = 0
-                    exercise.due_at = timezone.now()
-                exercise.notes = notes
-                exercise.save(update_fields=['solution','streak','due_at','notes'])
-        return JsonResponse({'ok':True,'created':created,'url':reverse('personal_exercises')+f'?id={exercise.pk}'})
-    except (ValueError, ValidationError) as exc: return error_response(exc)
-
-
-def solution_key(exercise):
-    return hashlib.sha256(' '.join(exercise.solution).encode()).hexdigest()
-
-
-@ensure_csrf_cookie
-def personal_exercises(request):
-    all_items = PersonalExercise.objects.select_related('game')
-    due = all_items.filter(due_at__lte=timezone.now())
-    items = all_items if request.GET.get('all') == '1' else due
-    selected = get_object_or_404(all_items,pk=request.GET['id']) if request.GET.get('id','').isdigit() else items.first()
-    exercise_data = None
-    if selected:
-        exercise_data = {'id':selected.pk,'fen':selected.fen,'title':selected.title,
-            'token':signing.dumps({'exercise':selected.pk,'key':uuid4().hex,'solution':solution_key(selected)},salt='personal-exercise'),
-            'url':reverse('personal_exercise_result',args=[selected.pk]), 'game_url':reverse('game_detail',args=[selected.game_id])}
-    return render(request,'repertoire/personal_exercises.html',{'items':Paginator(items,20).get_page(request.GET.get('page')),
-        'selected':selected,'exercise_data':exercise_data,'all':request.GET.get('all')=='1','due_count':due.count(),'total':all_items.count()})
-
-
-@require_POST
-def personal_exercise_result(request, pk):
-    try:
-        data = body(request)
-        token_text = data.get('token')
-        if not isinstance(token_text,str): raise ValueError('Tentativo non valido.')
-        token = signing.loads(token_text,salt='personal-exercise',max_age=86400)
-        if token['exercise'] != pk: raise ValueError('Tentativo riferito a un altro esercizio.')
-        with transaction.atomic():
-            exercise = get_object_or_404(PersonalExercise.objects.select_for_update(),pk=pk)
-            if token['solution'] != solution_key(exercise): raise ValueError('La soluzione è stata aggiornata. Ricarica l’esercizio.')
-            previous = PersonalExerciseAttempt.objects.filter(pk=token['key']).first()
-            if previous:
-                attempt = previous
-            else:
-                assisted = data.get('action') == 'reveal'
-                board = chess.Board(exercise.fen)
-                move = data.get('move','')
-                if not assisted:
-                    if data.get('action') != 'move' or not isinstance(move,str): raise ValueError('Mossa non valida.')
-                    board.push_uci(move)
-                success = not assisted and (move == exercise.solution[0] or board.is_checkmate())
-                attempt = PersonalExerciseAttempt.objects.create(key=token['key'],exercise=exercise,move='' if assisted else move,success=success,assisted=assisted)
-                exercise.attempts += 1
-                exercise.successes += int(success)
-                exercise.streak = exercise.streak+1 if success else 0
-                exercise.due_at = timezone.now()+timedelta(days=min(30,2**min(exercise.streak-1,5))) if success else timezone.now()+timedelta(hours=12)
-                exercise.save(update_fields=['attempts','successes','streak','due_at'])
-            return JsonResponse({'ok':True,'success':attempt.success,'assisted':attempt.assisted,
-                'solution':exercise.solution,'san':games.san_variation(exercise.fen,exercise.solution), 'due_at':exercise.due_at.isoformat(),
-                'attempts':exercise.attempts,'successes':exercise.successes,'due_count':PersonalExercise.objects.filter(due_at__lte=timezone.now()).count()})
-    except (ValueError, TypeError, KeyError, signing.BadSignature) as exc: return error_response(exc)

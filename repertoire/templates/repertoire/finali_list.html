@@ -1,12 +1,12 @@
 {% extends "repertoire/base.html" %}{% load static %}
-{% block title %}Finali — Chess Repertoire{% endblock %}
+{% block title %}Finali — ChessTrainer{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=endgames1">
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=20261208-manrope">
 <link rel="stylesheet" href="{% static 'repertoire/css/endgames.css' %}?v=endgames1">
 <div class="games-page endgames-page">
   <header class="endgame-hero">
     <div class="games-eyebrow">Attiva il re. Calcola i tempi. Conosci l’esito.</div>
-    <div class="games-head"><div><h1>Banca dati dei finali</h1><p class="games-muted">Dall’opposizione alla difesa di Philidor: studia la tecnica, riconosci la posizione e applicala in partita.</p></div><div class="games-actions"><a class="games-btn primary" href="{% url 'tattica_allena' %}?raccolta=finali">Allenamento pratico misto</a><a class="games-btn" href="{% url 'ripasso' %}#finali-in-coda">Ripasso delle linee</a></div></div>
+    <div class="games-head"><div><h1>Banca dati dei finali</h1><p class="games-muted">Dall’opposizione alla difesa di Philidor: studia la tecnica, riconosci la posizione e applicala in partita.</p></div><div class="games-actions"><a class="games-btn primary" href="{% url 'tattica_allena' %}?raccolta=finali">Allenamento pratico misto</a></div></div>
     <div class="endgame-stats"><div><strong>{{ totals.chapters }}</strong><span>capitoli di studio</span></div><div><strong>{{ totals.lines }}</strong><span>linee allenabili</span></div><div><strong>{{ totals.positions }}</strong><span>posizioni da riconoscere</span></div><div><strong>{{ puzzle_count }}</strong><span>esercizi pratici disponibili</span></div></div>
   </header>
   <section class="endgame-guide games-card" aria-labelledby="endgameMethod"><div><h2 id="endgameMethod">Studia, poi metti alla prova il piano</h2><p class="games-muted">Le lezioni spiegano vittoria e patta, con esempi anche a colori invertiti. L’allenamento delle linee serve a riprodurre una variante guidata; gli esercizi pratici richiedono di trovare la continuazione senza anticipare il tema.</p></div><div class="endgame-study-count"><strong>{{ totals.studied }} / {{ totals.lines }}</strong><span>linee studiate</span><span>{{ totals.due }} nuove o da ripassare</span></div></section>

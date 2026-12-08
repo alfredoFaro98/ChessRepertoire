@@ -13,13 +13,13 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import chess
-from django.db.models import F, Q
+from django.db.models import Count, F, Q
 from django.core import signing
 from django.core.exceptions import ValidationError
 from django.db.models.functions import Abs
 from django.utils import timezone
 
-from .models import Puzzle, PuzzleAttempt
+from .models import Puzzle, PuzzleAttempt, PuzzleReport
 from .endgame_catalog import ENDGAME_KEYS, theme_entries as endgame_theme_entries
 from .utils import tokenize_pgn
 from .validation import puzzle_line
@@ -402,9 +402,11 @@ def puzzle_fields_from_api(data):
     if last_move and last_move != setup.uci():
         raise LichessError(f"Puzzle {puzzle.get('id')}: mossa iniziale incoerente.")
 
+    from .puzzle_catalog import position_key
     return {
         "lichess_id": str(puzzle["id"]),
         "fen": fen_before,
+        "position_key": position_key(fen_before, ' '.join([setup.uci()] + solution)),
         "moves": " ".join([setup.uci()] + solution),
         "rating": int(puzzle.get("rating") or START_RATING),
         "themes": pad_themes(puzzle.get("themes") or []),
@@ -419,7 +421,7 @@ def fetch_lichess_puzzle(theme, difficulty="normal", timeout=15):
         params["difficulty"] = difficulty
     req = Request(
         "https://lichess.org/api/puzzle/next?" + urlencode(params),
-        headers={"Accept": "application/json", "User-Agent": "ChessRepertoire/1.0 (personal trainer)"},
+        headers={"Accept": "application/json", "User-Agent": "ChessTrainer/1.0 (personal trainer)"},
     )
     try:
         with urlopen(req, timeout=timeout) as resp:
@@ -487,6 +489,7 @@ def iter_csv_rows(path):
 
 
 def puzzle_fields_from_csv(row):
+    from .puzzle_catalog import position_key
     themes = (row.get("Themes") or "").split()
     try:
         puzzle_line(row['FEN'], row['Moves'])
@@ -495,6 +498,7 @@ def puzzle_fields_from_csv(row):
     return {
         "lichess_id": row["PuzzleId"],
         "fen": row["FEN"],
+        "position_key": position_key(row['FEN'], row['Moves']),
         "moves": row["Moves"],
         "rating": int(row.get("Rating") or START_RATING),
         "themes": pad_themes(themes),
@@ -509,9 +513,9 @@ def puzzle_fields_from_csv(row):
 # ---------------------------------------------------------------------------
 
 
-def current_rating():
+def current_rating(source='lichess'):
     last = (
-        PuzzleAttempt.objects.filter(rating_after__isnull=False)
+        (PuzzleAttempt.objects.filter(puzzle__source='chesscom') if source == 'chesscom' else PuzzleAttempt.objects.exclude(puzzle__source='chesscom')).filter(rating_after__isnull=False)
         .order_by("-created_at", "-id")
         .values_list("rating_after", flat=True)
         .first()
@@ -558,14 +562,17 @@ def theme_stats():
     now = timezone.now()
     recent_cutoff = now - timedelta(days=30)
 
-    for themes_str, attempts, due_at in Puzzle.objects.values_list("themes", "attempt_count", "due_at"):
-        for key in theme_keys(themes_str):
+    # Aggregate in SQL: a large untagged catalogue must not load a million
+    # records into Python just to display the handful of tagged themes.
+    availability = (Puzzle.objects.exclude(themes='').values('themes').annotate(
+        total=Count('id'), new=Count('id', filter=Q(attempt_count=0)),
+        due=Count('id', filter=Q(due_at__lte=now))).order_by())
+    for group in availability:
+        for key in set(theme_keys(group['themes'])):
             if key in stats:
-                stats[key]["totale"] += 1
-                if attempts == 0:
-                    stats[key]["nuovi"] += 1
-                if due_at and due_at <= now:
-                    stats[key]["da_ripassare"] += 1
+                stats[key]["totale"] += group['total']
+                stats[key]["nuovi"] += group['new']
+                stats[key]["da_ripassare"] += group['due']
 
     confusioni = defaultdict(int)
     attempts = PuzzleAttempt.objects.select_related("puzzle").only(
@@ -615,8 +622,10 @@ def weak_themes(stats, min_attempts=3, limit=3):
 # ---------------------------------------------------------------------------
 
 
-def puzzle_queryset(collection=None):
+def puzzle_queryset(collection=None, include_reported=False):
     qs = Puzzle.objects.all()
+    if not include_reported:
+        qs = qs.exclude(issue_report__active=True)
     mate_condition = Q()
     for key in MATE_KEYS:
         mate_condition |= Q(themes__contains=theme_filter_value(key))
@@ -639,6 +648,8 @@ def due_puzzles(theme=None, collection=None):
 
 def _closest_unseen(theme, rating, exclude_ids, collection=None):
     qs = puzzle_queryset(collection).filter(attempt_count=0).exclude(id__in=exclude_ids)
+    duplicate_keys = Puzzle.objects.filter(Q(attempt_count__gt=0) | Q(pk__in=exclude_ids)).exclude(position_key='').values('position_key')
+    qs = qs.exclude(position_key__in=duplicate_keys)
     if theme:
         qs = qs.filter(themes__contains=theme_filter_value(theme))
     pool = list(qs.annotate(dist=Abs(F("rating") - rating)).order_by("dist", "id")[:15])
@@ -663,6 +674,9 @@ def _weighted_weak_theme(stats):
 
 def select_next_puzzle(mode="misto", theme=None, exclude_ids=(), collection=None):
     """Restituisce (puzzle, mode_effettivo)."""
+    if mode in ('nuovi', 'errori', 'consolidamento', 'preferiti'):
+        from .puzzle_catalog import select_custom, session_config
+        return select_custom(session_config({'mode': mode, 'adaptive': False, 'cooldown': 0}), theme, exclude_ids, collection)
     exclude_ids = [i for i in exclude_ids if i]
     if mode == "ripasso":
         puzzle = due_puzzles(theme, collection).exclude(id__in=exclude_ids).first()
@@ -731,14 +745,23 @@ def apply_review_schedule(puzzle, success, now=None):
     puzzle.review_streak += 1
 
 
-def serialize_puzzle(puzzle, mode, collection=None):
+def serialize_puzzle(puzzle, mode, collection=None, rated=True, training_session=None):
     board = chess.Board(puzzle.fen)
     moves = puzzle.moves.split()
     target, options = quiz_options(puzzle, collection=collection)
     player_color = "b" if board.turn == chess.WHITE else "w"
+    report = PuzzleReport.objects.filter(puzzle=puzzle).first()
     return {
         "id": puzzle.id,
-        "attempt_token": signing.dumps({'puzzle': puzzle.pk, 'key': uuid4().hex}, salt='tactic-attempt'),
+        "attempt_token": signing.dumps({'puzzle': puzzle.pk, 'key': uuid4().hex, 'rated': rated,
+                                        'session': training_session.pk if training_session else None}, salt='tactic-attempt'),
+        "source": puzzle.provider,
+        "source_label": 'Chess.com' if puzzle.provider == 'chesscom' else 'Lichess',
+        "user_rating": current_rating(puzzle.provider),
+        "favorite": puzzle.favorite,
+        "reported": bool(report and report.active),
+        "report_note": report.note if report else '',
+        "session_id": training_session.pk if training_session else None,
         "lichess_id": puzzle.lichess_id,
         "fen": puzzle.fen,
         "moves": moves,

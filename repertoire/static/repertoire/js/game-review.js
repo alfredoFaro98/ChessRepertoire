@@ -9,7 +9,6 @@
   const outdatedCount = () => analyses.size-updatedCount();
   const csrf = (document.cookie.match(/(?:^|;\s*)csrftoken=([^;]*)/) || [,''])[1];
   let index = 0, analysisError = '';
-  const exercisePly = () => data.is_position ? 0 : index ? index-1 : null;
   async function post(url, payload) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
@@ -25,7 +24,7 @@
   }
   const board = Chessboard('reviewBoard', { position:data.frames[0].fen, orientation:data.side === 'b' ? 'black' : 'white', draggable:false, pieceTheme:'/static/vendor/chessboardjs/img/{piece}.svg' });
   const qualitySymbols = {best:'★',good:'✓',inaccuracy:'?!',mistake:'?',blunder:'??'};
-  window.addEventListener('resize', () => { board.resize(); renderBoard(); });
+  window.addEventListener('resize', () => { board.resize(); renderBoard(); chart(); });
   function bestMoveContext() {
     const ply=index && !data.is_position ? index-1 : index;
     const analysis=analyses.get(ply), fen=data.frames[ply].fen;
@@ -38,6 +37,18 @@
     return {fen,uci,label:parts[5]+(parts[1]==='w'?'.':'...')+' '+move.san};
   }
   function renderBoard() {
+    if(data.players && !data.is_position) {
+      const bottom=board.orientation()==='black'?'b':'w';
+      for(const [id,side] of [['reviewPlayerTop',bottom==='w'?'b':'w'],['reviewPlayerBottom',bottom]]) {
+        const row=$(id), player=data.players[side];
+        row.hidden=false; row.setAttribute('data-turn',String(data.frames[index].fen.split(' ')[1]===side));
+        row.replaceChildren();
+        const color=document.createElement('img');color.className='player-color';color.src='/static/vendor/chessboardjs/img/'+(side==='w'?'wK':'bK')+'.svg';color.alt=side==='w'?'Bianco':'Nero';color.width=24;color.height=24;color.title='Gioca con il '+color.alt;
+        const name=document.createElement('span');name.className='player-name';name.textContent=player.name;
+        const rating=document.createElement('span');rating.className='player-rating';rating.textContent=player.rating===null?'':player.rating;
+        row.append(color,name,rating);
+      }
+    }
     const move=index ? data.moves[index-1] : null;
     const best=bestMoveContext(), showing=$('showBestMove').checked && best;
     // Navigation always shows the actual position AFTER the selected move.
@@ -98,29 +109,51 @@
   }
   function chart() {
     const svg = $('evalChart'), ns = 'http://www.w3.org/2000/svg'; svg.replaceChildren();
+    const whiteAtTop = board.orientation()==='black';
+    $('evalChartContainer').setAttribute('data-orientation',whiteAtTop ? 'black' : 'white');
+    svg.setAttribute('aria-label',`Valutazione della partita: sopra lo zero vantaggio del ${whiteAtTop ? 'Bianco' : 'Nero'}, sotto lo zero vantaggio del ${whiteAtTop ? 'Nero' : 'Bianco'}; zero indica equilibrio. Orientamento come la scacchiera.`);
     if (data.is_position || analyses.size === 0) return;
     const span = Math.max(1, data.frames.length-1);
+    // Match SVG units to CSS pixels so markers remain round on every screen.
+    const width=svg.clientWidth || 600;
+    svg.setAttribute('viewBox',`0 0 ${width} 130`);
     function path(d, cls) { const el=document.createElementNS(ns,'path'); el.setAttribute('d',d); el.setAttribute('class',cls); svg.appendChild(el); }
-    // Both halves use the same fixed perspective, regardless of board orientation.
-    for(const [y, cls] of [[0,'chart-white-area'],[65,'chart-black-area']]) {
+    // Each side's advantage follows its physical side of the board.
+    // Stored scores and the numeric score still use White's perspective.
+    for(const [y, cls] of [[0,whiteAtTop ? 'chart-white-area' : 'chart-black-area'],[65,whiteAtTop ? 'chart-black-area' : 'chart-white-area']]) {
       const area=document.createElementNS(ns,'rect');
       area.setAttribute('x','0'); area.setAttribute('y',y);
-      area.setAttribute('width','600'); area.setAttribute('height','65');
+      area.setAttribute('width',width); area.setAttribute('height','65');
       area.setAttribute('class',cls); svg.appendChild(area);
     }
-    path('M 0 65 H 600','chart-zero');
+    path(`M 0 65 H ${width}`,'chart-zero');
     let d='', connected=false, previousEngine=null;
+    const points=[];
     data.frames.forEach((frame, i) => {
       const value=score(analyses.get(i),i);
       if (value===null) { connected=false; return; }
       const engine=analyses.get(i).engine;
       if(previousEngine && engine!==previousEngine && engine!=='Posizione conclusa' && previousEngine!=='Posizione conclusa') connected=false;
       previousEngine=engine;
-      const x=i*600/span, y=65-60*Math.max(-600,Math.min(600,value))/600;
+      const x=i*width/span, y=65+(whiteAtTop ? -1 : 1)*60*Math.max(-600,Math.min(600,value))/600;
       d+=(connected?' L ':' M ')+x+' '+y; connected=true;
-      const dot=document.createElementNS(ns,'circle'); dot.setAttribute('cx',x); dot.setAttribute('cy',y); dot.setAttribute('r','2'); dot.setAttribute('fill','var(--accent)'); svg.appendChild(dot);
+      const move=i ? data.moves[i-1] : null;
+      const category=move && qualitySymbols[move.category] ? move.category : 'pending';
+      const critical=['inaccuracy','mistake','blunder'].includes(category);
+      const dot=document.createElementNS(ns,'circle');
+      dot.setAttribute('cx',x); dot.setAttribute('cy',y);
+      dot.setAttribute('r',i===index ? '5' : critical ? '4.5' : category==='pending' ? '2.5' : '3.2');
+      dot.setAttribute('class','chart-point review-quality-'+category+(i===index ? ' is-current' : ''));
+      dot.setAttribute('data-ply',i); dot.setAttribute('data-quality',category);
+      const title=document.createElementNS(ns,'title');
+      title.textContent=(move ? move.label+' · '+move.quality : 'Posizione iniziale')+' · Valutazione: '+ChessEngine.label(analyses.get(i));
+      dot.appendChild(title);
+      dot.addEventListener('click',event=>{event.stopPropagation();show(i);});
+      points.push(dot);
     });
-    path(d,'chart-line'); const x=index*600/span; path(`M ${x} 0 V 130`,'chart-current');
+    path(d,'chart-line'); const x=index*width/span; path(`M ${x} 0 V 130`,'chart-current');
+    // Keep colored markers above the curve and the position cursor.
+    points.forEach(dot=>svg.appendChild(dot));
   }
   function chartStatus() {
     const empty=analyses.size===0, outdated=outdatedCount(), missing=updatedCount()<data.frames.length;
@@ -162,25 +195,22 @@
     $('gameFirst').disabled=$('gamePrev').disabled=index===0;
     $('gameLast').disabled=$('gameNext').disabled=index===data.frames.length-1;
     const analysis=analyses.get(index);
-    $('exerciseStatus').textContent=''; $('bestLineDetails').open=false;
+    $('bestLineDetails').open=false;
     const move=index ? data.moves[index-1] : null;
-    $('moveVerdict').textContent=move ? move.label+' · '+move.quality : 'Osserva le mosse della partita';
-    $('moveExplanation').textContent=!move ? 'Avvia la revisione per individuare i momenti da approfondire.' : move.loss===null ? 'Servono le valutazioni prima e dopo la mossa. Avvia la revisione oppure analizza questo momento.' : move.loss===0 ? 'La mossa mantiene la valutazione stimata dal motore.' : `Per il ${move.side==='w'?'Bianco':'Nero'}, la valutazione stimata peggiora di circa ${(move.loss/100).toFixed(1)} pedoni${move.loss>=10000 ? ' (cambio di esito nel matto forzato)' : ''}. Confronta la variante proposta.`;
-    if(move && move.loss>0 && ((analyses.get(index-1) || {}).mate != null || (analyses.get(index) || {}).mate != null)) $('moveExplanation').textContent='La mossa peggiora la valutazione di una sequenza di matto secondo il motore. Confronta la variante proposta.';
+    $('moveVerdict').textContent=move ? move.label+' · '+move.quality : 'Posizione iniziale';
+    $('moveExplanation').textContent=!move ? '' : move.loss===null ? 'Valutazioni prima e dopo la mossa non ancora disponibili.' : move.loss===0 ? 'La mossa mantiene la valutazione stimata dal motore.' : `Per il ${move.side==='w'?'Bianco':'Nero'}, la valutazione stimata peggiora di circa ${(move.loss/100).toFixed(1)} pedoni${move.loss>=10000 ? ' (cambio di esito nel matto forzato)' : ''}.`;
+    if(move && move.loss>0 && ((analyses.get(index-1) || {}).mate != null || (analyses.get(index) || {}).mate != null)) $('moveExplanation').textContent='La mossa peggiora la valutazione di una sequenza di matto secondo il motore.';
     $('bestLine').textContent=move && move.pv.length ? 'Prima della mossa: '+move.pv.join(' ') : 'Alternativa non ancora disponibile.';
     const before=data.is_position ? analysis : index ? analyses.get(index-1) : null;
     $('analysisDepth').textContent=before ? `${before.engine} · profondità ${before.depth} · budget ${(before.movetime/1000).toFixed(1)} s per posizione. Le etichette dipendono dalla qualità dell'analisi.` : '';
-    $('retryPosition').disabled=$('savePosition').disabled=!move || !move.best;
     if(data.is_position) {
       const available=analysis && analysis.pv.length>0;
       $('moveVerdict').textContent=analysis ? 'Posizione valutata da Stockfish' : 'Posizione da analizzare';
-      $('moveExplanation').textContent=available ? 'Apri la variante per vedere il piano proposto, oppure salva la posizione come esercizio personale.' : analysis ? 'La posizione è conclusa: non ci sono mosse da allenare.' : 'Stockfish calcola la valutazione e una variante dalla posizione che hai importato.';
+      $('moveExplanation').textContent=available ? '' : analysis ? 'La posizione è conclusa: non ci sono varianti da mostrare.' : 'Stockfish calcola la valutazione e una variante dalla posizione che hai importato.';
       $('bestLine').textContent=available ? ChessEngine.line(Object.assign({},analysis,{fen:data.frames[0].fen,pv:analysis.pv.join(' ')})) : 'Variante non disponibile.';
       $('bestLineDetails').open=Boolean(available);
-      $('retryPosition').disabled=$('savePosition').disabled=!available;
     }
-    $('savePosition').textContent=data.exercises.includes(exercisePly()) ? 'Già nel ripasso · aggiorna' : 'Salva per il ripasso';
-    updateMoves(); chart(); chartStatus();
+    updateMoves(); chartStatus(); chart();
   }
   const runner=new ChessReviewRunner({
     frames:data.frames, analyses,
@@ -209,20 +239,6 @@
     } catch(error) { analysisError=error.message; $('reviewStatus').textContent='Revisione interrotta: '+error.message; }
     finally { $('startReview').disabled=$('reviewHere').disabled=$('reviewMode').disabled=false; $('pauseReview').disabled=true; chartStatus(); }
   }
-  async function saveExercise(open) {
-    const ply=exercisePly(); if(ply===null) return;
-    $('retryPosition').disabled=$('savePosition').disabled=true;
-    $('exerciseStatus').textContent='Salvataggio della posizione…';
-    try {
-      const result=await post(urls.exercise,{ply});
-      if(!data.exercises.includes(ply)) data.exercises.push(ply);
-      if(open) { window.location.href=result.url; return; }
-      $('exerciseStatus').replaceChildren(document.createTextNode('Posizione salvata. '));
-      const link=document.createElement('a'); link.href=result.url; link.textContent='Allena ora →'; $('exerciseStatus').appendChild(link);
-      $('savePosition').textContent='Già nel ripasso · aggiorna';
-    } catch(error) { $('exerciseStatus').textContent='Non salvato: '+error.message; }
-    finally { $('retryPosition').disabled=$('savePosition').disabled=false; }
-  }
   const match=data.repertoire, container=$('repertoireComparison');
   const message=document.createElement('p'); message.textContent=match.message; container.appendChild(message);
   if(match.matched) {
@@ -233,19 +249,12 @@
   $('startReview').addEventListener('click',()=>run(false)); $('reviewHere').addEventListener('click',()=>run(true));
   $('startChartReview').addEventListener('click',()=>run(false));
   $('pauseReview').addEventListener('click',()=>{runner.pause(); $('reviewStatus').textContent='Pausa richiesta: salvo la posizione corrente…'; $('pauseReview').disabled=true;});
-  $('gameFirst').addEventListener('click',()=>show(0)); $('gamePrev').addEventListener('click',()=>show(index-1)); $('gameNext').addEventListener('click',()=>show(index+1)); $('gameLast').addEventListener('click',()=>show(data.frames.length-1)); $('gameFlip').addEventListener('click',()=>{board.flip();renderBoard();});
+  $('gameFirst').addEventListener('click',()=>show(0)); $('gamePrev').addEventListener('click',()=>show(index-1)); $('gameNext').addEventListener('click',()=>show(index+1)); $('gameLast').addEventListener('click',()=>show(data.frames.length-1)); $('gameFlip').addEventListener('click',()=>{board.flip();renderBoard();chart();});
   $('showBestMove').addEventListener('change',renderBoard);
   $('evalChart').addEventListener('click',event=>{const rect=event.currentTarget.getBoundingClientRect(); show(Math.round((event.clientX-rect.left)/rect.width*(data.frames.length-1)));});
-  $('savePosition').addEventListener('click',()=>saveExercise(false)); $('retryPosition').addEventListener('click',()=>saveExercise(true));
-  $('saveGameSettings').addEventListener('click',async()=>{
-    $('saveGameSettings').disabled=true;
-    try { await post(urls.settings,{side:$('playerSide').value,notes:$('gameNotes').value}); data.side=$('playerSide').value; if(data.side) board.orientation(data.side==='b'?'black':'white'); renderBoard(); updateMoves(); $('settingsStatus').textContent='Colore e note salvati.'; }
-    catch(error) { $('settingsStatus').textContent='Non salvato: '+error.message; }
-    finally { $('saveGameSettings').disabled=false; }
-  });
   document.addEventListener('keydown',event=>{if(/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return; if(event.key==='ArrowLeft') {event.preventDefault();show(index-1);} if(event.key==='ArrowRight') {event.preventDefault();show(index+1);}});
   $('reviewProgress').value=100*updatedCount()/data.frames.length;
-  $('reviewStatus').textContent=`${analyses.size}/${data.frames.length} posizioni già salvate. Scegli la qualità e avvia o riprendi la revisione.`;
+  $('reviewStatus').textContent=`${analyses.size}/${data.frames.length} posizioni già salvate.`;
   show(0);
   // Start a first review automatically; a partially completed review stays paused.
   if(analyses.size===0) run(false);

@@ -83,7 +83,7 @@
     $('matePrev').disabled=index===0; $('mateNext').disabled=index===data.frames.length-1;
     $('matePositionLabel').textContent=game.in_checkmate() ? 'Scacco matto' : `Passaggio ${index}/${data.moves.length} · muove il ${game.turn()==='w'?'Bianco':'Nero'}`;
     buttons.forEach((button,i)=>{button.disabled=false;button.classList.toggle('active',i===index-1);});
-    $('mateFeedback').textContent=game.in_checkmate() ? 'La rete è completa: il re è sotto scacco e non ha risposte legali.' : 'Segui l’esempio e osserva come si chiudono le case di fuga.';
+    $('mateFeedback').textContent=game.in_checkmate() ? 'La rete è completa: il re è sotto scacco e non ha risposte legali.' : '';
   }
   data.sans.forEach((san,i)=>{
     const button=document.createElement('button');button.type='button';

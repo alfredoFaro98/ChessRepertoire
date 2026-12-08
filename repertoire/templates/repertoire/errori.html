@@ -1,5 +1,5 @@
 {% extends "repertoire/base.html" %}
-{% block title %}Errori - Chess Repertoire{% endblock %}
+{% block title %}Errori - ChessTrainer{% endblock %}
 {% block content %}
 <style>
   .page { max-width: 1120px; margin: 0 auto; padding: 28px 16px 40px; }
@@ -128,7 +128,7 @@
     border: 1px solid var(--danger);
   }
   .fen-box {
-    font-family: monospace;
+    font-family:var(--font-family);
     font-size: 12px;
     color: var(--text-muted);
     background: var(--surface-alt);
@@ -219,7 +219,7 @@
       <a href="{% url 'errori' %}?kind=tutti" class="filter-tab {% if kind == 'tutti' %}active{% endif %}">Tutti</a>
       <a href="{% url 'errori' %}?kind=aperture" class="filter-tab {% if kind == 'aperture' %}active{% endif %}">Aperture</a>
       <a href="{% url 'errori' %}?kind=finali" class="filter-tab {% if kind == 'finali' %}active{% endif %}">Finali</a>
-      <a href="{% url 'errori' %}?kind=tattica" class="filter-tab {% if kind == 'tattica' %}active{% endif %}">Tattica</a>
+      <a href="{% url 'errori' %}?kind=tattica" class="filter-tab {% if kind == 'tattica' %}active{% endif %}">Puzzle</a>
     </div>
     <div style="font-size:13px;color:var(--text-muted);">Ordinati per frequenza e poi per recenza.</div>
   </div>

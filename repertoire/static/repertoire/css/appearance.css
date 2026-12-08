@@ -1,0 +1,12 @@
+/* All playable boards use the same palette without replacing move highlights. */
+body.suite-layout :is(.white-1e1d7, .cell.light, .square-btn.light) {
+  background-color:var(--line-light); background-image:var(--appearance-light-image, none);
+  background-size:100% 100%; color:#405244;
+}
+body.suite-layout :is(.black-3c85d, .cell.dark, .square-btn.dark) {
+  background-color:var(--line-dark); background-image:var(--appearance-dark-image, none);
+  background-size:100% 100%; color:#f8faf2;
+}
+body.suite-layout .appearance-board-svg rect.square.light:not(.lastmove) { fill:var(--appearance-svg-light,var(--line-light)); }
+body.suite-layout .appearance-board-svg rect.square.dark:not(.lastmove) { fill:var(--appearance-svg-dark,var(--line-dark)); }
+body.suite-layout .suite-settings-open { color:var(--type-sidebar-color,var(--text-muted)); }
