@@ -642,15 +642,12 @@
         </div>
         <div id="boardShell" class="board-shell">
           <div id="board"></div>
-          <svg id="hintArrowSvg" style="position:absolute;top:0;left:0;pointer-events:none;display:none;">
-            <defs>
-              <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-                <polygon points="0 0, 8 3, 0 6" fill="rgba(220,50,50,0.92)"/>
-              </marker>
-            </defs>
-            <line id="hintLine" x1="0" y1="0" x2="0" y2="0"
-                  stroke="rgba(220,50,50,0.92)" stroke-width="10" stroke-linecap="round"
-                  marker-end="url(#arrowhead)"/>
+          <svg id="hintArrowSvg" class="chess-arrow training-hint-arrow" viewBox="0 0 8 8" aria-hidden="true" hidden>
+            <defs><marker id="trainingArrowHead" viewBox="0 0 10 10" markerWidth="0.48" markerHeight="0.48" refX="8.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 9 5 L 1 9 L 3 5 Z"></path></marker></defs>
+            <circle id="hintArrowTarget" class="review-arrow-target" r="0.25"></circle>
+            <path id="hintArrowOutline" class="review-arrow-outline"></path>
+            <path id="hintArrowPath" class="review-arrow-line" marker-end="url(#trainingArrowHead)"></path>
+            <circle id="hintArrowOrigin" class="review-arrow-origin" r="0.09"></circle>
           </svg>
         </div>
       </div>
@@ -858,6 +855,7 @@
     if (evalBar) evalBar.style.height = size + 'px';
     document.getElementById('board').style.width = size + 'px';
     board.resize();
+    alignHintArrow();
   }
 
   window.addEventListener('resize', resizeBoard);
@@ -872,45 +870,44 @@
   document.getElementById('asWhite').onclick = () => setSide('w');
   document.getElementById('asBlack').onclick = () => setSide('b');
 
-  function showHintArrow(fromSq, toSq) {
-    const bSize = getBoardSize();
+  function alignHintArrow() {
     const svg = document.getElementById('hintArrowSvg');
-    const line = document.getElementById('hintLine');
-    svg.setAttribute('width', bSize);
-    svg.setAttribute('height', bSize);
+    const firstSquare = document.querySelector('#board .square-55d63');
+    if (!firstSquare) return;
+    const square = firstSquare.getBoundingClientRect();
+    const shell = boardShellEl.getBoundingClientRect();
+    // Measure the playing area, excluding the outer frame and chessboard.js border.
+    svg.style.left = (square.left - shell.left) + 'px';
+    svg.style.top = (square.top - shell.top) + 'px';
+    svg.style.width = (square.width * 8) + 'px';
+    svg.style.height = (square.height * 8) + 'px';
+  }
 
-    const isFlipped = board.orientation() === 'black';
-    const sqSize = bSize / 8;
-    const FILES = 'abcdefgh';
-
-    function sqXY(sq) {
-      const col = FILES.indexOf(sq[0]);
-      const row = parseInt(sq[1], 10) - 1;
-      return isFlipped
-        ? { x: (7 - col) * sqSize + sqSize / 2, y: row * sqSize + sqSize / 2 }
-        : { x: col * sqSize + sqSize / 2, y: (7 - row) * sqSize + sqSize / 2 };
+  function showHintArrow(fromSq, toSq) {
+    const svg = document.getElementById('hintArrowSvg');
+    const black = board.orientation() === 'black';
+    function point(square) {
+      const file = square.charCodeAt(0) - 97, rank = Number(square[1]) - 1;
+      return [(black ? 7 - file : file) + .5, (black ? rank : 7 - rank) + .5];
     }
-
-    const from = sqXY(fromSq);
-    const to = sqXY(toSq);
-    const dx = to.x - from.x;
-    const dy = to.y - from.y;
-    const len = Math.sqrt(dx * dx + dy * dy);
-    const f = len > 30 ? (len - 22) / len : 1;
-
-    line.setAttribute('x1', from.x);
-    line.setAttribute('y1', from.y);
-    line.setAttribute('x2', from.x + dx * f);
-    line.setAttribute('y2', from.y + dy * f);
-    svg.style.display = '';
-
+    const from = point(fromSq), to = point(toSq);
+    const path = 'M ' + from.join(' ') + ' L ' + to.join(' ');
+    document.getElementById('hintArrowPath').setAttribute('d', path);
+    document.getElementById('hintArrowOutline').setAttribute('d', path);
+    for (const [id, coordinates] of [['hintArrowOrigin', from], ['hintArrowTarget', to]]) {
+      document.getElementById(id).setAttribute('cx', coordinates[0]);
+      document.getElementById(id).setAttribute('cy', coordinates[1]);
+    }
+    alignHintArrow();
+    svg.removeAttribute('hidden');
     clearTimeout(arrowTimeout);
-    arrowTimeout = setTimeout(() => { svg.style.display = 'none'; }, 2500);
+    arrowTimeout = setTimeout(hideHintArrow, 2500);
   }
 
   function hideHintArrow() {
-    document.getElementById('hintArrowSvg').style.display = 'none';
+    document.getElementById('hintArrowSvg').setAttribute('hidden', '');
     clearTimeout(arrowTimeout);
+    arrowTimeout = null;
   }
 
   function setSide(side) {

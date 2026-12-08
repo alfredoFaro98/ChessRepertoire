@@ -28,6 +28,7 @@ from .models import (
     TrainingEventReceipt,
 )
 from . import tactics
+from .opening_study import is_study_root, opening_study_plan, linked_italian_roots
 from .mate_catalog import MATE_KEYS, PATTERNS
 from .endgame_catalog import ENDGAME_KEYS, ENDGAME_THEMES, study_package
 from .validation import position_board, puzzle_line
@@ -102,6 +103,7 @@ def opening_list(request):
     now = timezone.now()
     numbered_opening_lines = OpeningLine.objects.filter(_numbered_line_filter())
     numbered_related_lines = _numbered_related_line_filter("linee__")
+    study_plans = {root.pk: opening_study_plan(root) for root in OpeningRoot.objects.all() if is_study_root(root)}
 
     openings = OpeningRoot.objects.annotate(
         num_linee=Count("linee", filter=numbered_related_lines, distinct=True),
@@ -120,6 +122,12 @@ def opening_list(request):
         openings = openings.filter(nome__icontains=query)
 
     openings = list(openings)
+    for opening in openings:
+        plan = study_plans.get(opening.pk)
+        if plan:
+            opening.num_linee = len(plan.lines)
+            opening.studied_linee = plan.completed
+            opening.due_linee = plan.due
     if sort_mode == "name":
         openings.sort(key=lambda opening: (not opening.preferito, opening.nome.lower()))
     else:
@@ -162,8 +170,9 @@ def opening_list(request):
             "query": query,
             "view_mode": view_mode if view_mode in {"card", "row"} else "card",
             "sort_mode": sort_mode,
-            "total_opening_lines": numbered_opening_lines.count(),
-            "trained_opening_lines": numbered_opening_lines.filter(completamenti__gt=0).count(),
+            "total_opening_lines": numbered_opening_lines.count() - sum(len(plan.raw_lines) - len(plan.lines) for plan in study_plans.values()),
+            "trained_opening_lines": numbered_opening_lines.filter(completamenti__gt=0).count() - sum(
+                sum(line.completamenti > 0 for line in plan.raw_lines) - plan.completed for plan in study_plans.values()),
         },
     )
 
@@ -175,9 +184,12 @@ def opening_detail(request, opening_id):
         .filter(_numbered_line_filter())
         .order_by("numero", "id")
     )
+    plan = opening_study_plan(opening, all_lines)
+    if plan:
+        all_lines = plan.lines
     tree_json = json.dumps(_build_move_tree(all_lines))
-    completed = sum(1 for line in all_lines if line.completamenti > 0)
-    due_count = sum(1 for line in all_lines if is_due(line))
+    completed = plan.completed if plan else sum(1 for line in all_lines if line.completamenti > 0)
+    due_count = plan.due if plan else sum(1 for line in all_lines if is_due(line))
     return render(
         request,
         "repertoire/opening_detail.html",
@@ -187,6 +199,8 @@ def opening_detail(request, opening_id):
             "tree_json": tree_json,
             "completed_lines": completed,
             "due_lines": due_count,
+            "study_groups": plan.groups if plan else [],
+            "linked_study_roots": linked_italian_roots(opening),
         },
     )
 
@@ -244,7 +258,11 @@ def line_detail(request, root_id, line_num):
     lines = list(OpeningLine.objects.filter(root=root).filter(_numbered_line_filter()).order_by("numero", "id"))
 
     line = get_object_or_404(OpeningLine, root=root, numero=line_num)
-    position = next(i for i, candidate in enumerate(lines) if candidate.pk == line.pk)
+    plan = opening_study_plan(root, lines)
+    if plan:
+        lines, position = plan.navigation(line)
+    else:
+        position = next(i for i, candidate in enumerate(lines) if candidate.pk == line.pk)
     prev_line = lines[position - 1] if position else None
     next_line = lines[position + 1] if position + 1 < len(lines) else None
 
@@ -288,9 +306,15 @@ def download_opening_lines(request, pk):
 
 @ensure_csrf_cookie
 def line_training(request, root_id, numero):
-    line = get_object_or_404(OpeningLine, root_id=root_id, numero=numero)
-    prev_line = OpeningLine.objects.filter(root_id=root_id, numero__lt=numero).order_by("-numero").first()
-    next_line = OpeningLine.objects.filter(root_id=root_id, numero__gt=numero).order_by("numero").first()
+    line = get_object_or_404(OpeningLine.objects.select_related('root'), root_id=root_id, numero=numero)
+    plan = opening_study_plan(line.root)
+    if plan:
+        lines, position = plan.navigation(line)
+        prev_line = lines[position - 1] if position else None
+        next_line = lines[position + 1] if position + 1 < len(lines) else None
+    else:
+        prev_line = OpeningLine.objects.filter(root_id=root_id, numero__lt=numero).order_by("-numero").first()
+        next_line = OpeningLine.objects.filter(root_id=root_id, numero__gt=numero).order_by("numero").first()
     return render(
         request,
         "repertoire/line_training.html",
@@ -784,8 +808,6 @@ def tattica(request, session_form=None):
         "repertoire/tattica.html",
         {
             "rating": rating,
-            "chesscom_rating": tactics.current_rating('chesscom'),
-            "chesscom_count": Puzzle.objects.filter(source='chesscom').count(),
             "session_form": session_form,
             "activity_chart": activity_chart(),
             "training_run": uuid4().hex,

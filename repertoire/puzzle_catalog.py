@@ -52,7 +52,7 @@ def decode_tcn(value):
 def chesscom_fields(row):
     key = str(row['id'])
     if not key.isdecimal() or len(key) > 13:
-        raise ValueError('Identificativo Chess.com non valido.')
+        raise ValueError('Identificativo del puzzle non valido.')
     fen = row['initialFen']
     moves = ' '.join(decode_tcn(row['tcnMoveList']))
     final = puzzle_line(fen, moves)
@@ -95,7 +95,7 @@ def catalog_rows(path):
 
 
 class SessionForm(forms.Form):
-    source = forms.ChoiceField(label='Catalogo', choices=[('all', 'Tutti i cataloghi'), ('lichess', 'Lichess'), ('chesscom', 'Chess.com')], initial='all')
+    source = forms.ChoiceField(label='Catalogo', choices=[('all', 'Tutti i cataloghi'), ('lichess', 'Lichess'), ('chesscom', 'Catalogo importato')], initial='all')
     mode = forms.ChoiceField(label='Selezione', initial='misto', choices=[('misto', 'Misto secondo i pesi scelti'), ('nuovi', 'Solo mai affrontati'), ('errori', 'Ultimo tentativo sbagliato o assistito'), ('ripasso', 'Ripassi in scadenza'), ('consolidamento', 'Già risolti, da consolidare'), ('deboli', 'Temi più deboli'), ('preferiti', 'I miei preferiti')])
     tema = forms.ChoiceField(label='Tema', required=False, choices=[('', 'Tutti i temi')])
     min_rating = forms.IntegerField(label='Rating minimo', min_value=0, max_value=5000, initial=0)

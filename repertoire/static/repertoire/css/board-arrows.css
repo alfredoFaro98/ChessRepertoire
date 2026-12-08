@@ -1,0 +1,8 @@
+/* Shared by game review and guided training hints, in an 8 × 8 SVG viewBox. */
+.chess-arrow { --arrow-color:#68d6ac; position:absolute; pointer-events:none; z-index:5; overflow:visible; filter:drop-shadow(0 1px 2px #11271f55); }
+.chess-arrow[hidden] { display:none; }
+.chess-arrow .review-arrow-line { fill:none; stroke:var(--arrow-color); stroke-width:.13; stroke-linecap:round; opacity:.9; }
+.chess-arrow .review-arrow-outline { fill:none; stroke:#173e30; stroke-width:.19; stroke-linecap:round; opacity:.4; }
+.chess-arrow marker path { fill:var(--arrow-color); stroke:var(--arrow-color); stroke-width:.5; stroke-linejoin:round; }
+.chess-arrow .review-arrow-origin { fill:var(--arrow-color); stroke:#173e30; stroke-width:.025; }
+.chess-arrow .review-arrow-target { fill:var(--arrow-color); fill-opacity:.12; stroke:var(--arrow-color); stroke-opacity:.75; stroke-width:.035; }

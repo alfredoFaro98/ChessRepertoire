@@ -106,7 +106,7 @@ def reports(request):
 
 
 class CatalogForm(forms.Form):
-    catalog = forms.FileField(label='Catalogo Chess.com (.csv, .zip CSV o campione .json)', required=False)
+    catalog = forms.FileField(label='Catalogo (.csv, .zip CSV o campione .json)', required=False)
     limit = forms.IntegerField(label='Numero massimo da aggiungere', min_value=1, max_value=50000, initial=5000)
     min_rating = forms.IntegerField(label='Rating minimo', min_value=0, max_value=5000, initial=0)
     max_rating = forms.IntegerField(label='Rating massimo', min_value=0, max_value=5000, initial=5000)

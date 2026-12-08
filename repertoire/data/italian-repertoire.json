@@ -1,0 +1,898 @@
+{
+  "version": 1,
+  "name": "Gioco Italiano",
+  "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4",
+  "description": "Percorso principale aggressivo per il Bianco: c3 e d4 contro ...Bc5, d4 e arrocco contro ...Nf6. Le linee base precedono le continuazioni tattiche; le risposte secondarie sono raccolte a parte. Il Gambetto Evans è una scelta aggressiva alternativa, mentre il Pianissimo è un extra facoltativo. Le sequenze sono esempi delle risposte del Nero e non una copertura di tutte le mosse legali.",
+  "sources": [
+    {
+      "name": "Lichess chess-openings, volume C",
+      "url": "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv",
+      "license": "CC0-1.0",
+      "use": "Nomenclatura e posizioni teoriche; selezione delle linee e spiegazioni curate per questo pacchetto."
+    }
+  ],
+  "lines": [
+    {
+      "key": "piano-centre-base",
+      "title": "Centro aggressivo · preparare d4",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4",
+      "notes": "c3 prepara d4 e consente di riprendere con il pedone c se il Nero cambia al centro. Con d4 attacchi insieme e5 e l’alfiere c5, cercando sviluppo con tempo. Prima di scegliere la continuazione controlla se il Nero prende in d4, spinge ...d6 oppure reagisce con ...d5.",
+      "difficulty": "facile",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L911"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Center Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "greco-development",
+      "title": "Greco · rispondere allo scacco con Nc3",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3",
+      "notes": "La coppia di pedoni centrali guadagna spazio, ma ...Bb4+ costringe il Bianco a una decisione precisa. Nc3 sviluppa un pezzo e accetta la possibilità che il Nero catturi e4. Il piano della variante è arroccare rapidamente e aprire colonne prima che il Nero completi lo sviluppo.",
+      "difficulty": "facile",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L950"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Giuoco Piano, Greco's Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "moeller-base",
+      "title": "Møller · il pedone d avanza con tempo",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Bxc3 9. d5",
+      "notes": "Dopo ...Nxe4 l’arrocco mette al sicuro il re e porta la torre verso la colonna e. Quando ...Bxc3 elimina il cavallo, d5 attacca quello c6 e mantiene l’iniziativa invece di recuperare subito l’alfiere. Questa è la posizione di partenza delle continuazioni tattiche Møller già presenti nel repertorio.",
+      "difficulty": "media",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L944"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Greco Gambit, Moeller-Therkatz Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Bxc3 9. d5",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "moeller-development",
+      "title": "Møller · aprire la colonna e",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Bxc3 9. d5 Bf6 10. Re1 Ne7 11. Rxe4 d6 12. Bg5",
+      "notes": "Re1 mette sotto pressione il cavallo e4 e Rxe4 recupera materiale mantenendo la torre attiva. Dopo ...d6, Bg5 sviluppa l’ultimo alfiere e aumenta la pressione sui pezzi neri. L’attacco va sostenuto con lo sviluppo: i sacrifici successivi dipendono dalla risposta concreta del Nero.",
+      "difficulty": "difficile",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L944"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Greco Gambit, Moeller-Therkatz Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Bxc3 9. d5",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "aitken-base",
+      "title": "Greco · il Nero cambia prima il cavallo c3",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Nxc3 9. bxc3 Bxc3 10. Ba3",
+      "notes": "Qui il Nero sceglie ...Nxc3 prima di ritirare l’alfiere, quindi il Bianco riprende con il pedone b. Ba3 sviluppa con tempo sulla diagonale che ostacola l’arrocco nero. La torre a1 è attaccata dall’alfiere c3: il compenso richiede gioco concreto e attività, non una corsa casuale al materiale.",
+      "difficulty": "difficile",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L947"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Giuoco Piano, Aitken Variation",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Nxc3 9. bxc3 Bxc3 10. Ba3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "quiet-black-bb6",
+      "title": "Alternativa · d5 contro il ritiro in b6",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb6 7. d5",
+      "notes": "Alternativa alle linee esistenti con e5: d5 attacca il cavallo c6 e guadagna spazio mentre l’alfiere nero è in b6. Il Nero deve trovare una casa per il cavallo prima di completare lo sviluppo. Dopo la sua ritirata sviluppa il cavallo b1 e arrocca, mantenendo il centro protetto.",
+      "difficulty": "media",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L945"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Greco Gambit, Traditional Line",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "closed-qe7",
+      "title": "Contro ...Qe7 · occupare il centro e arroccare",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Qe7 5. d4 Bb6 6. O-O d6 7. a4 a6 8. h3 Nf6 9. Re1",
+      "notes": "La donna e7 sostiene e5, ma occupa una casa utile ai pezzi minori e ritarda lo sviluppo. Il Bianco costruisce il centro con d4, arrocca e prepara Re1, mentre a4 limita l’espansione sul lato di donna. h3 evita un’inchiodatura fastidiosa e rende più semplice mantenere il centro.",
+      "difficulty": "media",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L909"
+      ],
+      "source_reference": {
+        "eco": "C53",
+        "name": "Italian Game: Classical Variation, Tarrasch Variation",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Qe7 5. d4 Bb6 6. O-O d6 7. a4 a6 8. h3 Nf6 9. Re1",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "la-bourdonnais-development",
+      "title": "Contro ...d6 · centro e sviluppo naturale",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 d6 5. d4 exd4 6. cxd4 Bb6 7. Nc3 Nf6 8. O-O",
+      "notes": "Il cambio in d4 lascia al Bianco i pedoni e4 e d4 e libera c3 per il cavallo. Nc3 e l’arrocco completano lo sviluppo senza spostare troppo presto la donna. Il passo successivo è sostenere e4 e scegliere il momento per d5 o e5, controllando la reazione ...d5 del Nero.",
+      "difficulty": "facile",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L907"
+      ],
+      "source_reference": {
+        "eco": "C53",
+        "name": "Italian Game: Classical Variation, La Bourdonnais Variation",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 d6 5. d4 exd4 6. cxd4 Bb6",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "h6-central-development",
+      "title": "Contro ...h6 · d5 dopo l’arrocco",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 h6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 d6 8. O-O Nf6 9. d5",
+      "notes": "Il Nero ha impiegato un tempo in ...h6 invece di sviluppare il cavallo g8. Il Bianco risponde con d4, riprende verso il centro e usa lo scacco per sviluppare Nc3. Dopo l’arrocco, d5 attacca il cavallo c6 e sfrutta il vantaggio di spazio prima che il Nero metta il re al sicuro.",
+      "difficulty": "facile",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L903"
+      ],
+      "source_reference": {
+        "eco": "C53",
+        "name": "Italian Game: Classical Variation",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "centre-black-d6",
+      "title": "Il Nero sostiene e5 con ...d6",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 d6 6. dxc5",
+      "notes": "Con ...d6 il Nero sostiene il pedone e5 ma lascia l’alfiere c5 attaccato da d4. dxc5 risolve subito il contatto centrale e obbliga il Nero a scegliere come recuperare il pedone. Dopo la risposta, completa lo sviluppo e valuta le colonne che si sono aperte invece di difendere il pedone c5 a ogni costo.",
+      "difficulty": "media",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L911"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Center Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "centre-black-nxe4",
+      "title": "Il Nero prende e4 prima di cambiare in d4",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 Nxe4 6. dxc5",
+      "notes": "Il Nero cattura e4 mentre il suo alfiere c5 è attaccato dal pedone d4. dxc5 risponde alla minaccia con un guadagno di materiale e apre linee centrali. La posizione rimane tattica: controlla gli scacchi in c3 e le minacce su f2 prima di tentare di conservare ogni pedone.",
+      "difficulty": "media",
+      "group": "piano",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L911"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Center Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "scotch-gambit-base",
+      "title": "Due Cavalli · arroccare nel Gambetto Scozzese",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O",
+      "notes": "d4 apre il centro e l’arrocco porta il re fuori dalla colonna e senza recuperare subito il pedone. Il Nero può prendere e4, sviluppare ...Bc5 oppure scegliere una difesa più prudente. Studia queste risposte come rami diversi della stessa posizione e usa lo sviluppo per giustificare il pedone offerto.",
+      "difficulty": "facile",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L962"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Scotch Gambit",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "max-lange-entry",
+      "title": "Max Lange · e5 con guadagno di tempo",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Bc5 6. e5",
+      "notes": "L’alfiere c5 lascia al Bianco la possibilità di attaccare il cavallo f6 con e5. La risposta critica è ...d5, che contrattacca l’alfiere c4 e apre il centro. Il seguito aggressivo si basa su exf6 e Re1+, non sulla semplice difesa del pedone avanzato.",
+      "difficulty": "facile",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L978"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Two Knights Defense, Max Lange Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Bc5 6. e5",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "max-lange-pins",
+      "title": "Max Lange · inchiodare l’alfiere e6",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Bc5 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5",
+      "notes": "Dopo i cambi centrali il Nero attacca il tuo alfiere c4 con il pedone d5 diventato c4. Re1+ sviluppa con scacco e ...Be6 blocca la colonna e, creando un’inchiodatura. Ng5 aggiunge pressione su e6 e f7; prima di riprendere materiale calcola sempre gli scacchi e gli attacchi sulla donna.",
+      "difficulty": "difficile",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L978"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Two Knights Defense, Max Lange Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Bc5 6. e5",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "max-lange-long",
+      "title": "Max Lange · sviluppare entrambi i cavalli",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Bc5 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5 Qd5 10. Nc3 Qf5 11. Nce4",
+      "notes": "Il cavallo b1 entra in c3 attaccando la donna d5 e poi raggiunge e4 quando la donna si sposta in f5. L’iniziativa dipende dalla pressione sulla colonna e e dal coordinamento dei cavalli. Non è una sequenza forzata per tutte le difese: questa linea copre precisamente ...Qd5 e ...Qf5.",
+      "difficulty": "difficile",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L971"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Scotch Gambit, Max Lange Attack, Long Variation",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Bc5 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5 Qd5 10. Nc3 Qf5 11. Nce4",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "max-lange-g6",
+      "title": "Max Lange · preparare Nxe6 contro ...g6",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Bc5 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5 g6 10. Qf3",
+      "notes": "...g6 limita alcune case di attacco del Bianco, ma il re nero è ancora al centro. Qf3 porta la donna in gioco e prepara Nxe6 con maggiore coordinamento dei pezzi, invece di cambiare subito il cavallo attivo. Valuta il recupero di materiale dopo la risposta concreta: la pressione sulla colonna e conta più del semplice conteggio dei pedoni.",
+      "difficulty": "difficile",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L981"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Two Knights Defense, Max Lange Attack, Loman Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. O-O Nf6 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5 g6",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "anderssen-base",
+      "title": "Doppio gambetto · Re1 e il cambio in d5",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3",
+      "notes": "Il Nero accetta anche il pedone e4, ma Re1 attacca il cavallo e ...d5 deve liberare la diagonale della donna. Bxd5 elimina il pedone centrale e Nc3 attacca la donna d5 con sviluppo. La tua compensazione si trasforma in attività concreta: completa lo sviluppo prima di cercare altri sacrifici.",
+      "difficulty": "media",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L963"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Scotch Gambit, Anderssen Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "anderssen-qa5",
+      "title": "Contro ...Qa5 · riprendere e4 e attivare il cavallo",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3 Qa5 9. Nxe4 Be6 10. Neg5",
+      "notes": "Quando la donna va in a5, Nxe4 recupera il cavallo nero e attiva il tuo cavallo sulla casa centrale. ...Be6 sviluppa e protegge le case sensibili; Neg5 mantiene la pressione su e6 e f7. Questa continuazione conduce alle linee già presenti con arrocco lungo del Nero, senza cambiare la scelta del repertorio.",
+      "difficulty": "difficile",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L963"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Scotch Gambit, Anderssen Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "anderssen-qd8",
+      "title": "Contro ...Qd8 · riprendere e4 con la torre",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3 Qd8 9. Rxe4+",
+      "notes": "Il ritorno della donna in d8 rinuncia al tempo guadagnato con la cattura del pedone. Rxe4+ recupera il cavallo e mette la torre su una colonna attiva con scacco. Dopo che il Nero para lo scacco, sviluppa l’alfiere c1 e valuta il recupero del pedone d4.",
+      "difficulty": "media",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L963"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Scotch Gambit, Anderssen Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "scotch-be7",
+      "title": "Contro ...Be7 · recuperare d4 e sviluppare",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O Be7 6. e5 Ne4 7. Re1 d5 8. exd6 Nxd6 9. Bb3",
+      "notes": "...Be7 prepara l’arrocco ma permette e5 con tempo sul cavallo f6. Re1 sostiene l’avanzata e la rottura ...d5 richiede attenzione: exd6 può essere una cattura en passant. Dopo ...Nxd6 l’alfiere torna in b3, mantenendo pressione sulla diagonale verso il re nero.",
+      "difficulty": "media",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L975"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Scotch Gambit, de Riviere Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Be7",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "scotch-d6",
+      "title": "Contro ...d6 · recuperare il pedone e arroccare",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. O-O d6 6. Nxd4 Be7 7. Nc3 O-O 8. Re1",
+      "notes": "...d6 sostiene e5 e rinuncia per il momento alla spinta liberatrice ...d5. Nxd4 recupera il pedone offerto, poi Nc3 e Re1 sviluppano con controllo delle case centrali. Il tuo obiettivo è preparare un’eventuale spinta f4 o una pressione su e5 quando i pezzi sono coordinati.",
+      "difficulty": "facile",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L967"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Scotch Gambit, Janowski Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O d6",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "two-knights-nxe4-central",
+      "title": "4...Nxe4 · risposta alla controcattura centrale",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 Nxe4 5. dxe5 d5 6. Bxd5",
+      "notes": "Dopo ...Nxe4 la cattura dxe5 attacca il cavallo c6 e apre la diagonale della donna. Il contrattacco ...d5 colpisce l’alfiere c4 e sostiene il cavallo e4. Bxd5 elimina il pedone appena avanzato e conserva l’attività dell’alfiere, affrontando la minaccia prima di continuare lo sviluppo.",
+      "difficulty": "media",
+      "group": "two-knights",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L983"
+      ],
+      "source_reference": {
+        "eco": "C56",
+        "name": "Italian Game: Two Knights Defense, Open Variation",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-accepted-base",
+      "title": "Evans · c3 e d4 dopo il sacrificio",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4",
+      "notes": "Alternativa aggressiva al percorso principale con c3: b4 offre un pedone per deviare l’alfiere c5. Dopo l’accettazione, c3 guadagna un tempo e d4 costruisce il centro. Il compenso è sviluppo rapido e apertura di linee: il pedone sacrificato non garantisce da solo un attacco vincente.",
+      "difficulty": "facile",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L893"
+      ],
+      "source_reference": {
+        "eco": "C52",
+        "name": "Italian Game: Evans Gambit, Main Line",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-pierce",
+      "title": "Evans accettato · arroccare dopo ...exd4",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O",
+      "notes": "Il Nero prende anche in d4 e il Bianco arrocca invece di riprendere immediatamente. La torre f1 e la donna possono entrare rapidamente contro il re rimasto al centro. Prima di continuare individua la difesa scelta: ...d6, ...dxc3 e ...Nge7 portano a posizioni differenti.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L895"
+      ],
+      "source_reference": {
+        "eco": "C52",
+        "name": "Italian Game: Evans Gambit, Pierce Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-morphy",
+      "title": "Evans · recuperare il centro contro ...d6",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3",
+      "notes": "La difesa ...d6 sostiene e5 e cerca uno sviluppo solido, quindi cxd4 recupera un pedone e ricostruisce il centro. Dopo il ritiro dell’alfiere in b6, Nc3 aggiunge un pezzo e protegge e4. Il piano è sviluppare l’alfiere c1 e aumentare la pressione sulle colonne aperte prima che il Nero arrocci.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L874"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit, Morphy Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-compromised",
+      "title": "Evans · il Nero prende anche c3",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O dxc3 8. Qb3 Qf6 9. e5 Qg6 10. Nxc3 Nge7 11. Ba3",
+      "notes": "La cattura in c3 lascia al Nero più materiale ma apre ulteriormente le linee davanti al suo re. Qb3 aumenta la pressione su f7, mentre e5 disturba il coordinamento della donna nera. Dopo il recupero in c3, Ba3 sviluppa con pressione sulla diagonale del re: questa è una variante concreta da calcolare, non un sacrificio da ripetere contro qualunque difesa.",
+      "difficulty": "difficile",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L885"
+      ],
+      "source_reference": {
+        "eco": "C52",
+        "name": "Italian Game: Evans Gambit, Compromised Defense, Main Line",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O dxc3 8. Qb3 Qf6 9. e5 Qg6 10. Nxc3 Nge7 11. Ba3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-dufresne",
+      "title": "Evans · il pedone nero avanza in d3",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3",
+      "notes": "Il pedone avanzato in d3 restituisce tempo al Bianco ma limita alcune case di sviluppo. Qb3 conserva la pressione su f7 e prepara il recupero del pedone senza perdere l’iniziativa. Verifica gli scacchi sulla diagonale a5-e1 prima di cambiare il pedone centrale.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L887"
+      ],
+      "source_reference": {
+        "eco": "C52",
+        "name": "Italian Game: Evans Gambit, Dufresne Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-mieses",
+      "title": "Evans · contro ...Nge7",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O Nge7 8. cxd4 d5 9. exd5",
+      "notes": "...Nge7 prepara lo sviluppo del cavallo senza bloccare il pedone f, ma concede il tempo di riprendere in d4. Il contrattacco ...d5 deve essere affrontato subito perché colpisce l’alfiere c4. exd5 mantiene il gioco aperto; dopo la ripresa del Nero completa lo sviluppo invece di difendere il pedone avanzato a ogni costo.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L894"
+      ],
+      "source_reference": {
+        "eco": "C52",
+        "name": "Italian Game: Evans Gambit, Mieses Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O Nge7",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-bronstein",
+      "title": "Evans · risposta solida ...d6 prima dei cambi",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 d6 7. O-O Bb6 8. a4",
+      "notes": "Il Nero rifiuta ulteriori catture e mantiene una struttura compatta con ...d6. Il Bianco arrocca e usa a4 per guadagnare spazio sul lato di donna e limitare ...Na5 con pressione sull’alfiere. Sviluppa l’alfiere c1 e scegli con calma la rottura centrale: non c’è bisogno di sacrificare un altro pezzo per tenere vivo il gambetto.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L890"
+      ],
+      "source_reference": {
+        "eco": "C52",
+        "name": "Italian Game: Evans Gambit, Lasker Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. O-O d6 7. d4 Bb6",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-anderssen",
+      "title": "Evans · contro il ritiro ...Be7",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Be7 6. d4 Na5 7. Bd3",
+      "notes": "L’alfiere torna in e7 per ridurre le minacce sul re e il Bianco prende subito spazio con d4. ...Na5 attacca l’alfiere c4: Bd3 lo conserva e sostiene il pedone e4. Il cavallo nero si è allontanato dal centro; arrocca e prepara sviluppo e pressione su e5.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L864"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit, Anderssen Variation, Cordel Line",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Be7 6. d4 Na5",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-mcdonnell",
+      "title": "Evans · l’alfiere torna in c5",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3",
+      "notes": "Il ritorno dell’alfiere in c5 permette d4 con attacco su alfiere e pedone e5. Dopo i cambi il Bianco ricostruisce il centro con cxd4 e sviluppa Nc3. Questa posizione può essere raggiunta anche con un diverso ordine di ritiri dell’alfiere: riconosci la struttura per non memorizzarla come una nuova apertura.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L874"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit, Morphy Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-fraser",
+      "title": "Evans · contro ...Bg4, attivare la donna",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3 Bg4 10. Qa4",
+      "notes": "L’inchiodatura ...Bg4 ostacola la mobilità del cavallo f3, ma il Nero non ha ancora arroccato. Qa4 attacca lungo la diagonale a4-e8 e mette pressione sul cavallo c6, evitando una risposta passiva all’inchiodatura. Controlla ...Bd7 e ...Na5 prima di spingere ancora i pedoni centrali.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L866"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit, Fraser Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3 Bg4 10. Qa4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-goering",
+      "title": "Evans · contro ...Na5, pressione con Bg5",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3 Na5 10. Bg5",
+      "notes": "Il cavallo nero raggiunge a5 per attaccare l’alfiere c4 e facilitare i cambi. Bg5 sviluppa l’alfiere attaccando la donna lungo la diagonale g5-d8, creando una minaccia più urgente della presa in c4. Prima di catturare un pedone o lasciare l’alfiere sotto attacco, calcola l’ordine degli scambi: il compenso del gambetto dipende dai tempi.",
+      "difficulty": "difficile",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L868"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit, Göring Attack",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3 Na5 10. Bg5",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-mayet",
+      "title": "Evans · l’alfiere torna fino in f8",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bf8 6. d4 d6 7. O-O",
+      "notes": "Il Nero difende il materiale ritirando l’alfiere nella posizione iniziale. Il Bianco occupa il centro con d4 e arrocca mentre l’avversario deve ancora sviluppare il lato di re. Cerca Re1 e lo sviluppo dell’alfiere c1, mantenendo attenzione alla spinta ...d5.",
+      "difficulty": "facile",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L871"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit, Mayet Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bf8",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-declined",
+      "title": "Evans rifiutato · guadagnare spazio con a4",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bb6 5. a4 a6 6. Nc3",
+      "notes": "Quando il Nero rifiuta il gambetto con ...Bb6, il Bianco conserva il pedone b4 e spinge a4. Dopo ...a6, Nc3 sviluppa e rafforza e4 senza inseguire subito l’alfiere. Il piano comprende d4 quando è preparata e, secondo la risposta nera, un’avanzata a5 sul lato di donna.",
+      "difficulty": "facile",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L861"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit Declined, Showalter Variation",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bb6 5. a4 a6 6. Nc3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "evans-declined-a5",
+      "title": "Evans rifiutato · contro la reazione ...a5",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bb6 5. a4 a5 6. b5",
+      "notes": "...a5 sfida la catena di pedoni sul lato di donna prima che il Bianco completi lo sviluppo. b5 guadagna spazio e attacca il cavallo c6, obbligandolo a scegliere una nuova casa. Dopo la ritirata sviluppa i pezzi e controlla e4: la spinta di pedoni deve servire a guadagnare tempi, non a lasciare il centro indifeso.",
+      "difficulty": "media",
+      "group": "evans",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L855"
+      ],
+      "source_reference": {
+        "eco": "C51",
+        "name": "Italian Game: Evans Gambit Declined",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bb6 5. a4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "hungarian-base",
+      "title": "Ungherese · prendere il centro con d4",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. d4 d6 5. O-O Nf6 6. Nc3",
+      "notes": "Con ...Be7 il Nero prepara uno sviluppo prudente e riduce la pressione su f7. Il Bianco può occupare il centro con d4 e mettere il re al sicuro prima di cercare attacchi diretti. Nc3 sostiene e4 e prepara Re1, con la possibilità di avanzare d5 quando il Nero lo permette.",
+      "difficulty": "facile",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L845"
+      ],
+      "source_reference": {
+        "eco": "C50",
+        "name": "Italian Game: Hungarian Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "hungarian-exchange",
+      "title": "Ungherese · il Nero cambia in d4",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. d4 exd4 5. Nxd4 Nf6 6. Nc3 O-O 7. O-O",
+      "notes": "Quando il Nero prende in d4, Nxd4 recupera il pedone e centralizza il cavallo f3. Nc3 e l’arrocco completano lo sviluppo mentre la coppia di alfieri rimane attiva. Il piano pratico è aumentare la pressione su e5 e sulle case centrali, senza forzare un sacrificio contro una difesa solida.",
+      "difficulty": "facile",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L724"
+      ],
+      "source_reference": {
+        "eco": "C44",
+        "name": "Scotch Game: Benima Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. d4 exd4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "hungarian-early-d5",
+      "title": "Ungherese · il Nero reagisce subito con ...d5",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. d4 d5 5. exd5",
+      "notes": "La spinta ...d5 contrattacca l’alfiere c4 e tenta di liberare il centro in un solo tempo. exd5 risolve il contatto mantenendo aperte le diagonali per i pezzi bianchi. Dopo l’eventuale ripresa considera lo sviluppo e l’arrocco prima di inseguire vantaggi materiali.",
+      "difficulty": "media",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L845"
+      ],
+      "source_reference": {
+        "eco": "C50",
+        "name": "Italian Game: Hungarian Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "paris-exchange",
+      "title": "Difesa ...d6 · riprendere al centro con il cavallo",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. d4 exd4 5. Nxd4 Nf6 6. Nc3 Be7 7. O-O",
+      "notes": "...d6 sostiene e5 ma chiude momentaneamente l’alfiere f8 dietro il pedone. Il Bianco cambia in d4 e usa Nxd4 e Nc3 per svilupparsi verso il centro. Dopo l’arrocco cerca attività sulle colonne centrali e verifica se d5 può guadagnare spazio con tempo.",
+      "difficulty": "facile",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L848"
+      ],
+      "source_reference": {
+        "eco": "C50",
+        "name": "Italian Game: Paris Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 d6",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "paris-pin",
+      "title": "Difesa ...d6 e ...Bg4 · interrogare l’alfiere",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. d4 Bg4 5. h3 Bxf3 6. Qxf3 Nf6 7. d5",
+      "notes": "L’inchiodatura ...Bg4 mira a ridurre il controllo bianco sul centro. h3 chiede all’alfiere di decidere; dopo il cambio, Qxf3 mantiene la coppia degli alfieri e pressione su f7. d5 attacca il cavallo c6 e guadagna spazio, preparando lo sviluppo del lato di donna.",
+      "difficulty": "media",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L848"
+      ],
+      "source_reference": {
+        "eco": "C50",
+        "name": "Italian Game: Paris Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 d6",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "anti-fried-liver-development",
+      "title": "Contro ...h6 · svilupparsi dopo il cambio centrale",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. d4 exd4 5. Nxd4 Nf6 6. Nc3 Bb4 7. O-O",
+      "notes": "La spinta ...h6 impedisce Ng5, ma il tuo repertorio risponde con l’apertura del centro tramite d4. Dopo Nxd4 il cavallo è attivo e Nc3 prepara l’arrocco. Anche quando il Nero inchioda con ...Bb4, la priorità è completare lo sviluppo e controllare e4.",
+      "difficulty": "facile",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L831"
+      ],
+      "source_reference": {
+        "eco": "C50",
+        "name": "Italian Game: Anti-Fried Liver Defense",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 h6",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "blackburne-development",
+      "title": "Contro ...Nd4 · evitare la trappola sulla donna",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxd4 exd4 5. O-O c6 6. d3",
+      "notes": "La trappola del Nero sfrutta una presa impulsiva in e5 seguita dall’attacco alla donna e al re. Nxd4 elimina il cavallo avanzato e l’arrocco mette al sicuro il re prima di recuperare il centro. Con d3 attacchi il pedone d4 e liberi l’alfiere c1, scegliendo sviluppo semplice invece di entrare nella trappola.",
+      "difficulty": "facile",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L832"
+      ],
+      "source_reference": {
+        "eco": "C50",
+        "name": "Italian Game: Blackburne-Kostić Gambit",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "early-queen-development",
+      "title": "Contro ...Qf6 · sviluppare l’alfiere con tempo",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Qf6 4. Nc3 d6 5. d4 exd4 6. Bg5",
+      "notes": "L’uscita precoce della donna attacca f2 e sostiene e5, ma offre bersagli ai pezzi bianchi. Nc3 sviluppa, d4 apre il centro e Bg5 attacca la donna f6 con un altro pezzo che entra in gioco. Calcola la sua ritirata prima di riprendere in d4, mantenendo attenzione ai possibili scacchi sul tuo re.",
+      "difficulty": "media",
+      "group": "secondary",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L830"
+      ],
+      "source_reference": {
+        "eco": "C50",
+        "name": "Italian Game",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "pianissimo-base",
+      "title": "Extra Pianissimo · preparare il centro con d3",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O",
+      "notes": "Extra posizionale al repertorio aggressivo: il Bianco sostiene e4 con d3 invece di spingere subito d4. Dopo l’arrocco puoi preparare Re1, Nbd2 e il trasferimento del cavallo verso il lato di re. La rottura d4 rimane un obiettivo da preparare con i pezzi.",
+      "difficulty": "facile",
+      "group": "pianissimo",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L917"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Giuoco Pianissimo",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6 6. c3",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "pianissimo-main",
+      "title": "Extra Pianissimo · sistemare torre e alfiere",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. h3",
+      "notes": "Re1 sostiene e4, mentre Bb3 conserva l’alfiere italiano contro l’idea ...Na5. h3 limita ...Bg4 e prepara lo sviluppo del cavallo b1 senza perdere il controllo del centro. Il piano è manovrare e scegliere il momento per d4: qui la pressione cresce con il miglioramento dei pezzi.",
+      "difficulty": "media",
+      "group": "pianissimo",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L931"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Giuoco Pianissimo, Main Line",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. h3",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "pianissimo-a4",
+      "title": "Extra Pianissimo · limitare l’espansione con a4",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a5 8. a4",
+      "notes": "...a5 cerca spazio sul lato di donna e può preparare un posto stabile per l’alfiere c5. a4 limita un’ulteriore avanzata del pedone e fissa una struttura facile da riconoscere. Completa lo sviluppo con Nbd2 e prepara la rottura d4 soltanto quando e4 è ben difesa.",
+      "difficulty": "media",
+      "group": "pianissimo",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L921"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Giuoco Pianissimo",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6 6. c3 O-O",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "pianissimo-early-d5",
+      "title": "Extra Pianissimo · pressione dopo la rottura ...d5",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d5 6. exd5 Nxd5 7. Qb3",
+      "notes": "La rottura ...d5 cerca di approfittare del ritmo più lento scelto dal Bianco. exd5 elimina il pedone centrale e Qb3 crea pressione sulle case f7 e b7 dopo la ripresa del cavallo. Il centro aperto richiede gioco concreto anche nel Pianissimo: dopo la risposta del Nero completa lo sviluppo e metti al sicuro il re.",
+      "difficulty": "media",
+      "group": "pianissimo",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L946"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, with d5",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d5",
+        "same_move_order": true,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    },
+    {
+      "key": "pianissimo-two-knights",
+      "title": "Extra Pianissimo · entrare dalla Difesa dei Due Cavalli",
+      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5 5. c3 d6 6. O-O",
+      "notes": "Questa è la via tranquilla contro ...Nf6, da studiare come scelta aggiuntiva rispetto al principale d4. c3 e l’arrocco raggiungono una struttura simile alle altre linee del Pianissimo. Riconosci la trasposizione e usa gli stessi piani con Re1, Nbd2 e d4 preparata.",
+      "difficulty": "facile",
+      "group": "pianissimo",
+      "source_urls": [
+        "https://github.com/lichess-org/chess-openings/blob/6a6f2315914fe805d8ae614bab98bdfbc1a05d75/c.tsv#L917"
+      ],
+      "source_reference": {
+        "eco": "C54",
+        "name": "Italian Game: Classical Variation, Giuoco Pianissimo",
+        "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6 6. c3",
+        "same_move_order": false,
+        "use": "Posizione teorica di riferimento, anche per trasposizione; eventuale seguito e note sono didattici."
+      }
+    }
+  ]
+}

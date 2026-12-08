@@ -364,7 +364,7 @@ html.dark .header-bar { background: var(--bg-card); }
     
     <div class="sidebar-header">
   {{ root.nome }} — Linea {{ line_position }} di {{ total_lines }}
-  {% if line.titolo %}<div style="font-size:16px;margin-top:8px;">{{ line.titolo }}</div>{% endif %}
+  {% if line.study_title or line.titolo %}<div style="font-size:16px;margin-top:8px;">{% firstof line.study_title line.titolo %}</div>{% endif %}
   <div style="font-size:14px; font-weight:normal; color:var(--accent); margin-top:4px;">
     Completata {{ line.completamenti }} volte
   </div>
@@ -381,13 +381,13 @@ html.dark .header-bar { background: var(--bg-card); }
 {% if prev_line or next_line %}
   <div class="action-bar">
     {% if prev_line %}
-  <a href="{% url 'line_detail' prev_line.root.id prev_line.numero %}" class="btn-nav"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Linea {{ prev_line.numero }}</a>
+  <a href="{% url 'line_detail' prev_line.root.id prev_line.numero %}" class="btn-nav"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Linea {{ prev_line.study_index|default:prev_line.numero }}</a>
 {% else %}
   <span></span>
 {% endif %}
 
 {% if next_line %}
-  <a href="{% url 'line_detail' next_line.root.id next_line.numero %}" class="btn-nav">Linea {{ next_line.numero }} <svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+  <a href="{% url 'line_detail' next_line.root.id next_line.numero %}" class="btn-nav">Linea {{ next_line.study_index|default:next_line.numero }} <svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
 {% else %}
   <span></span>
 {% endif %}

@@ -4,9 +4,11 @@
 {% block content %}
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 <style>
-  .ta-page { width: 100%; margin: 0 auto; padding: 20px 12px 32px; min-height: calc(100dvh - 32px); display: flex; flex-direction: column; justify-content: center; }
-  .ta-layout { display: grid; width: 100%; grid-template-columns: minmax(0, var(--tactics-board-size, 640px)) 370px; justify-content: center; gap: 18px; align-items: start; }
-  .ta-board-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  body.suite-layout:has(.ta-page) { display: flow-root; }
+  .suite-layout .site-main:has(> .ta-page) { min-height: 0; padding-bottom: 0; }
+  .ta-page { width: 100%; margin: 0 auto; padding: 12px 0 20px; min-height: calc(100dvh - 20px); display: flex; flex-direction: column; justify-content: center; container-type: inline-size; }
+  .ta-layout { --tactics-side-width: 320px; --tactics-gap: 22px; display: grid; width: 100%; grid-template-columns: minmax(0, var(--tactics-board-size, 640px)) var(--tactics-side-width); justify-content: center; gap: var(--tactics-gap); align-items: start; }
+  .ta-board-col { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
   #boardWrap { width: 100%; max-width: 640px; }
   #board { border-radius: var(--radius); overflow: hidden; box-shadow: var(--board-shadow); }
   .white-1e1d7 { background-color: #eeeed2; }
@@ -20,12 +22,20 @@
     content: ""; position: absolute; top: 50%; left: 50%; width: 30%; height: 30%;
     transform: translate(-50%, -50%); border-radius: 50%; background: rgba(20, 30, 20, 0.25); pointer-events: none;
   }
-  .ta-board-meta { width: 100%; max-width: 640px; display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+  .ta-board-meta { width: 100%; max-width: 640px; min-height: 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--text-muted); }
+  .ta-board-meta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ta-board-meta > span:last-child { flex-shrink: 0; }
 
-  .ta-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .ta-side { display: flex; flex-direction: column; justify-content: center; height: var(--tactics-board-height, var(--tactics-board-size, 640px)); width: 100%; min-width: 0; min-height: 0; }
   .ta-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-  .ta-console { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .ta-console { width: 100%; min-width: 0; min-height: 0; max-height: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-gutter: stable; overflow-wrap: anywhere; }
   .ta-console > .ta-card { background: transparent; border: 0; border-radius: 0; padding: 12px 14px; }
+  .ta-console > [hidden] { display: none; }
+  .ta-console > :is(.ta-quiz, .ta-themes, .ta-analysis) { border-top: 1px solid var(--border); }
+  .ta-console h3 { margin: 0 0 10px; font-size: 15px; }
+  .ta-console :is(p, textarea, .ta-actions) { min-width: 0; max-width: 100%; }
+  .ta-console .ta-actions .ta-btn { max-width: 100%; }
+  #analysisLine { font-size: 13px; line-height: 1.55; }
   .ta-filters { display: block; }
   .ta-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--surface-alt); border-radius: 10px; }
   .ta-chip {
@@ -108,11 +118,20 @@
 
   .ta-layout.empty-state { grid-template-columns:1fr; max-width:760px; margin:0 auto; }
   .ta-layout.empty-state .ta-board-col, .ta-layout.empty-state .ta-filters { display:none; }
+  .ta-layout.empty-state .ta-side { height: auto; max-height: none; }
+  .ta-layout.empty-state .ta-console { max-height: none; }
   .ta-empty { text-align: center; padding: 24px 12px; }
 
+  @container (max-width: 760px) {
+    .ta-layout { grid-template-columns: minmax(0, var(--tactics-board-size, 640px)); }
+    .ta-side { height: auto; max-height: var(--tactics-board-height, 640px); }
+    .ta-console { max-height: var(--tactics-board-height, 640px); }
+  }
   @media (max-width: 900px) {
-    .ta-layout { grid-template-columns: 1fr; }
-    .ta-page { padding: 12px 4px 24px; min-height: 0; }
+    .ta-layout { grid-template-columns: minmax(0, var(--tactics-board-size, 640px)); }
+    .ta-side { height: auto; max-height: var(--tactics-board-height, 640px); }
+    .ta-console { max-height: var(--tactics-board-height, 640px); }
+    .ta-page { padding: 0 0 24px; min-height: 0; }
   }
 </style>
 
@@ -127,9 +146,9 @@
       </div>
     </div>
 
-    <aside class="ta-side">
-      {% if collection %}<div class="ta-card"><a class="ta-link" href="{{ collection_url }}">← Raccolta di {{ collection }}</a><h2 style="margin:10px 0 0">{% if theme_name %}{{ theme_name }}{% else %}{{ collection_title }}{% endif %}</h2><p class="ta-muted">{% if collection == 'finali' %}Trova la continuazione nel finale: promozione, vantaggio o risorsa difensiva.{% else %}Trova il matto e riconosci lo schema.{% endif %} Gli errori entrano nel ripasso.</p></div>{% endif %}
+    <aside class="ta-side" aria-label="Pannello di allenamento">
       <div class="ta-console">
+      {% if collection %}<div class="ta-card"><a class="ta-link" href="{{ collection_url }}">← Raccolta di {{ collection }}</a><h2 style="margin:10px 0 0">{% if theme_name %}{{ theme_name }}{% else %}{{ collection_title }}{% endif %}</h2><p class="ta-muted">{% if collection == 'finali' %}Trova la continuazione nel finale: promozione, vantaggio o risorsa difensiva.{% else %}Trova il matto e riconosci lo schema.{% endif %} Gli errori entrano nel ripasso.</p></div>{% endif %}
       <div class="ta-card ta-filters"><div class="ta-modes" role="navigation" aria-label="Modalità di allenamento">
         <a class="ta-chip {% if mode == 'misto' and not puzzle_id %}active{% endif %}" href="?mode=misto{% if collection %}&amp;raccolta={{ collection }}{% endif %}{% if theme %}&tema={{ theme }}{% endif %}">Misto</a>
         <a class="ta-chip {% if mode == 'deboli' %}active{% endif %}" href="?mode=deboli{% if collection %}&amp;raccolta={{ collection }}{% endif %}">Punti deboli</a>
@@ -164,7 +183,6 @@
 
       <div class="ta-card ta-run-summary"><div class="ta-run-counts"><span>Fatti <strong id="sessionTotal">0</strong></span><span>Corretti <strong id="sessionCorrect">0</strong></span><span>Da rivedere <strong id="sessionErrors">0</strong></span></div><div class="ta-run-footer"><span>Serie migliore <strong id="sessionBest">0</strong></span><a href="{% url 'tactics_sessions' %}">Storico</a><button id="endTrainingSession" type="button">Termina</button></div></div>
       <details class="ta-card ta-report" id="puzzleReportPanel"><summary aria-label="Segnala errore nel puzzle"><span>⚑ Segnala un problema</span></summary><p class="ta-muted">Se trovi un problema nella posizione o nella soluzione, aggiungi un flag locale. Il puzzle sarà escluso dalle selezioni automatiche. La segnalazione non cambia il rating né i tentativi già registrati.</p><label for="puzzleReportNote">Descrivi il problema (facoltativo)</label><textarea id="puzzleReportNote" rows="3" maxlength="1000" style="width:100%;margin:8px 0;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px"></textarea><div class="ta-actions"><button class="ta-btn" id="reportPuzzleBtn" type="button" disabled>Segnala ed escludi</button><button class="ta-btn" id="clearPuzzleReport" type="button" hidden>Rimuovi flag</button></div><p id="puzzleReportStatus" class="ta-muted" role="status" aria-live="polite"></p><a class="ta-link" href="{% url 'puzzle_reports' %}">Tutti i puzzle segnalati</a></details>
-      </div>
       <div class="ta-card ta-quiz" id="quizCard" hidden>
         <h3>Che tema era?</h3>
         <div class="ta-quiz-grid" id="quizOptions"></div>
@@ -183,7 +201,7 @@
         {% if collection %}<a class="ta-btn primary" href="{{ collection_url }}">Torna alla raccolta {{ collection_label }}</a>{% else %}<a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Puzzle</a>{% endif %}
       </div>
 
-      <div class="ta-card" id="analysisCard" hidden>
+      <div class="ta-card ta-analysis" id="analysisCard" hidden>
         <h3>Capire la combinazione</h3>
         <div class="ta-actions">
           <button class="ta-btn" id="flipAnalysisBoard" type="button">Ruota scacchiera</button>
@@ -194,6 +212,7 @@
         <strong id="analysisScore"></strong>
         <p id="analysisLine"></p>
         <p class="ta-muted">Valutazione dal punto di vista del Bianco.</p>
+      </div>
       </div>
     </aside>
   </div>
@@ -258,15 +277,29 @@
   function sizeBoard() {
     const wrap = $('boardWrap');
     const layout = document.querySelector('.ta-layout');
-    const maxByHeight = window.innerWidth > 900 ? window.innerHeight - 150 : 9999;
-    const availableWidth = layout.clientWidth - (window.innerWidth > 900 ? 388 : 0);
+    const compact = window.innerWidth <= 900 || layout.clientWidth <= 760;
+    const styles = getComputedStyle(layout);
+    const sideWidth = parseFloat(styles.getPropertyValue('--tactics-side-width')) || 320;
+    const gap = parseFloat(styles.getPropertyValue('--tactics-gap')) || 22;
+    const maxByHeight = compact ? 9999 : window.innerHeight - 108;
+    const availableWidth = layout.clientWidth - (compact ? 0 : sideWidth + gap);
     const size = Math.floor(Math.max(1, Math.min(640, availableWidth, maxByHeight)));
     layout.style.setProperty('--tactics-board-size', size + 'px');
     wrap.style.width = size + 'px';
     board.resize();
+    layout.style.setProperty('--tactics-board-height', (wrap.getBoundingClientRect().height || size) + 'px');
     restoreBoardMarks();
   }
   window.addEventListener('resize', sizeBoard);
+  if (typeof ResizeObserver !== 'undefined') {
+    let lastWidth = 0;
+    const layoutObserver = new ResizeObserver(entries => {
+      const width = entries[0].contentRect.width;
+      if (width !== lastWidth) { lastWidth = width; sizeBoard(); }
+    });
+    layoutObserver.observe(document.querySelector('.ta-page'));
+    window.addEventListener('pagehide', () => layoutObserver.disconnect());
+  }
   $('flipAnalysisBoard').addEventListener('click', () => {
     clearSelection(); board.flip(); markLastMove(lastMoveSquares);
   });
@@ -436,7 +469,7 @@
     $('analyseErrorBtn').hidden = !wrongPosition;
     if (!resultPromise) sendResult(false);
     if (resultData && resultData.ok) showReview();
-    nextBtn.focus();
+    nextBtn.focus({ preventScroll: true });
   }
 
   function showReview() {
@@ -589,6 +622,7 @@
     solutionBtn.disabled = false;
     $('puzzleRating').textContent = '?';
     $('ratingDelta').textContent = '';
+    document.querySelector('.ta-console').scrollTop = 0;
     setFeedback('');
   }
 

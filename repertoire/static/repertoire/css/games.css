@@ -58,13 +58,7 @@
 .game-controls .games-btn:not(:disabled):hover { background:var(--accent-soft); }
 .game-position-label { text-align:center; font-size:14px; font-weight:600; min-height:22px; margin:12px 0; }
 .review-board-stage { position:relative; }
-.review-best-arrow { --arrow-color:#68d6ac; position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); pointer-events:none; z-index:5; overflow:visible; filter:drop-shadow(0 1px 2px #11271f55); }
-.review-best-arrow[hidden] { display:none; }
-.review-best-arrow .review-arrow-line { fill:none; stroke:var(--arrow-color); stroke-width:.13; stroke-linecap:round; opacity:.9; }
-.review-best-arrow .review-arrow-outline { fill:none; stroke:#173e30; stroke-width:.19; stroke-linecap:round; opacity:.4; }
-.review-best-arrow marker path { fill:var(--arrow-color); stroke:var(--arrow-color); stroke-width:.5; stroke-linejoin:round; }
-.review-best-arrow .review-arrow-origin { fill:var(--arrow-color); stroke:#173e30; stroke-width:.025; }
-.review-best-arrow .review-arrow-target { fill:var(--arrow-color); fill-opacity:.12; stroke:var(--arrow-color); stroke-opacity:.75; stroke-width:.035; }
+.review-best-arrow { inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); }
 .review-board-options { margin:0 0 18px; padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); }
 .games-page .review-best-toggle { display:flex; align-items:center; gap:9px; margin:0; cursor:pointer; }
 .review-best-toggle input { width:18px; height:18px; margin:0; accent-color:var(--accent); flex-shrink:0; }

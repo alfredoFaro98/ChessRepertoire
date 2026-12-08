@@ -9,7 +9,7 @@ from repertoire.puzzle_catalog import import_chesscom
 
 
 class Command(BaseCommand):
-    help = 'Importa il catalogo Chess.com del repository IchNukeDichWeg, CSV/ZIP CSV o JSON campione.'
+    help = 'Importa il catalogo del repository IchNukeDichWeg, CSV/ZIP CSV o JSON campione.'
 
     def add_arguments(self, parser):
         parser.add_argument('--file')

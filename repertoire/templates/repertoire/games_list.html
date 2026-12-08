@@ -21,7 +21,7 @@
     </a>
     <footer class="archive-card-footer"><a class="games-btn danger" href="{% url 'game_delete' game.id %}?q={{ query|urlencode }}&amp;result={{ result|urlencode }}&amp;page={{ page.number }}" aria-label="Elimina {{ game.display_title }}">Elimina</a></footer>
   </article>
-  {% empty %}<div class="games-card games-empty"><h2>{% if query or result %}Nessuna partita corrispondente{% else %}La prossima lezione è nella tua ultima partita{% endif %}</h2><p class="games-muted">Importa il PGN da Chess.com, Lichess o dal tuo programma di scacchi.</p><a class="games-btn primary" href="{% url 'games_import' %}">Importa un PGN</a></div>{% endfor %}
+  {% empty %}<div class="games-card games-empty"><h2>{% if query or result %}Nessuna partita corrispondente{% else %}La prossima lezione è nella tua ultima partita{% endif %}</h2><p class="games-muted">Importa un file PGN per rivedere le tue partite.</p><a class="games-btn primary" href="{% url 'games_import' %}">Importa un PGN</a></div>{% endfor %}
   </div>
   {% if page.has_other_pages %}<nav class="games-pagination" aria-label="Pagine partite">{% if page.has_previous %}<a href="?q={{ query|urlencode }}&result={{ result|urlencode }}&page={{ page.previous_page_number }}">← Precedente</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?q={{ query|urlencode }}&result={{ result|urlencode }}&page={{ page.next_page_number }}">Successiva →</a>{% endif %}</nav>{% endif %}
 </div>

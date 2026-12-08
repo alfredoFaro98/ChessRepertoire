@@ -3,6 +3,7 @@
 {% block title %}{{ opening.nome }} — ChessTrainer{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'repertoire/css/opening-progress.css' %}?v=3">
+{% if study_groups %}<link rel="stylesheet" href="{% static 'repertoire/css/opening-groups.css' %}?v=20261208-italian">{% endif %}
 <style>
 .page { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
 
@@ -126,16 +127,24 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
   </div>
 
   <div id="sortControls" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
-    <button class="sort-btn active" data-sort="numero">Numero</button>
+    {% if study_groups %}<button class="sort-btn active" type="button" data-sort="study" aria-pressed="true">Percorso</button>{% endif %}
+    <button class="sort-btn{% if not study_groups %} active{% endif %}" type="button" data-sort="numero">Numero</button>
     <button class="sort-btn" data-sort="mosse">Mosse</button>
     <button class="sort-btn" data-sort="completamenti">Completamenti</button>
     <span style="width:1px;height:20px;background:var(--border);margin:0 2px;"></span>
-    <button class="dir-btn active" id="dirAsc">↑</button>
-    <button class="dir-btn" id="dirDesc">↓</button>
+    <button class="dir-btn active" type="button" id="dirAsc" aria-label="Ordine crescente">↑</button>
+    <button class="dir-btn" type="button" id="dirDesc" aria-label="Ordine decrescente">↓</button>
   </div>
 
   <div id="listView">
     {% if all_lines %}
+    {% if study_groups %}
+    <div class="opening-study-groups" id="lineList" data-grouped="true">
+      {% for group in study_groups %}{% if not group.extra %}{% include 'repertoire/includes/opening_study_group.html' %}{% endif %}{% endfor %}
+      {% if linked_study_roots %}<nav class="opening-linked-studies" aria-label="Raccolte collegate"><span>Raccolte collegate</span>{% for collection in linked_study_roots %}<a href="{{ collection.url }}">{{ collection.name }}{% if collection.count %}<small>{{ collection.count }} linee</small>{% endif %}</a>{% endfor %}</nav>{% endif %}
+      {% for group in study_groups %}{% if group.extra %}{% include 'repertoire/includes/opening_study_group.html' %}{% endif %}{% endfor %}
+    </div>
+    {% else %}
     <div class="linee-list" id="lineList">
       {% for line in all_lines %}
       <a class="linea-card"
@@ -160,6 +169,7 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
       </a>
       {% endfor %}
     </div>
+    {% endif %}
     {% else %}
     <div class="empty-state">Nessuna linea registrata per questa apertura.</div>
     {% endif %}
@@ -212,7 +222,7 @@ function loadD3() {
 
 // ── Sort (list view) ───────────────────────────────────────────────────────
 const lineList = document.getElementById('lineList');
-if (lineList) {
+if (lineList && lineList.dataset.grouped !== 'true') {
   let currentSort = 'numero', currentDir = 'asc';
 
   function applySort() {
@@ -363,4 +373,5 @@ function initGraph() {
   svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(20, 20).scale(scale));
 }
 </script>
+{% if study_groups %}<script src="{% static 'repertoire/js/opening-groups.js' %}?v=20261208-italian" defer></script>{% endif %}
 {% endblock %}

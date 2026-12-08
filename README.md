@@ -587,3 +587,47 @@ visibile il numero reale della linea.
 
 Prima dell'importazione è stato verificato un backup SQL Server con CHECKSUM:
 `D:\Sqlserver\MSSQL17.MSSQLSERVER\MSSQL\Backup\ChessRepertoire-before-queens-gambit-20261207.bak`.
+
+## Percorso dell’Italiana
+
+La raccolta che parte da `1. e4 e5 2. Nf3 Nc6 3. Bc4` ha un percorso dedicato:
+Giuoco Piano con c3–d4, Due Cavalli con d4, Evans come alternativa aggressiva,
+e risposte secondarie. Pianissimo e deviazioni prima dell’Italiana sono extra
+richiudibili. Le raccolte Fried Liver e Rousseau già presenti sono collegate,
+senza duplicarne le linee.
+
+L’ordine segue l’albero delle mosse: basi brevi prima delle continuazioni,
+rami con prefisso comune contigui. Anche precedente/prossima linea seguono il
+percorso; quello principale termina prima degli extra. Gli ordinamenti per
+numero, lunghezza e completamenti operano all’interno di ciascun gruppo.
+I numeri salvati e i vecchi URL restano validi. PGN identici appaiono una volta;
+i relativi progressi sono aggregati nella vista, conservando tutti i record.
+
+Il pacchetto `repertoire/data/italian-repertoire.json` contiene 49 nuove linee
+con titoli, piani e riferimenti: 11 Piano, 11 Due Cavalli, 14 Evans, 8 risposte
+secondarie e soltanto 5 Pianissimo. Il riferimento per nomenclatura e posizioni
+è il dataset ufficiale Lichess `chess-openings`, CC0, fissato al commit indicato
+nel JSON. Le estensioni e le note didattiche sono distinte dalle sequenze della
+fonte; legalità, duplicati e coerenza delle scelte principali sono verificati.
+
+```powershell
+.venv\Scripts\python.exe manage.py seed_italian --dry-run
+.venv\Scripts\python.exe manage.py seed_italian
+```
+
+L’importazione è idempotente e aggiunge soltanto le linee mancanti, senza
+riscrivere contenuti, numeri o progressi esistenti. `--root-id` consente di
+selezionare esplicitamente una raccolta già presente.
+
+## Percorso della Caro-Kann
+
+La raccolta per il Nero che parte da `1.e4 c6` usa lo stesso ordinamento per
+mosse comuni dell’Italiana: posizione iniziale, Avanzata con …c5, Nc3/Nd2 con
+…Nf6, Cambio, Panov, Due Cavalli, Fantasy e 2.Bc4. L’Avanzata con …Bf5 resta
+un’alternativa separata, inizialmente chiusa. Precedente/prossima linea seguono
+il percorso e le basi precedono le loro continuazioni.
+
+Le 122 linee già presenti sono conservate integralmente. Titoli generici e
+segnaposto ricevono un nome leggibile nella vista; PGN, numeri, collegamenti,
+note e progressi salvati rimangono invariati. La raccolta bianca Anti Caro Kann
+mantiene il proprio percorso indipendente. Non serve un’importazione.

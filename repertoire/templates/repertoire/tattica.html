@@ -100,7 +100,7 @@
 <div class="tt-page">{% for message in messages %}<div class="tt-panel" role="status" style="margin-bottom:16px">{{ message }}</div>{% endfor %}
   <section class="tt-hero">
     <h1>Puzzle</h1>
-    <p>Puzzle dai cataloghi Lichess e Chess.com. I temi sono disponibili dove forniti dalla fonte. Risolvi, poi indovina il tema per imparare a <strong>riconoscerlo</strong>. I puzzle sbagliati tornano in ripasso dopo 1, 3, 7 e 21 giorni.</p>
+    <p>Allena la tattica con i puzzle del tuo archivio. I temi sono disponibili dove forniti dalla fonte. Risolvi, poi indovina il tema per imparare a <strong>riconoscerlo</strong>. I puzzle sbagliati tornano in ripasso dopo 1, 3, 7 e 21 giorni.</p>
 
     <div class="tt-overview">
       <div class="tt-activity"><div class="tt-activity-head"><div><h2>Il tuo ritmo di allenamento</h2><p>Ultimi 30 giorni · numero di esercizi</p></div><a href="{% url 'tactics_sessions' %}">Le tue sessioni →</a></div><div class="tt-volume"><strong>{{ activity_chart.total }}</strong><span>esercizi svolti</span><span class="tt-correct">{{ activity_chart.correct }} corretti</span><span class="tt-review">{{ activity_chart.errors }} da rivedere</span></div><svg id="tacticsActivity" viewBox="0 0 780 218" role="img" aria-label="Numero di esercizi svolti al giorno negli ultimi trenta giorni: totale, corretti e da rivedere"></svg><div class="tt-chart-legend"><span>⋯ Totale</span><span class="tt-correct">● Corretti</span><span class="tt-review">● Da rivedere</span></div></div>
@@ -113,7 +113,7 @@
       <div class="tt-stat"><div class="num">{{ puzzle_nuovi }}</div><div class="lbl">Puzzle nuovi (su {{ puzzle_total }})</div></div>
     </div>
 
-    <div class="tt-cta"><a class="tt-btn" href="{% url 'puzzle_reports' %}">⚑ Puzzle segnalati</a><a class="tt-btn" href="{% url 'tactics_history' %}">Storico tentativi</a><a class="tt-btn" href="{% url 'tactics_import' %}">Aggiungi catalogo Chess.com</a><a class="tt-btn" href="{% url 'mates_list' %}">Raccolta completa dei matti</a>
+    <div class="tt-cta"><a class="tt-btn" href="{% url 'puzzle_reports' %}">⚑ Puzzle segnalati</a><a class="tt-btn" href="{% url 'tactics_history' %}">Storico tentativi</a><a class="tt-btn" href="{% url 'tactics_import' %}">Aggiungi catalogo</a><a class="tt-btn" href="{% url 'mates_list' %}">Raccolta completa dei matti</a>
 
       <a class="tt-btn {% if not puzzle_total %}disabled{% endif %}" href="{% url 'tattica_allena' %}?mode=deboli">
         <svg class="ui-icon" aria-hidden="true"><use href="#icon-target"></use></svg><span>Punti deboli</span>
@@ -124,7 +124,7 @@
     </div>
   </section>
 
-  <details class="tt-panel tt-session"{% if session_form.errors %} open{% endif %}><summary>La tua prossima sessione <span>Personalizza l’allenamento</span></summary><p class="tt-muted">{{ chesscom_count }} puzzle Chess.com disponibili · rating interno {{ chesscom_rating }}. Impostazioni conservate per la prossima volta. La sessione termina al numero scelto o al tempo massimo; il puzzle in corso si può completare.</p><form method="post" action="{% url 'tactics_start' %}">{% csrf_token %}{{ session_form.non_field_errors }}<div class="tt-session-grid">{% for field in session_form %}<div>{{ field.label_tag }} {{ field }}{{ field.errors }}</div>{% endfor %}</div><p class="tt-muted">I pesi regolano la probabilità delle categorie disponibili. I filtri restano sempre attivi. Il tema non viene mostrato prima della soluzione. “Solo mai affrontati” non ripropone posizioni già tentate; in caso di esaurimento puoi ampliare i filtri.</p><button class="tt-btn primary" type="submit">Avvia sessione personalizzata</button></form></details>
+  <details class="tt-panel tt-session"{% if session_form.errors %} open{% endif %}><summary>La tua prossima sessione <span>Personalizza l’allenamento</span></summary><p class="tt-muted">{{ puzzle_total }} puzzle disponibili. Impostazioni conservate per la prossima volta. La sessione termina al numero scelto o al tempo massimo; il puzzle in corso si può completare.</p><form method="post" action="{% url 'tactics_start' %}">{% csrf_token %}{{ session_form.non_field_errors }}<div class="tt-session-grid">{% for field in session_form %}<div>{{ field.label_tag }} {{ field }}{{ field.errors }}</div>{% endfor %}</div><p class="tt-muted">I pesi regolano la probabilità delle categorie disponibili. I filtri restano sempre attivi. Il tema non viene mostrato prima della soluzione. “Solo mai affrontati” non ripropone posizioni già tentate; in caso di esaurimento puoi ampliare i filtri.</p><button class="tt-btn primary" type="submit">Avvia sessione personalizzata</button></form></details>
 
   <section class="tt-panel">
     {% if not puzzle_total %}
