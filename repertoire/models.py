@@ -422,3 +422,15 @@ class MateExampleCompletion(models.Model):
 
     def __str__(self):
         return f'{self.lesson_key} — {self.example_hash[:12]}'
+
+
+class ThinkingTip(models.Model):
+    text = models.CharField(max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at', '-pk']
+
+    def __str__(self):
+        return self.text[:80]

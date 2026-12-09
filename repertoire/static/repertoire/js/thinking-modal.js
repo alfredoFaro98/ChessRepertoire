@@ -5,15 +5,16 @@
   if(!trigger || !dialog) return;
 
   const openers=Array.from(document.querySelectorAll('[data-thinking-open]'));
-  const checks=Array.from(dialog.querySelectorAll('[data-thinking-check]'));
+  const checks=()=>Array.from(dialog.querySelectorAll('[data-thinking-check]'));
   const status=document.getElementById('thinkingStatus');
   let openedBy=trigger;
 
   function updateCount() {
-    status.textContent=checks.filter(check=>check.checked).length+'/'+checks.length;
+    const items=checks();
+    status.textContent=items.filter(check=>check.checked).length+'/'+items.length;
   }
   function reset() {
-    checks.forEach(check=>{check.checked=false;});
+    checks().forEach(check=>{check.checked=false;});
     updateCount();
   }
   function open(opener) {
@@ -22,11 +23,13 @@
     dialog.showModal();
     document.documentElement.classList.add('thinking-modal-open');
     openers.forEach(button=>button.setAttribute('aria-expanded','true'));
+    if(window.ThinkingTips) window.ThinkingTips.refresh();
   }
   openers.forEach(button=>button.addEventListener('click',()=>open(button)));
   document.getElementById('thinkingClose').addEventListener('click',()=>dialog.close());
   document.getElementById('thinkingReset').addEventListener('click',reset);
-  checks.forEach(check=>check.addEventListener('change',updateCount));
+  checks().forEach(check=>check.addEventListener('change',updateCount));
+  window.ThinkingChecklist={update:updateCount};
 
   dialog.addEventListener('close',()=>{
     document.documentElement.classList.remove('thinking-modal-open');

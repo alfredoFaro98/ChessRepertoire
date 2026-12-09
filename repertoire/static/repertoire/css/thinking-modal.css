@@ -14,7 +14,8 @@ body.suite-nav-open .thinking-fab { visibility:hidden; pointer-events:none; }
 .thinking-fab:focus-visible,
 .thinking-dialog button:focus-visible,
 .thinking-dialog summary:focus-visible,
-.thinking-dialog input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.thinking-dialog input:focus-visible,
+.thinking-dialog textarea:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .thinking-fab:focus-visible { outline-color:var(--text); }
 
 dialog.thinking-dialog {
@@ -38,6 +39,29 @@ dialog.thinking-dialog[open] { display:flex; flex-direction:column; }
 .thinking-dialog .thinking-close:hover { background:var(--surface-alt); color:var(--text); }
 .thinking-close svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
 .thinking-modal-body { padding:4px 20px 18px; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.thinking-tips { padding:12px 0 16px; border-bottom:1px solid var(--border); }
+.thinking-tips-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.thinking-tips-heading h3 { margin:0; font-size:14px; font-weight:700; }
+.thinking-dialog .thinking-tip-link { border:0; padding:5px 0; background:transparent; color:var(--accent); font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.thinking-dialog button:disabled { opacity:.5; cursor:default; }
+.thinking-tips [hidden] { display:none !important; }
+.thinking-tips-list { list-style:none; margin:0; padding:0; }
+.thinking-tip-row { padding:0 0 6px; }
+.thinking-tip-row + .thinking-tip-row { border-top:1px solid var(--border); }
+.thinking-tip-row .thinking-check { padding:12px 0 3px; }
+.thinking-tip-text { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.55; }
+.thinking-tip-actions { display:flex; gap:14px; margin:3px 0 0 30px; }
+.thinking-tip-actions .thinking-tip-link { color:var(--text-muted); font-size:11px; }
+.thinking-tip-actions .thinking-tip-link:hover { color:var(--accent); }
+.thinking-tips-status { margin:6px 0 0; color:var(--text-muted); font-size:12px; line-height:1.5; }
+.thinking-tips-status:empty { display:none; }
+.thinking-tips-status.is-error { color:var(--danger); }
+.thinking-tip-form { margin-top:12px; }
+.thinking-tip-form label { display:block; margin-bottom:6px; font-size:12px; font-weight:600; }
+.thinking-tip-form textarea { box-sizing:border-box; width:100%; min-height:84px; max-height:220px; resize:vertical; border:1px solid var(--border); border-radius:8px; padding:10px 12px; background:var(--input-bg); color:var(--text); font:inherit; font-size:13px; line-height:1.5; }
+.thinking-tip-form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:8px; }
+.thinking-dialog .thinking-tip-save { border:1px solid var(--accent); border-radius:7px; padding:7px 12px; background:var(--accent); color:var(--accent-foreground); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+#thinkingTipCount { margin-left:auto; color:var(--text-muted); font-size:11px; font-variant-numeric:tabular-nums; }
 .thinking-quick-list { margin:0; padding:0; list-style:none; counter-reset:thinking-check; }
 .thinking-quick-list > li { margin:0; padding:0; border-bottom:1px solid var(--border); }
 .thinking-dialog .thinking-check { display:flex; align-items:flex-start; gap:12px; margin:0; padding:14px 0; cursor:pointer; }

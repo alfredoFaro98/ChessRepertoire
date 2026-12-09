@@ -631,3 +631,14 @@ Le 122 linee già presenti sono conservate integralmente. Titoli generici e
 segnaposto ricevono un nome leggibile nella vista; PGN, numeri, collegamenti,
 note e progressi salvati rimangono invariati. La raccolta bianca Anti Caro Kann
 mantiene il proprio percorso indipendente. Non serve un’importazione.
+
+## Tips personali
+
+Il modale della lampadina include una lista compatta di tips personali, con
+aggiunta, modifica ed eliminazione. Anche i tips personali hanno una casella
+da spuntare: partecipano al contatore e al comando «Azzera spunte», come i
+controlli predefiniti. Le spunte restano durante la pagina, senza modificare
+i testi salvati. Ogni tip può contenere fino a 1000 caratteri.
+I testi sono salvati in SQL Server nel modello `ThinkingTip`, disponibili da
+tutte le pagine e inclusi nei backup del database. Un salvataggio fallito lascia
+la bozza nel campo per consentire di riprovare.

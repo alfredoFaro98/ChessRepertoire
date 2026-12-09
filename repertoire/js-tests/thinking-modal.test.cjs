@@ -21,8 +21,9 @@ function harness({absent=false}={}) {
   document={getElementById:id=>absent?null:ids.get(id),querySelectorAll:()=>[trigger,otherOpener],activeElement:trigger,
     documentElement:{classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}}};
   const pageListeners={};
-  vm.runInNewContext(source,{document,window:{addEventListener(type,fn){pageListeners[type]=fn;}}});
-  return {ids,checks,otherOpener,classes,dialog,trigger,document,pageListeners};
+  const window={addEventListener(type,fn){pageListeners[type]=fn;}};
+  vm.runInNewContext(source,{document,window});
+  return {ids,checks,otherOpener,classes,dialog,trigger,document,pageListeners,window};
 }
 
 test('the checklist stays closed until requested and tolerates pages without its markup',()=>{
@@ -83,4 +84,12 @@ test('dialog keys cannot reach board shortcuts, while native Escape remains unca
   h.dialog.close();
   assert.equal(h.classes.has('thinking-modal-open'),false);
   assert.equal(h.document.activeElement,h.trigger);
+});
+
+test('checks added after page load join the shared counter and reset',()=>{
+  const h=harness();
+  const personal=new h.trigger.constructor();personal.checked=true;h.checks.push(personal);
+  h.window.ThinkingChecklist.update();assert.equal(h.ids.get('thinkingStatus').textContent,'1/7');
+  h.ids.get('thinkingReset').fire('click');assert.equal(personal.checked,false);
+  assert.equal(h.ids.get('thinkingStatus').textContent,'0/7');
 });

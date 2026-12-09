@@ -4,8 +4,11 @@ from . import game_views
 from . import mate_views
 from . import puzzle_views
 from . import tactic_sessions
+from . import thinking_views
 
 urlpatterns = [
+    path('tips/', thinking_views.tips, name='thinking_tips'),
+    path('tips/<int:pk>/', thinking_views.tip_detail, name='thinking_tip'),
     path('tattica/api/sessione/', tactic_sessions.begin, name='tactics_session_begin'),
     path('tattica/api/sessione/fine/', tactic_sessions.finish, name='tactics_session_finish'),
     path('tattica/sessioni/', tactic_sessions.history, name='tactics_sessions'),

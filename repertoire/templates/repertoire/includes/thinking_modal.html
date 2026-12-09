@@ -7,6 +7,18 @@
     <button id="thinkingClose" class="thinking-close" type="button" aria-label="Chiudi" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="thinking-modal-body">
+    <section class="thinking-tips" id="thinkingTips" data-url="{% url 'thinking_tips' %}" aria-labelledby="thinkingTipsTitle">
+      <div class="thinking-tips-heading"><h3 id="thinkingTipsTitle">I tuoi tips</h3><button id="thinkingTipAdd" class="thinking-tip-link" type="button">+ Aggiungi tip</button></div>
+      <p id="thinkingTipsStatus" class="thinking-tips-status" role="status" aria-live="polite"></p>
+      <button id="thinkingTipsRetry" class="thinking-tip-link" type="button" hidden>Riprova</button>
+      <form id="thinkingTipForm" class="thinking-tip-form" hidden>
+        {% csrf_token %}
+        <label id="thinkingTipLabel" for="thinkingTipText">Nuovo tip</label>
+        <textarea id="thinkingTipText" name="text" rows="3" maxlength="1000" required placeholder="Un consiglio da ricordare quando giochi…"></textarea>
+        <div class="thinking-tip-form-actions"><button id="thinkingTipSave" class="thinking-tip-save" type="submit">Salva tip</button><button id="thinkingTipCancel" class="thinking-tip-link" type="button">Annulla</button><span id="thinkingTipCount">0/1000</span></div>
+      </form>
+      <ul id="thinkingTipsList" class="thinking-tips-list"></ul>
+    </section>
     <ol class="thinking-quick-list">
       {% for key,question,hint in quick_checks %}
       <li><label class="thinking-check"><input id="thinking-check-{{ key }}" type="checkbox" data-thinking-check><span><strong>{{ question }}</strong><small>{{ hint }}</small></span></label></li>
