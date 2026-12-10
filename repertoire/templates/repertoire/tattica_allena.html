@@ -9,7 +9,13 @@
   .ta-page { width: 100%; margin: 0 auto; padding: 12px 0 20px; min-height: calc(100dvh - 20px); display: flex; flex-direction: column; justify-content: center; container-type: inline-size; }
   .ta-layout { --tactics-side-width: 320px; --tactics-gap: 22px; display: grid; width: 100%; grid-template-columns: minmax(0, var(--tactics-board-size, 640px)) var(--tactics-side-width); justify-content: center; gap: var(--tactics-gap); align-items: start; }
   .ta-board-col { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
-  #boardWrap { width: 100%; max-width: 640px; }
+  #boardWrap { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; }
+  .ta-board-loading { position:absolute; inset:0; z-index:20; display:grid; place-content:center; justify-items:center; gap:12px; border-radius:var(--radius); background:color-mix(in srgb,var(--bg-card) 88%,transparent); color:var(--text); font-size:13px; }
+  .ta-board-loading[hidden] { display:none; }
+  .ta-board-spinner { width:42px; height:42px; border:4px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:ta-spin .8s linear infinite; }
+  #boardWrap[aria-busy="true"] #board { pointer-events:none; }
+  @keyframes ta-spin { to { transform:rotate(360deg); } }
+  @media(prefers-reduced-motion:reduce) { .ta-board-spinner { animation-duration:2s; } }
   #board { border-radius: var(--radius); overflow: hidden; box-shadow: var(--board-shadow); }
   .white-1e1d7 { background-color: #eeeed2; }
   .black-3c85d { background-color: #769656; }
@@ -28,7 +34,7 @@
 
   .ta-side { display: flex; flex-direction: column; justify-content: center; height: var(--tactics-board-height, var(--tactics-board-size, 640px)); width: 100%; min-width: 0; min-height: 0; }
   .ta-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-  .ta-console { width: 100%; min-width: 0; min-height: 0; max-height: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-gutter: stable; overflow-wrap: anywhere; }
+  .ta-console { width: 100%; height:100%; min-width: 0; min-height: 0; max-height: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-gutter: stable; overflow-wrap: anywhere; }
   .ta-console > .ta-card { background: transparent; border: 0; border-radius: 0; padding: 12px 14px; }
   .ta-console > [hidden] { display: none; }
   .ta-console > :is(.ta-quiz, .ta-themes, .ta-analysis) { border-top: 1px solid var(--border); }
@@ -120,17 +126,20 @@
   .ta-layout.empty-state .ta-board-col, .ta-layout.empty-state .ta-filters { display:none; }
   .ta-layout.empty-state .ta-side { height: auto; max-height: none; }
   .ta-layout.empty-state .ta-console { max-height: none; }
+  .ta-layout.empty-state .ta-console { height:auto; }
   .ta-empty { text-align: center; padding: 24px 12px; }
 
   @container (max-width: 760px) {
     .ta-layout { grid-template-columns: minmax(0, var(--tactics-board-size, 640px)); }
     .ta-side { height: auto; max-height: var(--tactics-board-height, 640px); }
     .ta-console { max-height: var(--tactics-board-height, 640px); }
+    .ta-console { height:auto; }
   }
   @media (max-width: 900px) {
     .ta-layout { grid-template-columns: minmax(0, var(--tactics-board-size, 640px)); }
     .ta-side { height: auto; max-height: var(--tactics-board-height, 640px); }
     .ta-console { max-height: var(--tactics-board-height, 640px); }
+    .ta-console { height:auto; }
     .ta-page { padding: 0 0 24px; min-height: 0; }
   }
 </style>
@@ -139,7 +148,7 @@
 <div class="ta-page">
   <div class="ta-layout">
     <div class="ta-board-col">
-      <div id="boardWrap"><div id="board"></div></div>
+      <div id="boardWrap" aria-busy="true"><div id="board"></div><div class="ta-board-loading" id="boardLoading" role="status" aria-live="polite"><span class="ta-board-spinner" aria-hidden="true"></span><span>Caricamento posizione…</span></div></div>
       <div class="ta-board-meta">
         <span id="puzzleMeta">Caricamento...</span>
         <span id="sessionMeta">Sessione: 0/0</span>
@@ -254,6 +263,7 @@
   let resultPromise = null, resultData = null;
   let savePayload = null, wrongPosition = null, analysisEngine = null, reviewShown = false;
   let boardInput = null;
+  let returningPiece = false;
   let lastMoveSquares = [];
   const seen = sessionStore.state.seen;
   const session = sessionStore.state;
@@ -262,6 +272,8 @@
   const board = Chessboard('board', {
     draggable: true,
     position: 'start',
+    moveSpeed: 140,
+    appearSpeed: 140,
     pieceTheme: p => PIECE_BASE + p + '.svg',
     onDragStart: (source, piece) => canMove() && piece[0] === puzzle.player_color,
     onDrop: (source, target) => {
@@ -271,7 +283,10 @@
     },
     onSnapEnd: () => { board.position(game.fen(), false); restoreBoardMarks(); },
     onSnapbackEnd: () => restoreBoardMarks(),
-    onMoveEnd: () => restoreBoardMarks(),
+    onMoveEnd: () => {
+      if (returningPiece) { returningPiece = false; busy = false; }
+      restoreBoardMarks();
+    },
   });
 
   function sizeBoard() {
@@ -320,11 +335,22 @@
   function clearSelection() { if(boardInput)boardInput.clear(); }
   function restoreBoardMarks() { markLastMove(lastMoveSquares); if(boardInput)boardInput.render(); }
   boardInput=new ChessBoardSelection({root:$('board'),document,game:()=>game,canMove,
-    playerColor:()=>puzzle.player_color,onMove:tryUserMove});
+    playerColor:()=>puzzle.player_color,onMove:(from,to)=>tryUserMove(from,to,undefined,true)});
 
   // ---------- Logica puzzle ----------
   function canMove() {
-    return puzzle && !puzzle.reported && !finished && !busy && game.turn() === puzzle.player_color;
+    return puzzle && $('boardLoading').hidden && !puzzle.reported && !finished && !busy && game.turn() === puzzle.player_color;
+  }
+  function setBoardLoading(active) {
+    $('boardLoading').hidden = !active;
+    $('boardWrap').setAttribute('aria-busy', String(active));
+    if (active) {
+      busy = true;
+      hintBtn.disabled = solutionBtn.disabled = nextBtn.disabled = true;
+      $('favoriteBtn').disabled = $('reportPuzzleBtn').disabled = true;
+      promptEl.textContent = 'Caricamento puzzle…';
+      $('puzzleMeta').textContent = 'Caricamento posizione…';
+    }
   }
   function uciObj(uci) {
     return { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length > 4 ? uci[4] : undefined };
@@ -347,17 +373,28 @@
     return m;
   }
 
-  function tryUserMove(from, to, promotion) {
+  function returnRejectedMove(from, to) {
+    busy = true;
+    returningPiece = true;
+    // Show the attempted destination, then let the board animate back to the unchanged game.
+    board.move(from + '-' + to, false);
+    board.position(game.fen(), true);
+  }
+
+  function tryUserMove(from, to, promotion, animateReturn = false) {
     if (!canMove()) return false;
     const pawn = game.get(from);
     if (pawn && pawn.type === 'p' && ['1', '8'].includes(to[1]) && !promotion) {
-      ChessPromotion.choose().then(choice => { if (choice) tryUserMove(from, to, choice); });
+      ChessPromotion.choose().then(choice => { if (choice) tryUserMove(from, to, choice, animateReturn); });
       return false;
     }
     const expected = puzzle.moves[idx];
     const fenBefore = game.fen();
     const mv = game.move({ from: from, to: to, promotion: promotion || 'q' });
-    if (!mv) return false;
+    if (!mv) {
+      if (animateReturn) returnRejectedMove(from, to);
+      return false;
+    }
 
     const uci = mv.from + mv.to + (mv.promotion || '');
     if (uci === expected || game.in_checkmate()) {
@@ -383,7 +420,7 @@
     // mossa sbagliata
     if (!wrongPosition) wrongPosition = game.fen();
     game.undo();
-    setTimeout(() => board.position(game.fen(), false), 0);
+    if (animateReturn) returnRejectedMove(from, to);
     flashWrong(to);
     if (!failed) {
       failed = true;
@@ -602,6 +639,7 @@
   }
 
   function resetUi() {
+    returningPiece = false;
     failed = false; finished = false; hintUsed = false; busy = false;
     idx = 0; resultPromise = null; resultData = null;
     savePayload = null; wrongPosition = null; reviewShown = false;
@@ -649,7 +687,8 @@
     turnDot.className = 'ta-dot ' + p.player_color;
     promptEl.textContent = `Tocca al ${COLOR_NAME[p.player_color]}`;
     const label = { nuovi: 'Nuovo', errori: 'Errore da recuperare', consolidamento: 'Consolidamento', preferiti: 'Preferito', ripasso: 'Ripasso', deboli: 'Punto debole', singolo: 'Puzzle', misto: 'Nuovo' }[p.mode] || 'Puzzle';
-    $('puzzleMeta').textContent = `${label} · ${p.source_label} · #${p.lichess_id}`;
+    $('puzzleMeta').textContent = `${label} · #${p.lichess_id}`;
+    setBoardLoading(false);
     busy = true;
     setTimeout(() => {
       if(puzzle !== p)return;
@@ -663,6 +702,7 @@
   }
 
   function showEmpty(msg) {
+    setBoardLoading(false);
     document.querySelector('.ta-layout').classList.add('empty-state');
     puzzle = null;
     resetUi();
@@ -681,6 +721,7 @@
     if (loading || ((finished || (puzzle && puzzle.reported)) && nextBtn.disabled)) return;
     if(puzzle && puzzle.reported){ sessionStore.state.current=null; sessionStore.save(); }
     loading = true;
+    setBoardLoading(true);
     if (sessionStore.ended()) {
       try{await closeTrainingSession();}catch(error){showEmpty(error.message);loading=false;return;}
       showEmpty(`Sessione conclusa: ${session.solved} risolti senza aiuti su ${session.done} completati. Tutti i tentativi salvati sono nello storico.`);
@@ -810,7 +851,7 @@
     if(session.pending){
       savePayload=session.pending;
       const result=await sendResult(false);
-      if(!result){promptEl.textContent='Salvataggio da completare';setFeedback('C’è un tentativo in attesa. Premi Riprova il salvataggio prima di proseguire.','bad');$('retrySaveBtn').hidden=false;return;}
+      if(!result){setBoardLoading(false);promptEl.textContent='Salvataggio da completare';setFeedback('C’è un tentativo in attesa. Premi Riprova il salvataggio prima di proseguire.','bad');$('retrySaveBtn').hidden=false;return;}
       sessionStore.complete({id:savePayload.puzzle_id},savePayload.success&&!savePayload.hint_used&&!savePayload.solution_shown);
     }
     if(session.current && !sessionStore.ended() && session.current.session_id===session.serverID)startPuzzle(session.current);

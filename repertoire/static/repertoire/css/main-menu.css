@@ -1,6 +1,12 @@
 .menu-page { max-width:1180px; }
 .menu-heading { margin:5px 0 28px; }
 .menu-heading .games-muted { margin:12px 0 0; }
+.menu-reorder-help, .menu-reorder-status { color:var(--text-muted); font-size:12px; margin:0 0 16px; }
+.menu-reorder-status { margin-top:16px; min-height:18px; }
+.main-menu-card { cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:pan-y; }
+.main-menu-card.is-dragging { opacity:.3; border:2px dashed var(--accent); transform:none; }
+.main-menu-card.menu-drag-preview { position:fixed; z-index:2000; margin:0; pointer-events:none; opacity:.95; transform:rotate(2deg); box-shadow:0 12px 32px #0005; cursor:grabbing; }
+body.menu-reordering, body.menu-reordering * { cursor:grabbing !important; }
 .main-menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
 .main-menu-card { --menu-tint:var(--accent); display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:10px; background:var(--bg-card); color:var(--text); text-decoration:none; transition:border-color .18s,transform .18s,box-shadow .18s; }
 .main-menu-card:hover { border-color:var(--menu-tint); transform:translateY(-3px); box-shadow:0 6px 18px #10251b12; }

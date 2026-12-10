@@ -2,12 +2,15 @@
 {% block title %}Menu principale — ChessTrainer{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=20261208-manrope">
-<link rel="stylesheet" href="{% static 'repertoire/css/main-menu.css' %}?v=20261208-manrope">
+<link rel="stylesheet" href="{% static 'repertoire/css/main-menu.css' %}?v=20261210-sort">
 {% include 'repertoire/includes/menu_illustrations.html' %}
 <div class="games-page menu-page">
   <header class="menu-heading"><div class="games-eyebrow">ChessTrainer</div><h1>Menu principale</h1></header>
-  <nav class="main-menu-grid" aria-label="Tutte le funzionalità">
+  <p class="menu-reorder-help" id="menuReorderHelp">Trascina le card per cambiarne l’ordine. Da tastiera: Alt + frecce.</p>
+  <nav class="main-menu-grid" aria-label="Tutte le funzionalità" aria-describedby="menuReorderHelp">
     {% for item in menu_items %}<a class="main-menu-card" data-function="{{ item.key }}" href="{{ item.url }}"><div class="menu-art" aria-hidden="true"><svg viewBox="0 0 240 140" focusable="false"><use href="#menu-art-{{ item.key }}"></use></svg></div><div class="menu-card-body"><h2>{{ item.title }}</h2><p>{{ item.description }}</p></div></a>{% endfor %}
   </nav>
+  <p class="menu-reorder-status" role="status" aria-live="polite"></p>
 </div>
+<script src="{% static 'repertoire/js/main-menu.js' %}?v=20261210-sort"></script>
 {% endblock %}
