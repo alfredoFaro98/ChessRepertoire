@@ -1,0 +1,506 @@
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "01. 5...O-O: il piano completo"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "01. 5...O-O: il piano completo"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 { La Pirc: il Nero fianchetta e aspetta per attaccare il tuo centro dopo. } 4. Be3 { Il 150 Attack: Be3 e Qd2 per cambiare l'alfiere g7 con Bh6. } 4... Bg7 5. Qd2 O-O { Il Nero ha arroccato corto: qual è il tuo piano? } 6. Bh6 { Cambia l'alfiere g7, il miglior difensore del re nero. } 6... c6 7. Bxg7 Kxg7 8. f3 { Proteggi e4 e prepara g4 e h4. } 8... b5 9. h4 { Apri la colonna h: h5 e attacco sul re. } 9... h5 10. Nh3 { Il cavallo va in f4 o g5 per spingere contro h5. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "02. 5...c6: 6.Bh6"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "02. 5...c6: 6.Bh6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. Bh6 { Cambia subito l'alfiere g7 prima che il Nero arrocchi. } 6... Bxh6 7. Qxh6 Qa5 8. Bd3 { Il re nero resta in centro: tu arrocchi e prepari e5. } 8... b5 9. Nf3 b4 10. Ne2 { Il cavallo va in g3 o f4: poi arrocchi e prepari e5 contro il re nero rimasto in centro. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "03. 5...Ng4: il cavallo attacca l'alfiere"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "03. 5...Ng4: il cavallo attacca l'alfiere"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 Ng4 { Il cavallo attacca l'alfiere e3: dove lo metti? } 6. Bg5 { Resta sulla diagonale e attacca e7. } 6... h6 7. Bh4 g5 8. Bg3 { Il Nero ha indebolito il suo arrocco con ...h6 e ...g5. } 8... c6 9. h4 $1 { Attacca subito i pedoni avanzati. } 9... Qa5 10. f3 Nf6 11. hxg5 Qxg5 12. Bf4 { L'alfiere caccia la donna e la colonna h è aperta. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "04. 5...a6"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "04. 5...a6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 a6 6. Bh6 { Lo stesso piano: via l'alfiere g7. } 6... Bxh6 7. Qxh6 c5 8. dxc5 $1 { Il Nero ha perso tempo con ...a6: apri il centro mentre il suo re è ancora lì. } 8... Qc7 9. cxd6 Qxd6 10. Nf3 Nc6 11. h3 { Sviluppo migliore e re nero senza casa sicura. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "05. 5...Nbd7"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "05. 5...Nbd7"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 Nbd7 6. Bh6 O-O 7. h4 { Prepari h5 per aprire la colonna h. } 7... c5 8. Nf3 { Prima sviluppa: non spingere h5 se il cavallo f6 può prenderlo. } 8... Bxh6 9. Qxh6 Ng4 10. Qd2 h5 11. dxc5 Nxc5 12. Nd4 { Cavallo centrale e struttura nera indebolita. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "06. 5...O-O 6.Bh6 Bxh6"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "06. 5...O-O 6.Bh6 Bxh6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O 6. Bh6 Bxh6 7. Qxh6 c5 8. d5 { Chiudi il centro: così il Nero non può contrattaccare e il tuo attacco sul re resta. } 8... Nbd7 9. Nf3 Qb6 10. O-O-O { Re al sicuro sull'ala di donna; poi h4-h5 e Ng5. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "07. 4...c6 5.Qd2"]
+[Black "2. Pirc: 4...c6 e 4...a6"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "07. 4...c6 5.Qd2"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 c6 { Il Nero prepara ...b5 prima di decidere. } 5. Qd2 b5 6. Bd3 { Sviluppo solido: tieni e4 e il centro. } 6... Nbd7 7. Nf3 Bg7 8. Bh6 O-O 9. Bxg7 Kxg7 10. h4 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "08. 4...a6 5.Qd2"]
+[Black "2. Pirc: 4...c6 e 4...a6"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "08. 4...a6 5.Qd2"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 a6 5. Qd2 b5 6. f3 { Il pedone e4 è difeso per sempre: poi h4 e g4. } 6... Nbd7 7. h4 h5 8. Nh3 Bb7 9. Nf4 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "09. 4...Ng4"]
+[Black "2. Pirc: 4...c6 e 4...a6"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "09. 4...Ng4"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Ng4 5. Bg5 { Come nella linea con 5...Ng4: l'alfiere resta attivo. } 5... h6 6. Bh4 g5 7. Bg3 Bg7 8. Be2 { Cacci il cavallo con Bxg4 o h3: il Nero ha indebolito l'ala di re. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "10. 3...e5 4.Nf3 Nbd7: Philidor"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "10. 3...e5 4.Nf3 Nbd7: Philidor"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 e5 { Il Nero difende il centro con ...e5: è la Philidor. } 4. Nf3 Nbd7 5. Bc4 { L'alfiere punta f7, il punto debole del Nero. } 5... Be7 6. O-O O-O 7. Re1 c6 8. a4 { Togli spazio al Nero sull'ala di donna. } 8... exd4 9. Nxd4 { Centro aperto e pezzi più attivi. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "11. 3...e5 4.Nf3 exd4"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "11. 3...e5 4.Nf3 exd4"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 e5 4. Nf3 exd4 5. Nxd4 { Cavallo al centro: hai più spazio. } 5... Be7 6. Be2 O-O 7. O-O Re8 8. f3 { e4 è solido: poi Be3 e Qd2. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "12. 3...e5 4.Nf3 Nc6"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "12. 3...e5 4.Nf3 Nc6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 e5 4. Nf3 Nc6 5. d5 { Il pedone caccia il cavallo e guadagna spazio. } 5... Ne7 6. h3 g6 7. Be3 Bg7 8. Qd2 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "13. 3...c6: Pirc ceca"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "13. 3...c6: Pirc ceca"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 c6 { Il Nero prepara ...Qa5 e ...e5. } 4. Be3 { Stesso schema del 150 Attack. } 4... e5 5. Nf3 Nbd7 6. Qd2 Be7 7. O-O-O { Arrocchi lungo: attacco sull'ala di re con h3 e g4. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "14. 3...c6 4.Be3 Qa5"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "14. 3...c6 4.Be3 Qa5"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 c6 4. Be3 Qa5 { La donna inchioda il cavallo c3: lo difendi? } 5. Qd2 e5 6. f3 Nbd7 7. Nge2 Be7 8. g4 { Attacco con i pedoni sull'ala di re. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "15. 3...Nbd7"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "15. 3...Nbd7"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 Nbd7 4. Nf3 e5 5. Bc4 { Come nella Philidor: alfiere su f7. } 5... Be7 6. O-O O-O 7. Re1 c6 8. a4 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "16. 3...e6"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "16. 3...e6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 e6 { Mossa passiva. } 4. f4 { Prendi spazio con tutti i pedoni centrali. } 4... Be7 5. Nf3 O-O 6. Bd3 c5 7. dxc5 dxc5 8. e5 { Il cavallo f6 deve lasciare il re: ora puoi attaccare con Qe2 e h4. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "17. 1...g6 2.d4 Bg7 3.Nc3 d6: trasposizione"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "17. 1...g6 2.d4 Bg7 3.Nc3 d6: trasposizione"]
+
+1. e4 g6 { La Moderna: il Nero rinvia ...Nf6. } 2. d4 Bg7 3. Nc3 d6 4. Be3 { Lo stesso piano contro la Moderna. } 4... Nf6 5. Qd2 { Siamo nella Pirc con 5.Qd2. } 5... O-O 6. Bh6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "18. Moderna: 4...a6"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "18. Moderna: 4...a6"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 a6 5. Qd2 b5 6. f3 { e4 resta solido. } 6... Nd7 7. h4 h5 8. Nh3 Bb7 9. Nf4 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "19. Moderna: 4...c6"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "19. Moderna: 4...c6"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 c6 5. Qd2 b5 6. f3 Nd7 7. h4 h5 8. Nh3 { Il cavallo va in f4 e g5: pressione su h5. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "20. Moderna: 3...c6"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "20. Moderna: 3...c6"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 c6 4. Be3 d6 5. Qd2 { Ancora lo stesso schema. } 5... b5 6. f3 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "21. Moderna: 3...d5?!"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "21. Moderna: 3...d5?!"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d5 4. exd5 { Il Nero perde il centro. } 4... Nf6 5. Bc4 O-O 6. Nge2 Nbd7 7. O-O Nb6 8. Bb3 { Tieni il pedone d5. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "22. Pirc 2...g6: trasposizione"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "22. Pirc 2...g6: trasposizione"]
+
+1. e4 d6 2. d4 g6 3. Nc3 Bg7 4. Be3 Nf6 5. Qd2 { La solita posizione del 150 Attack. } 5... c6 6. Bh6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "23. 2...Nf6 3.Nc3 g6 ordine standard e 1...d6 2.d4 e5"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "23. 2...Nf6 3.Nc3 g6 ordine standard e 1...d6 2.d4 e5"]
+
+1. e4 d6 2. d4 e5 { Il Nero non gioca ...Nf6. } 3. dxe5 dxe5 4. Qxd8+ Kxd8 { Il re nero perde l'arrocco. } 5. Bc4 Be6 6. Bxe6 fxe6 7. Nf3 { Finale comodo: il pedone e5 è un bersaglio. } *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "24. 5...O-O 6.Bh6 e5"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "24. 5...O-O 6.Bh6 e5"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O 6. Bh6 e5 { Il Nero contrattacca subito al centro con ...e5: sviluppa e tieni la tensione, il cambio in h6 resta la tua idea. } 7. Bxg7 Kxg7 8. f3 h5 9. O-O-O Nc6 10. Nge2 Qe7 11. g3 Bd7 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "25. 5...O-O 6.Bh6 Nc6"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "25. 5...O-O 6.Bh6 Nc6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O 6. Bh6 Nc6 { Il cavallo va in c6 per colpire d4: tieni il centro e cambia l'alfiere g7. } 7. Bxg7 Kxg7 8. d5 Nb8 9. O-O-O c6 10. f3 b5 11. dxc6 b4 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "26. 5...O-O 6.Bh6 c5"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "26. 5...O-O 6.Bh6 c5"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O 6. Bh6 c5 { Il Nero apre la colonna c: decidi tra chiudere con d5 e tenere il centro. } 7. d5 Nbd7 8. Bxg7 Kxg7 9. Be2 Qa5 10. f3 Rb8 11. a4 a6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "27. 5...e5"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "27. 5...e5"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 e5 { Il Nero sfida il centro prima di arroccare: guarda se conviene cambiare in e5. } 6. dxe5 dxe5 7. Qxd8+ Kxd8 8. Nf3 Nbd7 9. Bc4 Ke7 10. a4 c6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "28. 5...Nc6"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "28. 5...Nc6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 Nc6 { Il cavallo blocca il pedone c: il Nero punta a ...e5. Come prendi spazio? } 6. h3 O-O 7. d5 Ne5 8. Bh6 Bxh6 9. Qxh6 c6 10. O-O-O Qb6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "29. 5...c5"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "29. 5...c5"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c5 { Il Nero attacca subito d4 con il pedone c. } 6. dxc5 Ng4 7. Rd1 Nxe3 8. Qxe3 O-O 9. cxd6 Be6 10. Nge2 exd6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "30. 5...h6"]
+[Black "1. Pirc 3...g6 4.Be3 Bg7 5.Qd2"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "30. 5...h6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 h6 { Con ...h6 il Nero toglie la casa h6 al tuo alfiere: serve un altro piano. } 6. h3 a6 7. Nf3 e6 8. Bd3 Nc6 9. Ne2 e5 10. d5 Ne7 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "31. 4...c5"]
+[Black "2. Pirc: 4...c6 e 4...a6"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "31. 4...c5"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 c5 { Il Nero colpisce d4 prima di sviluppare l'alfiere. } 5. dxc5 Bg7 6. cxd6 O-O 7. f3 exd6 8. Qd2 Qa5 9. Nb5 Qxd2+ *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "32. Philidor 5...h6"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "32. Philidor 5...h6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 e5 4. Nf3 Nbd7 5. Bc4 h6 { Il Nero toglie la casa g5 ai tuoi pezzi. } 6. Qe2 a6 7. Bb3 exd4 8. Nxd4 Nc5 9. Bf4 Be7 10. O-O-O O-O *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "33. Philidor 5...c6"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "33. Philidor 5...c6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 e5 4. Nf3 Nbd7 5. Bc4 c6 { Il Nero prepara ...b5 o ...Qc7: occhio al punto f7. } 6. dxe5 Nxe5 7. Nxe5 dxe5 8. Bxf7+ Ke7 9. Qxd8+ Kxd8 10. Be3 Bb4 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "34. 3...c5"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "34. 3...c5"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 c5 { Il Nero attacca d4 con il pedone c, come in una Siciliana. } 4. dxc5 e6 5. cxd6 Bxd6 6. f4 e5 7. fxe5 Bxe5 8. Qxd8+ Kxd8 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "35. 3...Nc6"]
+[Black "3. Philidor e altre terze mosse"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "35. 3...Nc6"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 Nc6 { Il cavallo davanti al pedone c: il Nero punta a ...e5. } 4. d5 Nb8 5. Be3 g6 6. h3 c6 7. Qd2 Qa5 8. Nf3 Bg7 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "36. Moderna 3...a6"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "36. Moderna 3...a6"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 a6 { Il Nero prepara ...b5 senza ...d6. } 4. h4 h5 5. Bg5 d6 6. Bc4 b5 7. Bb3 Bb7 8. Nf3 Nd7 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "37"]
+[White "37. Moderna 4...Nd7"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "37. Moderna 4...Nd7"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 Nd7 { Il Nero sviluppa il cavallo in d7 per sostenere ...e5 o ...c5. } 5. Nf3 e6 6. a4 a6 7. a5 Ngf6 8. Be2 b5 9. axb6 Nxb6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "38. Moderna 4...e5"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "38. Moderna 4...e5"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 e5 { Il Nero sfida il centro: prendere in e5 o chiudere con d5? } 5. dxe5 Bxe5 6. Qd2 Nc6 7. h4 h6 8. O-O-O Bg7 9. Nge2 a6 *
+
+[Event "Anti-Pirc 150 Attack - Repertorio del Bianco"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "39. 1...d6 2.d4 c6"]
+[Black "4. Moderna e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti-Pirc 150 Attack - Bianco"]
+[ChapterName "39. 1...d6 2.d4 c6"]
+
+1. e4 d6 2. d4 c6 3. Nc3 { Il Nero prepara ...Qa5 o ...e5 senza svelare l'ordine di mosse: tu sviluppi il cavallo e poi Be3 e Qd2. } 3... Nd7 4. f4 e5 5. dxe5 dxe5 6. Nf3 Qc7 7. Bc4 Bc5 8. Ng5 *

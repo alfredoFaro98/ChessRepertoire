@@ -687,6 +687,14 @@ le linee precedenti o azzerarne i progressi:
 .\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/alapin-repertorio-bianco.pgn --name "Alapin Sicilian"
 ```
 
+Il repertorio Anti-Pirc 150 Attack del Bianco è in
+`repertoire/data/anti-pirc-150-attack-bianco.pgn`: 39 linee legali e 72 commenti.
+Per aggiungerlo alla raccolta Anti Pirc, conservando eventuali progressi:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/anti-pirc-150-attack-bianco.pgn --name "Anti Pirc"
+```
+
 ## Alternative del repertorio e prosecuzione dell’allenamento
 
 Se una risposta diversa da quella attesa è prevista in un’altra linea della
