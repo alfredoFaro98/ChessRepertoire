@@ -4,17 +4,21 @@
   <div class="linee-list" data-study-lines>
     {% for line in group.lines %}
     {% with c=line.study_completamenti|default:line.completamenti %}
-    <a class="linea-card" href="{% url 'line_training' line.root.id line.numero %}"
+    <div class="linea-card" data-training-line="{{ line.pk }}"
        data-completamenti="{{ c }}" data-mosse="{{ line.count_moves }}" data-numero="{{ line.study_index|default:line.numero }}"
        data-original-index="{{ forloop.counter0 }}" style="--study-depth:{{ line.study_depth|default:0 }}">
+      <a class="linea-main" href="{% url 'line_training' line.root.id line.numero %}">
       <span class="linea-num" title="Linea {{ line.numero }}">{{ line.study_index|default:line.numero }}</span>
       <span class="linea-content">
         <span class="linea-title">{{ line.study_title|default:line.titolo|default:'Linea di apertura' }}</span>
         <span class="linea-pgn">{{ line.study_preview|default:line.pgn }}</span>
         {% if line.study_relation %}<span class="opening-study-relation">{{ line.study_relation }}</span>{% endif %}
+        <span class="linea-status" data-line-status></span>
       </span>
       <span class="completamenti-badge {% if c == 0 %}c-zero{% elif c < 7 %}c-low{% elif c < 15 %}c-mid{% else %}c-high{% endif %}" title="{{ c }} completamenti">{{ c }}</span>
-    </a>
+      </a>
+      {% include 'repertoire/includes/opening_line_play.html' %}
+    </div>
     {% endwith %}
     {% endfor %}
   </div>

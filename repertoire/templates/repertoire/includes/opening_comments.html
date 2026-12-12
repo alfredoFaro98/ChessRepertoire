@@ -1,0 +1,10 @@
+<section class="opening-comments" id="openingComments" aria-label="Commenti della posizione" hidden>
+  <div class="opening-comments-label" data-comment-label></div>
+  <p data-comment-text aria-live="polite"></p>
+  <div class="opening-comments-actions">
+    <button type="button" data-comment-prev hidden>← Commento precedente</button>
+    <button type="button" data-comment-next hidden>Commento successivo →</button>
+    <button type="button" data-comment-continue hidden>Continua →</button>
+  </div>
+</section>
+{{ opening_annotations|json_script:'opening-annotations' }}

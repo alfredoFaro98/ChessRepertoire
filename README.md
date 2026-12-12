@@ -642,3 +642,76 @@ i testi salvati. Ogni tip può contenere fino a 1000 caratteri.
 I testi sono salvati in SQL Server nel modello `ThinkingTip`, disponibili da
 tutte le pagine e inclusi nei backup del database. Un salvataggio fallito lascia
 la bozza nel campo per consentire di riprovare.
+
+## Commenti delle aperture e repertorio Anti d4
+
+L’importazione PGN conserva i commenti, i simboli di valutazione (`!`, `??`, ecc.)
+e i titoli `ChapterName`. I commenti rimangono associati alla posizione dopo
+la mossa che li precede. Nello studio, le mosse annotate sono contrassegnate
+e i pulsanti «Commento precedente/successivo» permettono di raggiungerle.
+
+In allenamento, dopo una propria mossa annotata la spiegazione resta leggibile
+sulla posizione corretta. «Continua» permette di vedere la risposta automatica;
+si può anche giocare direttamente la propria mossa successiva: il trainer
+verifica la mossa nella posizione prevista, esegue la risposta in attesa e poi
+la mossa corretta del giocatore. Una risposta fuori linea lascia la spiegazione
+e la posizione in attesa. I commenti dell’avversario sono visibili quando tocca al giocatore;
+quelli delle mosse future restano nascosti. I commenti finali restano leggibili
+e il completamento viene salvato normalmente. Le linee senza annotazioni
+mantengono il normale flusso di allenamento.
+
+Durante l’allenamento di aperture e finali, i tasti **← / →** permettono di
+rivedere le posizioni già giocate. La partita attiva, i contatori e i salvataggi
+restano al punto raggiunto; mentre si rivede una posizione non si possono
+giocare nuove mosse. Tornando all’ultima posizione, premendo **Fine** o
+«Riprendi allenamento» si torna al gioco. I commenti seguono la posizione
+visualizzata e un’eventuale spiegazione in pausa viene ripristinata al ritorno.
+
+Il PGN fornito dall’utente è conservato in
+`repertoire/data/rifiutato-repertorio-nero.pgn`: 41 capitoli, 64 commenti testuali
+e 8 simboli di valutazione, destinati all’allenamento del Nero. Include i percorsi
+alternativi Tartakower e Lasker. Per importarlo senza duplicare linee già presenti:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/rifiutato-repertorio-nero.pgn --name "Anti d4 · Gambetto di Donna Rifiutato" --black
+```
+
+Il comando accetta `--dry-run` per validare il file senza modificare il database.
+
+Il repertorio Alapin del Bianco è in `repertoire/data/alapin-repertorio-bianco.pgn`:
+44 linee legali e 93 commenti, con indizi sulle risposte del Nero e spiegazioni
+delle proprie mosse. Si aggiunge alla raccolta Alapin esistente senza sostituire
+le linee precedenti o azzerarne i progressi:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/alapin-repertorio-bianco.pgn --name "Alapin Sicilian"
+```
+
+## Alternative del repertorio e prosecuzione dell’allenamento
+
+Se una risposta diversa da quella attesa è prevista in un’altra linea della
+stessa apertura o dello stesso capitolo di finali, il trainer la indica come
+«alternativa del repertorio», citando numero e titolo della linea. Il confronto
+usa la posizione completa, compresi turno, diritti di arrocco ed en passant
+legalmente disponibile; riconosce le trasposizioni anche con ordini di mosse
+diversi. Una mossa semplicemente legale viene descritta come «Fuori dalla linea».
+La valutazione dell’allenamento resta riferita alla variante selezionata e il
+pezzo ritorna alla posizione da cui si riprova la risposta attesa.
+
+«Vai alla prossima» è disponibile anche prima di completare la linea. Alla fine
+di una sezione del percorso, se restano altre sezioni, compare «Prossima sezione».
+Il trainer distingue esplicitamente l’ultima linea della raccolta o del capitolo.
+
+Nella lista delle linee di un’apertura, **Play** avvia l’allenamento,
+**Riprendi** recupera posizione, colore allenato, commento in attesa, mosse
+giocate e contatori; **Ripeti** riavvia una linea completata. Il pulsante **↻**
+ricomincia la singola linea. In alto, **Riprendi** torna all’ultima linea in
+corso, **Prossima linea** propone la prima ancora da completare e **Nuovo giro**
+riparte dal percorso iniziale. Il conteggio del giro è distinto dai completamenti
+storici nel database, che restano conservati.
+
+Le riprese sono salvate automaticamente nel browser corrente (`localStorage`),
+anche uscendo dalla pagina; cancellare i dati del browser elimina questi punti
+di ripresa. Se il PGN cambia, il vecchio punto viene ignorato. Riprendere o
+ricaricare una linea completata non genera un altro evento di completamento;
+i tentativi in attesa di sincronizzazione restano nella coda di salvataggio.

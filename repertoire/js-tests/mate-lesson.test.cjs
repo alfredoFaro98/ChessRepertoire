@@ -13,7 +13,7 @@ function harness(options={}){
   $('mate-lesson-data').textContent=JSON.stringify({frames:[fen,chess.fen()],sans:['Qg7#'],moves:['e7g7'],practiceFen:fen,orientation:'white',
     completionUrl:'/matti/kingQueen/esempi/0/completato/',exampleHash:'fingerprint',lessonKey:'kingQueen',exampleNumber:1,completed:Boolean(options.completed)});
   const state={fen,orientation:'white'};
-  vm.runInNewContext(source,{Chess,document:{cookie:'csrftoken=test',getElementById:$,querySelectorAll:()=>[],querySelector:()=>null,createElement:()=>new Element()},
+  vm.runInNewContext(source,{Chess,ChessPromotion:require('../static/repertoire/js/promotion.js'),document:{cookie:'csrftoken=test',getElementById:$,querySelectorAll:()=>[],querySelector:()=>null,createElement:()=>new Element()},
     localStorage:{getItem:key=>storage.get(key) || null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},
     AbortController,setTimeout:()=>1,clearTimeout(){},fetch:async(url,settings)=>{
       requests.push({url,payload:JSON.parse(settings.body),headers:settings.headers});

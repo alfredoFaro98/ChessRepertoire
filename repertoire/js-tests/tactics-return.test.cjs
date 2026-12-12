@@ -9,7 +9,7 @@ function harness(fen) {
     board:{move:(...args)=>moves.push(args),position:(...args)=>positions.push(args)},
     canMove:()=>!context.busy,clearClass(){},markLastMove(){},restoreBoardMarks(){},flashWrong(){},setFeedback(){},
     sendResult:(...args)=>results.push(args),sanOf:()=> 'e4',setTimeout:(fn,delay)=>timers.push({fn,delay}),finishPuzzle(){},
-    ChessPromotion:{choose:async()=> 'q'}};
+    ChessPromotion:{...require('../static/repertoire/js/promotion.js'),choose:async()=> 'q'}};
   vm.createContext(context);vm.runInContext(source+'\nfunction completeReturn() '+moveEnd,context);
   return {context,game,moves,positions,results,timers};
 }

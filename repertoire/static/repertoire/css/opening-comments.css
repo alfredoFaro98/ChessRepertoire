@@ -1,0 +1,10 @@
+.opening-comments { margin:12px 0; padding:14px; border:1px solid var(--accent-border); border-radius:10px; background:var(--accent-soft); color:var(--text); overflow-wrap:anywhere; }
+.sidebar > .opening-comments { margin:12px; }
+.opening-comments[hidden], .opening-comments [hidden] { display:none !important; }
+.opening-comments-label { font-size:12px; font-weight:700; color:var(--accent); }
+.opening-comments [data-comment-text] { margin:8px 0 0; font-size:14px; line-height:1.55; white-space:pre-wrap; max-height:220px; overflow-y:auto; }
+.opening-comments-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.opening-comments-actions button { padding:7px 10px; border:1px solid var(--accent-border); border-radius:6px; background:var(--bg-card); color:var(--text); font:600 12px var(--font-family); cursor:pointer; }
+.opening-comments-actions button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.opening-comments-actions button:disabled { opacity:.45; cursor:default; }
+.move.has-comment::after { content:' ✎'; color:var(--accent); font-size:11px; }

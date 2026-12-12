@@ -57,9 +57,9 @@
   function tryMove(from,to,promotion) {
     if(!practice || finished) return false;
     clearSelection();
-    const pawn=game.get(from);
-    if(pawn && pawn.type==='p' && ['1','8'].includes(to[1]) && !promotion) {
-      ChessPromotion.choose().then(choice=>{if(choice && practice && !finished) tryMove(from,to,choice);});
+    if(!promotion && ChessPromotion.requiresPromotion(game,from,to)) {
+      const promotionFen=game.fen();
+      ChessPromotion.choose().then(choice=>{if(choice && practice && !finished && game.fen()===promotionFen) tryMove(from,to,choice);});
       return false;
     }
     const move=game.move({from,to,promotion:promotion || 'q'});

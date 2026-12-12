@@ -1,0 +1,4 @@
+<span class="linea-actions">
+  <a class="download-link" data-line-play data-url="{% url 'line_training' line.root_id line.numero %}" href="{% url 'line_training' line.root_id line.numero %}" aria-label="Allena {{ line.study_title|default:line.titolo|default:'linea' }}"><b aria-hidden="true">▶</b><span>Play</span></a>
+  <a class="download-link" href="{% url 'line_training' line.root_id line.numero %}?restart=1" title="Ricomincia questa linea" aria-label="Ricomincia {{ line.study_title|default:line.titolo|default:'linea' }}">↻</a>
+</span>

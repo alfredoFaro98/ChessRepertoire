@@ -82,6 +82,20 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
 }
 .linea-content { flex: 1; min-width: 0; }
 .linea-content .linea-pgn { display: block; }
+.linea-main { display:flex; align-items:center; gap:14px; flex:1; min-width:0; color:inherit; text-decoration:none; }
+.linea-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.linea-actions a { white-space:nowrap; }
+.linea-status { display:block; font-size:11px; color:var(--text-muted); margin-top:4px; }
+.opening-round { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:16px 0; }
+.opening-round button { cursor:pointer; font-family:inherit; }
+.opening-round [hidden] { display:none; }
+.opening-round-status { font-size:12px; color:var(--text-muted); }
+@media(max-width:600px) {
+  .linea-card { flex-wrap:wrap; gap:8px; }
+  .linea-main { flex-basis:100%; }
+  .linea-actions { margin-left:auto; }
+  .linea-actions .download-link { padding:5px 10px; }
+}
 .linea-title { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
 
 .completamenti-badge {
@@ -112,6 +126,13 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
   <p class="page-desc">{{ opening.descrizione }}</p>
   {% endif %}
 
+  {% if all_lines %}
+  <div class="opening-round" id="openingTraining" data-root="{{ opening.id }}">
+    <a class="download-link" id="openingResume" href="{% url 'line_training' all_lines.0.root_id all_lines.0.numero %}">▶ Inizia giro</a>
+    <button class="download-link" id="openingNewRound" type="button" title="Riparti dalla prima linea mantenendo lo storico dei progressi">↻ Nuovo giro</button>
+    <span class="opening-round-status" id="openingRoundStatus" role="status"></span>
+  </div>
+  {% endif %}
   <div class="toolbar">
     <div style="display:flex;align-items:center;gap:6px;">
       <button class="sort-btn active" id="btnLista">Lista</button>
@@ -147,26 +168,28 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
     {% else %}
     <div class="linee-list" id="lineList">
       {% for line in all_lines %}
-      <a class="linea-card"
-         href="{% url 'line_training' line.root.id line.numero %}"
+      <div class="linea-card" data-training-line="{{ line.pk }}"
          data-completamenti="{{ line.completamenti }}"
          data-mosse="{{ line.count_moves }}"
          data-numero="{{ line.numero }}"
          data-original-index="{{ forloop.counter0 }}">
 
+        <a class="linea-main" href="{% url 'line_training' line.root.id line.numero %}">
         <span class="linea-num">{{ line.numero }}</span>
 
         <span class="linea-content">
           {% if line.titolo %}<span class="linea-title">{{ line.titolo }}</span>{% endif %}
-          <span class="linea-pgn">{{ line.pgn }}</span>
+          <span class="linea-pgn">{{ line.display_pgn }}</span>
+          <span class="linea-status" data-line-status></span>
         </span>
 
         {% with c=line.completamenti %}
         <span class="completamenti-badge {% if c == 0 %}c-zero{% elif c < 7 %}c-low{% elif c < 15 %}c-mid{% else %}c-high{% endif %}"
               title="{{ c }} completamenti">{{ c }}</span>
         {% endwith %}
-
-      </a>
+        </a>
+        {% include 'repertoire/includes/opening_line_play.html' %}
+      </div>
       {% endfor %}
     </div>
     {% endif %}
@@ -373,5 +396,8 @@ function initGraph() {
   svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(20, 20).scale(scale));
 }
 </script>
+{{ training_lines|json_script:'opening-training-lines' }}
+<script src="{% static 'repertoire/js/opening-training-progress.js' %}?v=20261211"></script>
+<script src="{% static 'repertoire/js/opening-training-list.js' %}?v=20261211" defer></script>
 {% if study_groups %}<script src="{% static 'repertoire/js/opening-groups.js' %}?v=20261208-italian" defer></script>{% endif %}
 {% endblock %}

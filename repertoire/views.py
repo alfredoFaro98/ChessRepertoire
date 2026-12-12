@@ -1,4 +1,5 @@
 import json
+import hashlib
 import re
 
 import chess
@@ -29,11 +30,12 @@ from .models import (
 )
 from . import tactics
 from .opening_study import is_study_root, opening_study_plan, linked_italian_roots
+from .opening_annotations import extract_opening_records, opening_annotations
+from .training_alternatives import training_alternatives
 from .mate_catalog import MATE_KEYS, PATTERNS
 from .endgame_catalog import ENDGAME_KEYS, ENDGAME_THEMES, study_package
 from .validation import position_board, puzzle_line
 from .utils import (
-    extract_pgn_lines,
     is_due,
     normalize_pgn,
     pgn_preview,
@@ -184,9 +186,20 @@ def opening_detail(request, opening_id):
         .filter(_numbered_line_filter())
         .order_by("numero", "id")
     )
+    for line in all_lines:
+        try:
+            line.display_pgn = normalize_pgn(line.pgn)
+        except ValueError:
+            line.display_pgn = line.pgn
     plan = opening_study_plan(opening, all_lines)
     if plan:
         all_lines = plan.lines
+    training_lines = [{
+        'id': line.pk,
+        'signature': hashlib.sha256(line.pgn.encode('utf-8')).hexdigest(),
+        'url': reverse('line_training', args=[line.root_id, line.numero]),
+        'title': getattr(line, 'study_title', '') or line.titolo or f'Linea {line.numero}',
+    } for line in all_lines]
     tree_json = json.dumps(_build_move_tree(all_lines))
     completed = plan.completed if plan else sum(1 for line in all_lines if line.completamenti > 0)
     due_count = plan.due if plan else sum(1 for line in all_lines if is_due(line))
@@ -196,6 +209,7 @@ def opening_detail(request, opening_id):
         {
             "opening": opening,
             "all_lines": all_lines,
+            "training_lines": training_lines,
             "tree_json": tree_json,
             "completed_lines": completed,
             "due_lines": due_count,
@@ -276,6 +290,7 @@ def line_detail(request, root_id, line_num):
             "next_line": next_line,
             "total_lines": len(lines),
             "line_position": position + 1,
+            "opening_annotations": opening_annotations(line.pgn),
         },
     )
 
@@ -315,6 +330,11 @@ def line_training(request, root_id, numero):
     else:
         prev_line = OpeningLine.objects.filter(root_id=root_id, numero__lt=numero).order_by("-numero").first()
         next_line = OpeningLine.objects.filter(root_id=root_id, numero__gt=numero).order_by("numero").first()
+    training_next_line = next_line
+    if plan and training_next_line is None:
+        index = plan.position(line)
+        if index + 1 < len(plan.lines):
+            training_next_line = plan.lines[index + 1]
     return render(
         request,
         "repertoire/line_training.html",
@@ -323,6 +343,11 @@ def line_training(request, root_id, numero):
             "prev_line": prev_line,
             "next_line": next_line,
             "training_event_url": reverse("line_training_event", args=[root_id, numero]),
+            "training_signature": hashlib.sha256(line.pgn.encode('utf-8')).hexdigest(),
+            "training_next_line": training_next_line,
+            "next_section": next_line is None and training_next_line is not None,
+            "training_alternatives": training_alternatives(line),
+            "opening_annotations": opening_annotations(line.pgn),
         },
     )
 
@@ -359,14 +384,17 @@ def import_pgn(request):
     include_variations = request.POST.get("include_variations") == "on"
 
     try:
-        parsed_lines = extract_pgn_lines(pgn_text, include_variations=include_variations)
+        parsed_records = extract_opening_records(pgn_text, include_variations=include_variations)
+        parsed_lines = [record['pgn'] for record in parsed_records]
     except ValueError as exc:
         return render(request, "repertoire/import_pgn.html", {
             "openings": openings, "error": str(exc), "include_variations": include_variations,
         })
 
     if new_root_name:
-        root, _ = OpeningRoot.objects.get_or_create(nome=new_root_name)
+        root, _ = OpeningRoot.objects.get_or_create(nome=new_root_name, defaults={
+            'difesa': bool(parsed_records) and all(record['black'] for record in parsed_records),
+        })
     elif root_id:
         root = get_object_or_404(OpeningRoot, pk=root_id)
     else:
@@ -397,7 +425,8 @@ def import_pgn(request):
     inserted_lines = []
     duplicate_lines = []
 
-    for pgn in parsed_lines:
+    for record in parsed_records:
+        pgn = record['pgn']
         normalized = normalize_pgn(pgn) or pgn
         if normalized in existing_normalized:
             duplicate_lines.append(pgn)
@@ -406,8 +435,9 @@ def import_pgn(request):
         line = OpeningLine.objects.create(
             root=root,
             numero=next_number,
-            titolo=pgn_preview(pgn, 8),
-            pgn=normalized,
+            titolo=record['title'][:200] or pgn_preview(pgn, 8),
+            pgn=pgn,
+            flipped=root.difesa,
         )
         inserted_lines.append(line)
         existing_normalized[normalized] = line
@@ -661,6 +691,7 @@ def finale_line_training(request, capitolo_id, numero):
             "prev_line": prev_line,
             "next_line": next_line,
             "training_event_url": reverse("finale_line_training_event", args=[capitolo_id, numero]),
+            "training_alternatives": training_alternatives(line),
         },
     )
 

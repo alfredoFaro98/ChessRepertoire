@@ -1,0 +1,7 @@
+.board-stage:has(> .training-replay) { grid-template-rows:auto minmax(0,1fr) auto; }
+.training-replay { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 8px 0; color:var(--text-muted); font-size:12px; text-align:center; overflow-wrap:anywhere; }
+.training-replay.is-reviewing { color:var(--accent); }
+.training-replay button { padding:7px 10px; border:1px solid var(--accent-border); border-radius:6px; background:var(--accent-soft); color:var(--text); font:600 12px var(--font-family); cursor:pointer; }
+.training-replay [hidden] { display:none !important; }
+.training-replay button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media(max-width:680px) { .training-replay { min-height:78px; } }

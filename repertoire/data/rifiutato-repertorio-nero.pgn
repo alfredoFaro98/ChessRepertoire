@@ -1,0 +1,532 @@
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "1. Linea classica 4.Bg5 - Tartakower"]
+[Black "01. Tartakower: 8.cxd5, linea principale"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "01. Tartakower: 8.cxd5, linea principale"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 { L'idea Tartakower: l'alfiere c8 va in b7. } 8. cxd5 Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 { Ora l'alfiere difende d5 e sostiene ...c5. } 12. Qa4 c5 13. Qa3 Rc8 14. Bb5 a6 15. dxc5 bxc5 16. O-O Ra7 { La torre difende la settima traversa: posizione dinamica e pari. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "1. Linea classica 4.Bg5 - Tartakower"]
+[Black "02. Tartakower: 8.Be2 e 11.b4"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "02. Tartakower: 8.Be2 e 11.b4"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. Be2 Bb7 9. Bxf6 Bxf6 10. cxd5 exd5 11. b4 c5 $1 { Reagisci subito al gioco del Bianco sull'ala di donna. } 12. bxc5 bxc5 13. Rb1 Bc6 14. O-O Nd7 { Pedoni sospesi c5-d5: attivi, con la coppia degli alfieri. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "1. Linea classica 4.Bg5 - Tartakower"]
+[Black "03. Tartakower: 8.Bd3"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "03. Tartakower: 8.Bd3"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. Bd3 Bb7 9. O-O Nbd7 10. Qe2 c5 { La spinta liberatoria. } 11. Bg3 cxd4 12. exd4 dxc4 13. Bxc4 Rc8 { Il Bianco ha il pedone isolato in d4: blocca la casa d5 e cambia pezzi. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "1. Linea classica 4.Bg5 - Tartakower"]
+[Black "04. Tartakower: 8.Rc1"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "04. Tartakower: 8.Rc1"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. Rc1 Bb7 9. Be2 dxc4 { Prendi in c4 dopo che l'alfiere ha mosso: il Bianco perde un tempo. } 10. Bxc4 Nbd7 11. O-O c5 12. dxc5 Nxc5 13. Qe2 a6 14. Rfd1 Qe8 { Struttura con pedoni sospesi e gioco attivo dei pezzi. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "1. Linea classica 4.Bg5 - Tartakower"]
+[Black "05. Tartakower: 8.Qc2 con arrocco lungo"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "05. Tartakower: 8.Qc2 con arrocco lungo"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. Qc2 Bb7 9. Bxf6 Bxf6 10. cxd5 exd5 11. O-O-O c5 $1 { Contro l'arrocco lungo apri subito le colonne verso il re bianco: ...Nc6, ...Rc8 e la coppia degli alfieri punta all'ala di donna. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "1. Linea classica 4.Bg5 - Tartakower"]
+[Black "06. Tartakower: 8.cxd5 e 10.Nxd5 con 11.Bd3"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "06. Tartakower: 8.cxd5 e 10.Nxd5 con 11.Bd3"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Bd3 Be6 12. O-O c5 13. dxc5 bxc5 14. Rc1 Nd7 { Pedoni sospesi c5-d5: tienili protetti e prepara ...c4 o ...d4 quando conviene. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "2. Linea classica 4.Bg5 - Lasker"]
+[Black "07. Lasker: 9.Rc1, linea principale"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "07. Lasker: 9.Rc1, linea principale"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 Ne4 { Cambi due coppie di pezzi. } 8. Bxe7 Qxe7 9. Rc1 c6 10. Bd3 Nxc3 11. Rxc3 dxc4 12. Bxc4 Nd7 13. O-O b6 { Ora l'alfiere va in b7 e poi ...c5. } 14. Bd3 c5 15. Be4 Rb8 { Posizione solida e pari. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "2. Linea classica 4.Bg5 - Lasker"]
+[Black "08. Lasker: 9.cxd5"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "08. Lasker: 9.cxd5"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 Ne4 8. Bxe7 Qxe7 9. cxd5 Nxc3 10. bxc3 exd5 11. Qb3 Rd8 { La torre difende d5. } 12. c4 dxc4 13. Bxc4 Nc6 14. Be2 b6 { Dopo ...Bb7 il Nero è comodo: il Bianco ha pedoni isolati sull'ala di donna. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "2. Linea classica 4.Bg5 - Lasker"]
+[Black "09. Lasker: 9.Qc2"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "09. Lasker: 9.Qc2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 Ne4 8. Bxe7 Qxe7 9. Qc2 Nf6 { Il cavallo torna indietro: il Bianco ha perso tempo con la donna. } 10. Bd3 dxc4 11. Bxc4 c5 12. O-O Nc6 { Sviluppo completo e sfida al centro. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "2. Linea classica 4.Bg5 - Lasker"]
+[Black "10. Lasker: 9.Nxe4"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "10. Lasker: 9.Nxe4"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 Ne4 8. Bxe7 Qxe7 9. Nxe4 dxe4 10. Nd2 e5 $1 { Libera subito l'alfiere c8. } 11. dxe5 Qxe5 12. Qc2 Bf5 { L'alfiere esce e difende il pedone e4: tutti i pezzi in gioco. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "2. Linea classica 4.Bg5 - Lasker"]
+[Black "11. Lasker: 9.Bd3"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "11. Lasker: 9.Bd3"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 Ne4 8. Bxe7 Qxe7 9. Bd3 Nxc3 10. bxc3 dxc4 { L'alfiere d3 ha già mosso: prendere costa un tempo al Bianco. } 11. Bxc4 b6 12. O-O Bb7 13. Qe2 c5 { Tutto sviluppato e centro sfidato. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "12. 7.Bxf6: cambio dell'alfiere"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "12. 7.Bxf6: cambio dell'alfiere"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bxf6 Bxf6 { Hai la coppia degli alfieri. } 8. Rc1 c6 9. Bd3 Nd7 10. O-O dxc4 11. Bxc4 e5 $1 { La spinta liberatoria: l'alfiere c8 si apre. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "13. 7.Bxf6 e 8.Qc2"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "13. 7.Bxf6 e 8.Qc2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bxf6 Bxf6 8. Qc2 c5 { Colpisci subito il centro. } 9. dxc5 dxc4 10. Bxc4 Qa5 11. O-O Bxc3 12. Qxc3 Qxc3 13. bxc3 Nd7 { Recuperi il pedone c5: finale pari. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "14. 7.Bf4"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "14. 7.Bf4"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bf4 c5 { Con l'alfiere in f4 rispondi sempre con ...c5. } 8. dxc5 Bxc5 9. Qc2 Nc6 10. a3 Qa5 { Sviluppo rapido e pressione su c3. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "15. 6.Rc1"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "15. 6.Rc1"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Rc1 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Nxd5 exd5 10. Bxe7 Qxe7 11. Nf3 Be6 { Stessa idea della Tartakower: l'alfiere difende d5 e poi ...c5. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "16. 6.Qc2"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "16. 6.Qc2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Qc2 h6 7. Bh4 b6 8. Bxf6 Bxf6 9. cxd5 exd5 10. O-O-O c5 $1 { Arrocchi opposti: apri le colonne sul re bianco. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "17. 6.Bd3"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "17. 6.Bd3"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Bd3 h6 7. Bh4 dxc4 { L'alfiere d3 deve muovere di nuovo: guadagni un tempo. } 8. Bxc4 c5 9. Nf3 cxd4 10. exd4 Nc6 { Il Bianco ha il pedone isolato: blocca d5 e cambia pezzi. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "18. 5.Nf3 e 6.Bxf6"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "18. 5.Nf3 e 6.Bxf6"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. Nf3 h6 6. Bxf6 Bxf6 7. e3 O-O 8. Qc2 c5 9. dxc5 dxc4 10. Bxc4 Qa5 11. O-O Bxc3 12. Qxc3 Qxc3 13. bxc3 Nd7 { Recuperi il pedone: finale comodo. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "19. 5.Nf3 e 6.Bh4: trasposizione"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "19. 5.Nf3 e 6.Bh4: trasposizione"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. Nf3 h6 6. Bh4 O-O 7. e3 b6 { Siamo tornati nella Tartakower. } 8. Be2 Bb7 9. Bxf6 Bxf6 10. cxd5 exd5 11. b4 c5 12. bxc5 bxc5 13. Rb1 Bc6 14. O-O Nd7 *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "3. Linea classica 4.Bg5 - deviazioni del Bianco"]
+[Black "20. Bonus: trappola dell'elefante (con 4...Nbd7)"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "20. Bonus: trappola dell'elefante (con 4...Nbd7)"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 { Ordine di mosse alternativo, da usare solo come arma a sorpresa. } 5. cxd5 exd5 6. Nxd5 $4 Nxd5 $1 7. Bxd8 Bb4+ 8. Qd2 Bxd2+ 9. Kxd2 Kxd8 { Il Nero ha un pezzo in più. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "4. Variante di cambio (Carlsbad)"]
+[Black "21. Cambio: 5.Bg5, Qc2 e arrocco corto"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "21. Cambio: 5.Bg5, Qc2 e arrocco corto"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 c6 6. e3 Be7 7. Bd3 Nbd7 8. Qc2 O-O 9. Nf3 Re8 10. O-O Nf8 { Il cavallo difende h7 e va in g6. } 11. Rab1 Ng6 12. b4 a6 13. a4 Bd6 { L'alfiere punta verso il re bianco: poi ...Ne4 o ...Qc7 con gioco sull'ala di re. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "4. Variante di cambio (Carlsbad)"]
+[Black "22. Cambio: 9.Nge2 e f3"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "22. Cambio: 9.Nge2 e f3"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 c6 6. e3 Be7 7. Bd3 Nbd7 8. Qc2 O-O 9. Nge2 Re8 10. O-O Nf8 11. f3 Be6 { Contro il piano e4 del Bianco, tieni d5 ben difeso. } 12. Rad1 Rc8 { Prepari ...c5 per colpire il centro. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "4. Variante di cambio (Carlsbad)"]
+[Black "23. Cambio: 6.Qc2"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "23. Cambio: 6.Qc2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 c6 6. Qc2 Be7 7. e3 Nbd7 8. Bd3 O-O 9. Nf3 Re8 10. O-O Nf8 { Stessa struttura: Cg6, Ce4 e gioco sul re. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "4. Variante di cambio (Carlsbad)"]
+[Black "24. Cambio: 5.Bf4 e 7.g4"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "24. Cambio: 5.Bf4 e 7.g4"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bf4 c6 6. e3 Bf5 { Con l'alfiere g5 assente esci subito in f5. } 7. g4 Be6 8. h3 c5 { Rispondi all'attacco sul fianco con la rottura al centro. } 9. Nf3 Nc6 *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "4. Variante di cambio (Carlsbad)"]
+[Black "25. Cambio: 5.Bf4 e 7.Nge2"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "25. Cambio: 5.Bf4 e 7.Nge2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bf4 c6 6. e3 Bf5 7. Nge2 Nbd7 8. Ng3 Bg6 9. h4 h6 10. h5 Bh7 { L'alfiere resta attivo sulla diagonale b1-h7. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "4. Variante di cambio (Carlsbad)"]
+[Black "26. Cambio: 5.Nf3 e Bf4"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "26. Cambio: 5.Nf3 e Bf4"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Nf3 Be7 6. Bf4 c6 7. e3 Bf5 8. Qb3 Qb6 { Contro Qb3 difendi b7 offrendo il cambio delle donne. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "4. Variante di cambio (Carlsbad)"]
+[Black "27. Cambio anticipato: 3.cxd5"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "27. Cambio anticipato: 3.cxd5"]
+
+1. d4 d5 2. c4 e6 3. cxd5 exd5 4. Nc3 Nf6 5. Bg5 c6 6. e3 Be7 7. Bd3 Nbd7 8. Qc2 O-O { Trasposizione alla Carlsbad: stessi piani. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "5. Sistema con 5.Bf4"]
+[Black "28. 5.Bf4: 8.Qc2 e 10.Rd1"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "28. 5.Bf4: 8.Qc2 e 10.Rd1"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bf4 O-O 6. e3 c5 $1 { Con l'alfiere in f4 il cavallo non è inchiodato: colpisci subito. } 7. dxc5 Bxc5 8. Qc2 Nc6 9. a3 Qa5 10. Rd1 Re8 11. Nd2 e5 12. Bg5 d4 { Spazio al centro e pezzi attivi. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "5. Sistema con 5.Bf4"]
+[Black "29. 5.Bf4: 8.cxd5 e pedone isolato"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "29. 5.Bf4: 8.cxd5 e pedone isolato"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bf4 O-O 6. e3 c5 7. dxc5 Bxc5 8. cxd5 Nxd5 9. Nxd5 exd5 10. a3 Nc6 11. Bd3 Bb6 12. O-O Bg4 { Hai il pedone isolato in d5 ma pezzi molto attivi: tieni i pezzi e attacca. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "5. Sistema con 5.Bf4"]
+[Black "30. 5.Bf4: 8.Be2"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "30. 5.Bf4: 8.Be2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bf4 O-O 6. e3 c5 7. dxc5 Bxc5 8. Be2 Nc6 9. O-O dxc4 { L'alfiere e2 riprende con perdita di tempo. } 10. Bxc4 a6 11. a3 b5 12. Ba2 Bb7 { L'alfiere c8 è libero sulla diagonale lunga. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "5. Sistema con 5.Bf4"]
+[Black "31. 5.Bf4: 7.Rc1"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "31. 5.Bf4: 7.Rc1"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bf4 O-O 6. e3 c5 7. Rc1 Nc6 8. Be2 cxd4 9. exd4 dxc4 10. Bxc4 b6 { Il Bianco ha il pedone isolato: Bb7, blocca d5 e cambia pezzi. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "5. Sistema con 5.Bf4"]
+[Black "32. 4.Nf3 Be7 5.Bg5: trasposizione"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "32. 4.Nf3 Be7 5.Bg5: trasposizione"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Bg5 h6 6. Bh4 O-O 7. e3 Ne4 { Torni nella Lasker. } 8. Bxe7 Qxe7 9. Rc1 c6 10. Bd3 Nxc3 11. Rxc3 dxc4 12. Bxc4 Nd7 13. O-O b6 *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "5. Sistema con 5.Bf4"]
+[Black "33. 4.Nf3 Be7 5.cxd5"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "33. 4.Nf3 Be7 5.cxd5"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. cxd5 exd5 6. Bf4 c6 7. e3 Bf5 8. g4 Be6 9. h3 c5 { Come nel cambio con Bf4: rottura al centro contro l'avanzata g4. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "5. Sistema con 5.Bf4"]
+[Black "34. 4.Nf3 Be7 5.Qc2"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "34. 4.Nf3 Be7 5.Qc2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Be7 5. Qc2 O-O 6. Bf4 c5 { Stessa idea: ...c5 appena l'alfiere va in f4. } 7. dxc5 Bxc5 8. e3 Nc6 *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "6. Catalana e mosse rare"]
+[Black "35. Catalana: 7.Qc2 a6 8.Qxc4 b5"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "35. Catalana: 7.Qc2 a6 8.Qxc4 b5"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O dxc4 { Catalana aperta. } 7. Qc2 a6 8. Qxc4 b5 9. Qc2 Bb7 { L'alfiere contrasta quello in g2. } 10. Bd2 Be4 11. Qc1 Qc8 12. Bg5 Nbd7 *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "6. Catalana e mosse rare"]
+[Black "36. Catalana: 8.a4"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "36. Catalana: 8.a4"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O dxc4 7. Qc2 a6 8. a4 Bd7 { L'alfiere va in c6 per contrastare g2. } 9. Qxc4 Bc6 10. Bg5 a5 *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "37"]
+[White "6. Catalana e mosse rare"]
+[Black "37. Catalana: 7.Ne5"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "37. Catalana: 7.Ne5"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O dxc4 7. Ne5 Nc6 8. Bxc6 bxc6 9. Nxc6 Qe8 10. Nxe7+ Qxe7 { Hai la coppia degli alfieri e pezzi attivi: ottimo compenso per la struttura. } 11. Qa4 c5 *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "6. Catalana e mosse rare"]
+[Black "38. 3.Nf3 Nf6 4.Nc3: trasposizione"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "38. 3.Nf3 Nf6 4.Nc3: trasposizione"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 Be7 5. Bg5 h6 6. Bh4 O-O 7. e3 b6 { Tartakower. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "6. Catalana e mosse rare"]
+[Black "39. 3.Nf3 Nf6 4.Bg5"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "39. 3.Nf3 Nf6 4.Bg5"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nc3 h6 7. Bh4 b6 { Ancora Tartakower. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "40"]
+[White "6. Catalana e mosse rare"]
+[Black "40. Sistema tranquillo con e3"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "40. Sistema tranquillo con e3"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. e3 Be7 5. Nf3 O-O 6. Bd3 dxc4 { Contro e3 prendi quando l'alfiere ha mosso. } 7. Bxc4 c5 8. O-O a6 9. a4 Nc6 { Struttura simile al Gambetto Accettato: gioco libero. } *
+
+[Event "Gambetto di Donna Rifiutato - Repertorio del Nero"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "41"]
+[White "6. Catalana e mosse rare"]
+[Black "41. 3.e3"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Gambetto di Donna Rifiutato - Nero"]
+[ChapterName "41. 3.e3"]
+
+1. d4 d5 2. c4 e6 3. e3 Nf6 4. Nf3 c5 { Contro le linee lente colpisci subito con ...c5. } 5. Nc3 Nc6 6. a3 a6 7. dxc5 Bxc5 8. b4 Ba7 *

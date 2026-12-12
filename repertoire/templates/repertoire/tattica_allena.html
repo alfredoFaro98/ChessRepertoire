@@ -231,7 +231,7 @@
 <script src="{% static 'vendor/chessjs/chess.min.js' %}"></script>
 <script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script>
 <script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script>
-<script src="{% static 'repertoire/js/promotion.js' %}?v=20261129"></script>
+<script src="{% static 'repertoire/js/promotion.js' %}?v=20261211-legal"></script>
 {{ session_config|json_script:'tactics-session-config' }}
 <script src="{% static 'repertoire/js/tactics-session.js' %}?v=20261207-sessions2"></script>
 <script src="{% static 'repertoire/js/tactics-input.js' %}?v=20261207"></script>
@@ -383,9 +383,9 @@
 
   function tryUserMove(from, to, promotion, animateReturn = false) {
     if (!canMove()) return false;
-    const pawn = game.get(from);
-    if (pawn && pawn.type === 'p' && ['1', '8'].includes(to[1]) && !promotion) {
-      ChessPromotion.choose().then(choice => { if (choice) tryUserMove(from, to, choice, animateReturn); });
+    if (!promotion && ChessPromotion.requiresPromotion(game, from, to)) {
+      const promotionFen = game.fen();
+      ChessPromotion.choose().then(choice => { if (choice && game.fen() === promotionFen) tryUserMove(from, to, choice, animateReturn); });
       return false;
     }
     const expected = puzzle.moves[idx];

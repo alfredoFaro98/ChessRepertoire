@@ -1,0 +1,2 @@
+#feedback.alternative { color:var(--accent); border-color:var(--accent-border); background:var(--accent-soft); }
+#feedback.off-line { color:var(--text); border-color:var(--border); }

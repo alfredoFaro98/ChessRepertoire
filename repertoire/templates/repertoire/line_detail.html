@@ -4,6 +4,7 @@
 <html lang="it">
 <head>
 <link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261208-manrope">
+<link rel="stylesheet" href="{% static 'repertoire/css/opening-comments.css' %}?v=20261211">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ root.nome }} — Linea {{ line.numero }}</title>
@@ -403,6 +404,8 @@ html.dark .header-bar { background: var(--bg-card); }
     </details>
     {% endif %}
 
+    {% include 'repertoire/includes/opening_comments.html' %}
+    <script src="{% static 'repertoire/js/opening-comments.js' %}?v=20261211"></script>
     <div class="move-list-container">
       <table class="move-table" id="moveTable"><tbody></tbody></table>
     </div>
@@ -558,6 +561,9 @@ function cleanPGN(pgn){
 }
 const moves=cleanPGN(`{{ line.pgn|escapejs }}`);
 let idx=0, side='w';
+const commentPositions=JSON.parse(document.getElementById('opening-annotations').textContent);
+const openingComments=new OpeningComments({element:document.getElementById('openingComments'),positions:commentPositions,onJump:ply=>jumpTo(ply)});
+openingComments.show(0);
 
 const table=document.getElementById('moveTable').querySelector('tbody');
 for(let i=0;i<moves.length;i+=2){
@@ -569,9 +575,13 @@ for(let i=0;i<moves.length;i+=2){
 }
 
 document.querySelectorAll('.move').forEach(td=>{
+  const position=commentPositions[Number(td.dataset.index)+1];
+  if(position && (position.comment || position.symbols.length)) {
+    td.classList.add('has-comment'); td.title='Mostra posizione e commento';
+  }
   td.addEventListener('click',()=>{ jumpTo(parseInt(td.dataset.index)+1); });
 });
-function highlightMoves(){document.querySelectorAll('.move').forEach((m,i)=>m.classList.toggle('active',i===idx-1));}
+function highlightMoves(){document.querySelectorAll('.move').forEach((m,i)=>m.classList.toggle('active',i===idx-1));openingComments.show(idx);}
 function clearCellHighlights(){for(const sq in cells)cells[sq].classList.remove('highlight-from','highlight-to');}
 function highlightCells(from,to){clearCellHighlights();if(cells[from])cells[from].classList.add('highlight-from');if(cells[to])cells[to].classList.add('highlight-to');}
 
@@ -850,6 +860,7 @@ const prevUrl = "{% if prev_line %}{% url 'line_detail' prev_line.root.id prev_l
 
 document.addEventListener("keydown", function (event) {
   if (event.key !== "Tab") return;
+  if (event.target.closest('#openingComments')) return;
   event.preventDefault();
 
   if (!event.shiftKey && nextUrl !== "null") {

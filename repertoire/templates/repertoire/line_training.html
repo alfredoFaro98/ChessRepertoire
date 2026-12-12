@@ -3,6 +3,9 @@
 <html lang="it">
 <head>
 <link rel="stylesheet" href="{% static 'repertoire/css/suite.css' %}?v=20261208-manrope">
+<link rel="stylesheet" href="{% static 'repertoire/css/opening-comments.css' %}?v=20261211">
+<link rel="stylesheet" href="{% static 'repertoire/css/training-replay.css' %}?v=20261211">
+<link rel="stylesheet" href="{% static 'repertoire/css/training-alternatives.css' %}?v=20261211">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allenamento - {{ line.root.nome }} - Linea {{ line.numero }}</title>
@@ -651,6 +654,7 @@
           </svg>
         </div>
       </div>
+      {% include 'repertoire/includes/training_replay.html' %}
     </section>
 
     <aside class="panel sidebar">
@@ -660,9 +664,9 @@
         {% else %}
           <span class="arrow disabled"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg></span>
         {% endif %}
-        <span class="nav-label">Allenamento linea {{ line.numero }}</span>
-        {% if next_line %}
-          <span class="arrow" onclick="window.location.href='{% url 'line_training' line.root.id next_line.numero %}'"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        <span class="nav-label">Allenamento linea {{ line.study_index|default:line.numero }}</span>
+        {% if training_next_line %}
+          <span class="arrow" onclick="window.location.href='{% url 'line_training' line.root.id training_next_line.numero %}'"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
         {% else %}
           <span class="arrow disabled"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
         {% endif %}
@@ -694,6 +698,7 @@
         <div id="feedback"></div>
         <p id="trainingSaveStatus" class="ta-muted" role="status"></p>
         <button id="retryTrainingBtn" type="button" class="btn light" hidden>Riprova salvataggio</button>
+        {% include 'repertoire/includes/opening_comments.html' %}
       {% if line.note %}
       <details class="engine-analysis opening-lesson">
         <summary>Guida della linea · piani ed errori tipici</summary>
@@ -725,8 +730,8 @@
 
       <div class="toolbar actions-toolbar">
         <button id="restartBtn" class="btn success" style="display:none;"><svg class="ui-icon" aria-hidden="true"><use href="#icon-repeat"></use></svg><span>Ricomincia</span></button>
-        {% if next_line %}
-        <button id="nextLineBtn" class="btn primary" style="display:none;" onclick="window.location.href='{% url 'line_training' line.root.id next_line.numero %}'"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg><span>Vai alla prossima</span></button>
+        {% if training_next_line %}
+        <button id="nextLineBtn" class="btn primary" onclick="window.location.href='{% url 'line_training' line.root.id training_next_line.numero %}'"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg><span>{% if next_section %}Prossima sezione{% else %}Vai alla prossima{% endif %}</span></button>
         {% endif %}
         <button class="btn light" onclick="window.location.href='{% url 'line_detail' line.root.id line.numero %}'"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg><span>Dettaglio linea</span></button>
         <button class="btn primary" onclick="window.location.href='{% url 'opening_detail' line.root.id %}'"><svg class="ui-icon" aria-hidden="true"><use href="#icon-book"></use></svg><span>Vai all'apertura</span></button>
@@ -740,7 +745,12 @@
 <script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script>
 
 <script src="{% static 'repertoire/js/training-save.js' %}?v=20261129"></script>
-<script src="{% static 'repertoire/js/promotion.js' %}?v=20261129"></script>
+<script src="{% static 'repertoire/js/opening-training-progress.js' %}?v=20261211"></script>
+<script src="{% static 'repertoire/js/opening-comments.js' %}?v=20261211"></script>
+<script src="{% static 'repertoire/js/training-replay.js' %}?v=20261211"></script>
+{{ training_alternatives|json_script:'training-alternatives' }}
+<script src="{% static 'repertoire/js/training-alternatives.js' %}?v=20261211"></script>
+<script src="{% static 'repertoire/js/promotion.js' %}?v=20261211-legal"></script>
 <script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script>
 <script src="{% static 'repertoire/js/training-engine.js' %}?v=20261130-sf19"></script>
 <script>
@@ -757,6 +767,7 @@
     .filter(x => x && !['1-0','0-1','1/2-1/2','*'].includes(x));
 
   const game = new window.Chess();
+  const alternatives = new TrainingAlternatives(JSON.parse(document.getElementById('training-alternatives').textContent));
   const progressEl = document.getElementById('progressFill');
   const progressPctEl = document.getElementById('progressPct');
   const progressSummaryEl = document.getElementById('progressSummary');
@@ -765,6 +776,8 @@
   const feedback = document.getElementById('feedback');
   const restartBtn = document.getElementById('restartBtn');
   const nextLineBtn = document.getElementById('nextLineBtn');
+  const openingComments = new OpeningComments({element:document.getElementById('openingComments'),
+    positions:JSON.parse(document.getElementById('opening-annotations').textContent),onContinue:continueLine});
   const compCountInline = document.getElementById('comp-count-inline');
   const lineAccuracyEl = document.getElementById('lineAccuracy');
   const lineMistakesEl = document.getElementById('lineMistakes');
@@ -782,6 +795,25 @@
   let sessionWrongAttempts = 0;
   let sessionCorrectMoves = 0;
   let completionSent = false;
+  let liveCommentPause = null;
+  const sessionStore = new OpeningTrainingProgress('{{ line.root_id }}');
+  const sessionSignature = '{{ training_signature }}';
+  const sessionLineId = '{{ line.pk }}';
+  const sessionRound = sessionStore.read().round;
+  const sessionUrl = new URL(window.location.href);
+  if (sessionUrl.searchParams.has('restart')) {
+    sessionStore.clearLine(sessionLineId);
+    sessionUrl.searchParams.delete('restart');
+    window.history.replaceState(null, '', sessionUrl.pathname + sessionUrl.search + sessionUrl.hash);
+  }
+  const savedSession = sessionStore.validate(sessionStore.get(sessionLineId, sessionSignature), movesSAN, window.Chess);
+
+  function saveCurrentSession() {
+    if (sessionStore.read().round !== sessionRound) return;
+    sessionStore.save(sessionLineId, {signature:sessionSignature, side:sideToTrain, idx,
+      correct:sessionCorrectMoves, wrong:sessionWrongAttempts, completed:lineaCompletata, completionSent,
+      waiting:liveCommentPause === null ? openingComments.waiting : Boolean(liveCommentPause)});
+  }
 
   const engine = createTrainingEngine("{% static 'vendor/stockfish/stockfish-19-single.js' %}");
   function evaluateCurrentPosition() { engine.analyse(game.fen()); }
@@ -819,6 +851,7 @@
   }
 
   function addMoveChip(san, isMyMove, num) {
+    replay.record(game.fen(), num + (game.turn() === 'w' ? '… ' : '. ') + san);
     const el = document.createElement('div');
     el.className = 'move-chip ' + (isMyMove ? 'mine' : 'opponent');
     el.innerHTML = `<span class="move-num">${num}.</span><span class="move-san">${san}</span>`;
@@ -850,8 +883,20 @@
     onDrop: onDrop,
     onMouseoverSquare: onMouseoverSquare,
     onMouseoutSquare: removeHighlights,
-    onSnapEnd: () => board.position(game.fen()),
+    onSnapEnd: () => board.position(replay.fen, false),
   });
+
+  const replay = new TrainingReplay({game,board,document,element:document.getElementById('trainingReplay'),
+    onPosition({fen,ply,reviewing}) {
+      selectedSquare=null;hideHintArrow();clearHighlights();engine.analyse(fen);
+      if(reviewing) {
+        if(liveCommentPause===null)liveCommentPause=openingComments.waiting;
+        openingComments.show(ply);
+      } else {
+        const pause=liveCommentPause;liveCommentPause=null;
+        openingComments.show(idx,{pause:Boolean(pause)});
+      }
+    }});
 
   function resizeBoard() {
     const size = getBoardSize();
@@ -872,7 +917,9 @@
     hideHintArrow(); board.flip(); paintSelectedMoves();
   });
 
-  setSide(initialSide);
+  if (savedSession) restoreSession(savedSession);
+  else setSide(initialSide);
+  window.addEventListener('pagehide', saveCurrentSession);
   document.getElementById('asWhite').onclick = () => setSide('w');
   document.getElementById('asBlack').onclick = () => setSide('b');
 
@@ -921,13 +968,15 @@
     lineaCompletata = false;
     hideHintArrow();
     game.reset();
+    replay.reset(game.fen());
+    liveCommentPause=null;
     board.start();
     board.orientation(side === 'w' ? 'white' : 'black');
     idx = 0;
     selectedSquare = null;
     restartBtn.style.display = 'none';
     if (nextLineBtn) {
-      nextLineBtn.style.display = 'none';
+      nextLineBtn.style.display = 'inline-flex';
       nextLineBtn.classList.remove('ready');
     }
     sessionWrongAttempts = 0;
@@ -938,15 +987,35 @@
     updateProgress();
     rememberTrainingSession();
     evaluateCurrentPosition();
-    if (side === 'b' && movesSAN.length) {
-      try {
-        const autoMv = game.move(movesSAN[idx]);
-        if (autoMv) addMoveChip(autoMv.san, false, Math.floor(idx / 2) + 1);
-        idx++;
-        board.position(game.fen());
-        evaluateCurrentPosition();
-      } catch (e) { console.warn(e); }
+    if (!openingComments.show(0, {pause:side === 'b' && movesSAN.length > 1})) continueLine();
+    saveCurrentSession();
+  }
+
+  function restoreSession(state) {
+    sideToTrain = state.side;
+    idx = state.idx;
+    sessionCorrectMoves = state.correct;
+    sessionWrongAttempts = state.wrong;
+    lineaCompletata = state.completed;
+    completionSent = state.completionSent;
+    game.reset();
+    replay.reset(game.fen());
+    clearMovelists();
+    for (let i = 0; i < idx; i++) {
+      const mine = game.turn() === sideToTrain;
+      const move = game.move(movesSAN[i]);
+      addMoveChip(move.san, mine, Math.floor(i / 2) + 1);
     }
+    board.orientation(sideToTrain === 'w' ? 'white' : 'black');
+    board.position(game.fen(), false);
+    openingComments.show(idx, {pause:state.waiting});
+    restartBtn.style.display = state.completed ? 'inline-flex' : 'none';
+    if (nextLineBtn) nextLineBtn.classList.toggle('ready', state.completed);
+    setFeedback(state.completed ? 'Linea già completata. Puoi ripeterla o passare alla prossima.' : 'Allenamento ripreso dal punto lasciato.', state.completed ? 'correct' : '');
+    updateProgress();
+    rememberTrainingSession();
+    evaluateCurrentPosition();
+    saveCurrentSession();
   }
 
   function setFeedback(text, cls) {
@@ -997,7 +1066,7 @@
     if (!selectedSquare) return;
     clearHighlights();
     highlight(selectedSquare, 'training-origin');
-    game.moves({ square: selectedSquare, verbose: true }).forEach(m => highlight(m.to, hintClassForMove(m)));
+    trainingInputGame().moves({ square: selectedSquare, verbose: true }).forEach(m => highlight(m.to, hintClassForMove(m)));
   }
 
   function removeHighlights() {
@@ -1008,20 +1077,31 @@
     clearHighlights();
   }
 
+  function trainingInputGame() {
+    if (!openingComments.waiting || game.turn() === sideToTrain) return game;
+    const preview = new Chess(game.fen());
+    if (idx < movesSAN.length && preview.move(movesSAN[idx])) return preview;
+    return game;
+  }
+
   function processMove(source, target, promotion) {
-    if (lineaCompletata || game.turn() !== sideToTrain) return false;
-    const pawn = game.get(source);
-    if (pawn && pawn.type === 'p' && ['1', '8'].includes(target[1]) && !promotion) {
-      ChessPromotion.choose().then(choice => { if (choice) processMove(source, target, choice); });
+    if (replay.reviewing || lineaCompletata) return false;
+    const input = trainingInputGame();
+    if (input.turn() !== sideToTrain) return false;
+    const pendingReply = input !== game;
+    if (!promotion && ChessPromotion.requiresPromotion(input, source, target)) {
+      const promotionFen = game.fen();
+      ChessPromotion.choose().then(choice => { if (choice && game.fen() === promotionFen) processMove(source, target, choice); });
       return false;
     }
-    const currentFen = game.fen();
-    const mv = game.move({ from: source, to: target, promotion: promotion || 'q' });
+    const currentFen = input.fen();
+    let mv = input.move({ from: source, to: target, promotion: promotion || 'q' });
     if (!mv) return false;
 
-    const expected = movesSAN[idx] || null;
+    const attemptedIndex = idx + (pendingReply ? 1 : 0);
+    const expected = movesSAN[attemptedIndex] || null;
     if (!expected || mv.san.replace(/[+#!?]/g, '') !== expected.replace(/[+#!?]/g, '')) {
-      game.undo();
+      input.undo();
       sessionWrongAttempts += 1;
       updateProgress();
       postTrainingEvent({
@@ -1029,19 +1109,26 @@
         wrong_move: mv.san,
         expected_move: expected || '-',
         fen: currentFen,
-        move_index: idx,
+        move_index: attemptedIndex,
         side_to_train: sideToTrain,
       });
-      setFeedback(`Sbagliato: dovevi giocare ${expected || '-'}`, 'wrong');
+      const response = alternatives.describe(input, mv, expected);
+      setFeedback(response.text, response.kind);
       board.position(game.fen());
       try {
-        const tempGame = new Chess(game.fen());
+        const tempGame = new Chess(currentFen);
         const hint = tempGame.move(expected, { sloppy: true });
         if (hint) showHintArrow(hint.from, hint.to);
       } catch (e) {}
+      saveCurrentSession();
       return false;
     }
 
+    if (pendingReply) {
+      openingComments.show(idx);
+      continueLine();
+      mv = game.move({from:source,to:target,promotion:promotion || 'q'});
+    }
     const myMoveNum = Math.floor(idx / 2) + 1;
     idx++;
     sessionCorrectMoves += 1;
@@ -1052,7 +1139,14 @@
     updateProgress();
     evaluateCurrentPosition();
 
-    if (idx < movesSAN.length) {
+    if (!openingComments.show(idx, {pause:idx + 1 < movesSAN.length})) continueLine();
+    saveCurrentSession();
+    return true;
+  }
+
+  function continueLine() {
+    if (replay.reviewing) return false;
+    if (idx < movesSAN.length && game.turn() !== sideToTrain) {
       try {
         const replyMoveNum = Math.floor(idx / 2) + 1;
         const replyMv = game.move(movesSAN[idx]);
@@ -1061,11 +1155,12 @@
         board.position(game.fen());
         updateProgress();
         evaluateCurrentPosition();
+        openingComments.show(idx);
       } catch (e) { console.warn('Reply SAN non giocabile:', movesSAN[idx], e); }
     }
 
     if (idx >= movesSAN.length) {
-      setFeedback('Linea completata.', 'correct');
+      setFeedback(nextLineBtn ? 'Linea completata.' : 'Linea completata. Sei all’ultima linea della raccolta.', 'correct');
       restartBtn.style.display = 'inline-flex';
       if (nextLineBtn) {
         nextLineBtn.style.display = 'inline-flex';
@@ -1090,12 +1185,14 @@
         });
       }
     }
+    saveCurrentSession();
     return true;
   }
 
   function onDragStart(source, piece) {
-    if (game.game_over() || lineaCompletata) return false;
-    if (game.turn() !== sideToTrain) return false;
+    if (replay.reviewing || lineaCompletata) return false;
+    const input = trainingInputGame();
+    if (input.game_over() || input.turn() !== sideToTrain || !input.get(source)) return false;
     if (sideToTrain === 'w' && piece.startsWith('b')) return false;
     if (sideToTrain === 'b' && piece.startsWith('w')) return false;
   }
@@ -1150,10 +1247,11 @@
     clickState = null;
     if (dx > 8 || dy > 8) return;
 
-    if (game.game_over() || lineaCompletata) return;
-    if (game.turn() !== sideToTrain) return;
+    if (replay.reviewing || lineaCompletata) return;
+    const input = trainingInputGame();
+    if (input.game_over() || input.turn() !== sideToTrain) return;
 
-    const piece = game.get(square);
+    const piece = input.get(square);
     const isOwnPiece = piece && piece.color === sideToTrain;
 
     if (isOwnPiece) {
@@ -1178,8 +1276,10 @@
   document.addEventListener('touchend', handleInputEnd);
 
   function onMouseoverSquare(sq) {
-    if (game.turn() !== sideToTrain || selectedSquare) return;
-    const legal = game.moves({ square: sq, verbose: true });
+    if (replay.reviewing || selectedSquare) return;
+    const input = trainingInputGame();
+    if (input.turn() !== sideToTrain) return;
+    const legal = input.moves({ square: sq, verbose: true });
     if (!legal.length) return;
     highlight(sq, 'training-origin');
     legal.forEach(m => highlight(m.to, hintClassForMove(m)));
