@@ -120,7 +120,6 @@ def game_data(game):
     analyses = list(game.analyses.all())
     return {'id':game.pk,'is_position':game.is_position,'engine_name':games.CURRENT_ENGINE,'frames':frames,'moves':games.review_moves(game,{a.ply:games.analysis_payload(a) for a in analyses}),
             'analyses':[games.analysis_payload(a) for a in analyses], 'side':game.player_side,
-            'repertoire':games.repertoire_match(game),
             'players': {side: {'name': name, 'rating': rating_value(game.headers.get(tag))}
                         for side, name, tag in [('w', game.white, 'WhiteElo'), ('b', game.black, 'BlackElo')]}}
 
@@ -129,6 +128,7 @@ def game_data(game):
 def game_detail(request, pk):
     game = get_object_or_404(PlayedGame,pk=pk)
     return render(request,'repertoire/game_detail.html',{'game':game,'game_data':game_data(game),
+        'position_repertoire_message':games.repertoire_match(game)['message'] if game.is_position else '',
         'game_urls':{'analysis':reverse('game_analysis',args=[pk]),
                      'settings':reverse('game_settings',args=[pk]),'worker':static(games.ENGINE_WORKER)}})
 

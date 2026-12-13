@@ -19,7 +19,7 @@ function harness(position=false,existing=[],scenario={}) {
   const $=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);};
   const board=new Chess(scenario.fen),frames=[{fen:board.fen()}],moves=[];
   if(!position) for(const san of scenario.sans || ['e4','e5']) {const m=board.move(san);moves.push(Object.assign({ply:moves.length+1,label:san,side:m.color,uci:m.from+m.to+(m.promotion || ''),category:'pending',quality:'Da analizzare',loss:null,best:'',pv:[]},scenario.review));frames.push({fen:board.fen()});}
-  const data={frames,moves,analyses:existing,is_position:position,engine_name:scenario.engineName,side:scenario.side || '',players:scenario.players,repertoire:{matched:false,message:'Confronto'}};
+  const data={frames,moves,analyses:existing,is_position:position,engine_name:scenario.engineName,side:scenario.side || '',players:scenario.players};
   $('game-data').textContent=JSON.stringify(data);$('game-urls').textContent=JSON.stringify({analysis:'/analysis/',settings:'/settings/'});
   $('evalChart').clientWidth=scenario.chartWidth || 600;
   $('showBestMove').checked=/<input\b[^>]*id="showBestMove"[^>]*\bchecked\b/.test(template);
@@ -51,7 +51,7 @@ test('an unanalysed game starts automatically and never displays an empty chart 
 test('a partial review remains paused on reopening and exposes a resume button next to the chart',()=>{
   const h=harness(false,[{ply:0,cp:20,mate:null,pv:['e2e4'],depth:14,movetime:500}]);
   assert.equal(h.runs.length,0);assert.equal(h.nodes.get('startChartReview').hidden,false);
-  assert.equal(h.nodes.get('chartAnalysisStatus').textContent,'1/3 posizioni analizzate');
+  assert.equal(h.nodes.get('reviewStatus').textContent,'1/3 posizioni già salvate.');
 });
 
 test('a complete legacy review exposes an engine upgrade instead of claiming it is current',()=>{
@@ -59,7 +59,7 @@ test('a complete legacy review exposes an engine upgrade instead of claiming it 
   assert.equal(h.runs.length,0);
   assert.equal(h.nodes.get('engineUpgradeNotice').hidden,false);
   assert.equal(h.nodes.get('startChartReview').hidden,false);
-  assert.match(h.nodes.get('chartAnalysisStatus').textContent,/0\/3 aggiornate a Stockfish 19/);
+  assert.equal(h.nodes.get('startChartReview').textContent,'Aggiorna con Stockfish 19');
   assert.equal(h.nodes.get('reviewProgress').value,0);
   h.nodes.get('startReview').listeners.click();
   assert.equal(h.runs[0].engineName,'Stockfish 19 WASM');
@@ -84,7 +84,6 @@ test('Nf3 displays the knight on f3, Black to move and the score after Nf3 with 
   assert.equal(board.get('f3').color,'w');
   assert.equal(board.turn(),'b');
   assert.equal(h.squares.get('f3').attrs['data-review-symbol'],'★');
-  assert.equal(h.nodes.get('positionLabel').textContent,'Dopo Nf3 · muove il Nero');
   assert.equal(h.nodes.get('positionScore').textContent,'42');
   toggleBest(h,false);
   assert.equal(h.boardState.fen,h.frames[3].fen);
@@ -136,7 +135,6 @@ test('toggling the best-move comparison never changes the played position or its
   assert.equal(h.squares.get('e4').attrs['data-review-symbol'],'?!');
   toggleBest(h,true);
   assert.equal(h.boardState.fen,h.frames[1].fen);
-  assert.match(h.nodes.get('positionLabel').textContent,/Dopo e4 · muove il Nero/);
   assert.match(h.nodes.get('bestMoveStatus').textContent,/Era meglio: 1\. d4/);
   assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,undefined);
   assert.equal(h.nodes.get('bestMoveArrowPath').attrs.d,'M 3.5 6.5 L 3.5 4.5');

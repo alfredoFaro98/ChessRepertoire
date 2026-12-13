@@ -145,7 +145,7 @@ class RemovedPersonalExercisesTests(TestCase):
         self.assertNotIn('batch_exercises', review.context['game_urls'])
         self.assertContains(review, 'id="reviewBoard"')
         self.assertContains(review, 'id="evalChart"')
-        self.assertContains(review, 'id="bestLine"')
+        self.assertContains(review, 'id="bestMoveArrow"')
 
 
 class GameDeleteTests(TestCase):
@@ -246,6 +246,10 @@ class GameAnalysisTests(TestCase):
         self.assertEqual(response.context['game_urls']['worker'],'/static/'+games.ENGINE_WORKER)
         self.assertContains(response,'Ruota scacchiera')
         self.assertContains(response,'Stockfish 19 completo')
+        self.assertContains(response,'id="startChartReview"')
+        for removed in ('positionLabel', 'chartAnalysisStatus', 'Colori del grafico',
+                        'Il momento selezionato', 'La tua preparazione'):
+            self.assertNotContains(response, removed)
 
     def test_move_quality_uses_the_side_who_moved(self):
         def info(cp,pv): return {'cp':cp,'mate':None,'pv':pv,'depth':14}

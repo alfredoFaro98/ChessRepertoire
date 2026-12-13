@@ -62,8 +62,6 @@
     board.position(fen,false);
     const analysis=analyses.get(index);
     $('positionScore').textContent=analysis ? ChessEngine.label(analysis) : '—';
-    const turn=new Chess(fen).turn()==='w'?'Bianco':'Nero';
-    $('positionLabel').textContent=(index ? 'Dopo '+move.label : data.is_position ? 'Posizione FEN · mossa '+fen.split(' ')[5] : 'Posizione iniziale')+' · muove il '+turn;
     $('showBestMove').disabled=!best;
     $('bestMoveStatus').textContent=!best ? 'Mossa migliore non disponibile: analizza questo momento.' : !showing ? 'Attiva per vedere la proposta del motore.' : move ? (move.uci===best.uci ? 'Hai giocato la migliore: '+best.label : 'Era meglio: '+best.label+' · la freccia confronta la proposta con la mossa giocata.') : 'Mossa migliore: '+best.label;
     $('boardMoveQuality').textContent=move ? (qualitySymbols[move.category] || '…')+' '+move.label+' · '+move.quality : '';
@@ -162,7 +160,6 @@
     $('evalChartContainer').hidden=data.is_position || empty;
     $('chartEmptyTitle').textContent=analysisError ? 'Analisi interrotta' : runner.running ? 'Stockfish sta calcolando…' : 'Analisi da calcolare';
     $('chartEmptyMessage').textContent=analysisError || (runner.running ? 'La prima valutazione apparirà fra pochi secondi. Lascia aperta questa pagina.' : data.is_position ? 'Avvia Stockfish per valutare questa posizione.' : 'Servono le valutazioni delle mosse per disegnare l’andamento.');
-    $('chartAnalysisStatus').textContent=`${analyses.size}/${data.frames.length} posizioni analizzate${outdated ? ' · '+updatedCount()+'/'+data.frames.length+' aggiornate a Stockfish 19' : ''}${runner.running ? ' · calcolo in corso' : ''}`;
     $('engineUpgradeNotice').hidden=!outdated;
     $('engineUpgradeNotice').textContent=outdated ? `Stockfish 19 completo è pronto. ${outdated} posizioni hanno ancora valutazioni del motore precedente. Avvia la revisione per aggiornarle; le analisi già salvate restano visibili durante il ricalcolo.` : '';
     $('startReview').textContent=outdated ? 'Aggiorna analisi a Stockfish 19' : 'Avvia / riprendi revisione';
@@ -194,20 +191,13 @@
     renderBoard();
     $('gameFirst').disabled=$('gamePrev').disabled=index===0;
     $('gameLast').disabled=$('gameNext').disabled=index===data.frames.length-1;
-    const analysis=analyses.get(index);
-    $('bestLineDetails').open=false;
-    const move=index ? data.moves[index-1] : null;
-    $('moveVerdict').textContent=move ? move.label+' · '+move.quality : 'Posizione iniziale';
-    $('moveExplanation').textContent=!move ? '' : move.loss===null ? 'Valutazioni prima e dopo la mossa non ancora disponibili.' : move.loss===0 ? 'La mossa mantiene la valutazione stimata dal motore.' : `Per il ${move.side==='w'?'Bianco':'Nero'}, la valutazione stimata peggiora di circa ${(move.loss/100).toFixed(1)} pedoni${move.loss>=10000 ? ' (cambio di esito nel matto forzato)' : ''}.`;
-    if(move && move.loss>0 && ((analyses.get(index-1) || {}).mate != null || (analyses.get(index) || {}).mate != null)) $('moveExplanation').textContent='La mossa peggiora la valutazione di una sequenza di matto secondo il motore.';
-    $('bestLine').textContent=move && move.pv.length ? 'Prima della mossa: '+move.pv.join(' ') : 'Alternativa non ancora disponibile.';
-    const before=data.is_position ? analysis : index ? analyses.get(index-1) : null;
-    $('analysisDepth').textContent=before ? `${before.engine} · profondità ${before.depth} · budget ${(before.movetime/1000).toFixed(1)} s per posizione. Le etichette dipendono dalla qualità dell'analisi.` : '';
     if(data.is_position) {
+      const analysis=analyses.get(index);
       const available=analysis && analysis.pv.length>0;
       $('moveVerdict').textContent=analysis ? 'Posizione valutata da Stockfish' : 'Posizione da analizzare';
       $('moveExplanation').textContent=available ? '' : analysis ? 'La posizione è conclusa: non ci sono varianti da mostrare.' : 'Stockfish calcola la valutazione e una variante dalla posizione che hai importato.';
       $('bestLine').textContent=available ? ChessEngine.line(Object.assign({},analysis,{fen:data.frames[0].fen,pv:analysis.pv.join(' ')})) : 'Variante non disponibile.';
+      $('analysisDepth').textContent=analysis ? `${analysis.engine} · profondità ${analysis.depth} · budget ${(analysis.movetime/1000).toFixed(1)} s per posizione. Le etichette dipendono dalla qualità dell'analisi.` : '';
       $('bestLineDetails').open=Boolean(available);
     }
     updateMoves(); chartStatus(); chart();
@@ -220,8 +210,7 @@
       for(const move of result.reviews) data.moves[move.ply-1]=move;
       $('reviewProgress').value=100*updatedCount()/data.frames.length;
       $('reviewStatus').textContent=`${updatedCount()}/${data.frames.length} posizioni aggiornate. Calcolo in corso…`;
-      // Preserve an open explanation while results arrive for unrelated positions.
-      const wasOpen=$('bestLineDetails').open; show(index); if(!data.is_position) $('bestLineDetails').open=wasOpen;
+      show(index);
     },
   });
   async function run(here) {
@@ -238,13 +227,6 @@
       $('reviewStatus').textContent=result.paused ? `Revisione in pausa · ${updatedCount()}/${data.frames.length} posizioni aggiornate.` : here ? 'Momento analizzato e salvato.' : `Revisione completata · ${updatedCount()}/${data.frames.length} posizioni aggiornate.`;
     } catch(error) { analysisError=error.message; $('reviewStatus').textContent='Revisione interrotta: '+error.message; }
     finally { $('startReview').disabled=$('reviewHere').disabled=$('reviewMode').disabled=false; $('pauseReview').disabled=true; chartStatus(); }
-  }
-  const match=data.repertoire, container=$('repertoireComparison');
-  const message=document.createElement('p'); message.textContent=match.message; container.appendChild(message);
-  if(match.matched) {
-    const link=document.createElement('a'); link.href=match.line_url || match.url; link.className='games-btn'; link.textContent=match.opening+' →'; container.appendChild(link);
-    if(match.expected && match.expected.length) { const p=document.createElement('p'); p.className='games-muted'; p.textContent='Nel repertorio: '+match.expected.join(' oppure ')+'.'; container.appendChild(p); }
-    if(match.deviation_ply) { const button=document.createElement('button'); button.className='games-btn'; button.type='button'; button.textContent='Vai alla deviazione'; button.addEventListener('click',()=>show(match.deviation_ply)); container.appendChild(button); }
   }
   $('startReview').addEventListener('click',()=>run(false)); $('reviewHere').addEventListener('click',()=>run(true));
   $('startChartReview').addEventListener('click',()=>run(false));
