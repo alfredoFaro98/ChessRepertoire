@@ -1,0 +1,516 @@
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "1"]
+[White "Repertorio Bianco"]
+[Black "La posizione della foto"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "01. Foto: arrocco lungo contro 7...Be7"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 { Il Nero ha cambiato in d4. Con quale pezzo riprendi mantenendo il centro? } 4. Nxd4
+{ Riprendi con il cavallo: sviluppi un pezzo e conservi il pedone e4. } 4... Nf6 5. Nc3 Nbd7
+{ Il cavallo b8 è andato in d7: come sviluppi l’alfiere c1? } 6. Bg5
+{ Bg5 sviluppa l’alfiere e prepara Qd2. Non è la stessa posizione della linea con Be7 già giocata. }
+6... Ne5 7. Qd2 Be7
+{ Questa è la posizione della tua foto. Hai liberato d1 e c1: puoi mettere al sicuro il re sviluppando una torre? }
+8. O-O-O
+{ Arrocca lungo: il re va in c1 e la torre entra in d1. L’alfiere f1 può svilupparsi dopo. } 8...
+O-O 9. f4 { f4 attacca il cavallo e5 e sostiene una futura avanzata e5. } 9... Nc6 10. Nxc6 bxc6
+{ La ripresa bxc6 apre la colonna b per il Nero. Quale spinta centrale attacca un altro cavallo? }
+11. e5 { e5 attacca Nf6 e apre il centro: qui ha uno scopo concreto. } 11... Nd7 12. exd6 cxd6 13.
+Bxe7
+{ Cambia l’alfiere e7 e costringi la donna a riprendere. Non ignorare la diagonale g5-e7 per continuare lo sviluppo in automatico. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "2"]
+[White "Repertorio Bianco"]
+[Black "La posizione della foto"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "02. Ne5 e h6: cambiare prima di spingere"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Nbd7 6. Bg5 Ne5 7. Qd2 h6
+{ h6 attacca l’alfiere: controlla se puoi cambiare un difensore prima di ritirarti. } 8. Bxf6
+{ Bxf6 elimina il cavallo f6. Qui la ritirata automatica Bh4 lascerebbe sfumare una buona occasione. }
+8... gxf6 9. f4 { f4 scaccia il cavallo e5 e guadagna spazio contro i pedoni neri indeboliti. }
+9... Nd7 10. O-O-O
+{ Metti il re al sicuro senza farti distrarre dalla struttura indebolita del Nero. } 10... c6 11.
+Kb1
+{ Kb1 previene il controgioco sulla colonna c; completa lo sviluppo prima di aprire altre linee. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "3"]
+[White "Repertorio Bianco"]
+[Black "La posizione della foto"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "03. Ne5 e c6: il salto Nf5"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Nbd7 6. Bg5 Ne5 7. Qd2 c6
+{ Il Nero prepara il sostegno di d5 con c6: completa prima la sicurezza del re. } 8. O-O-O
+{ Arrocca lungo: la torre d1 aumenta la pressione sul pedone d6. } 8... Be7 9. f4
+{ Con f4 attacchi il cavallo e5 e guadagni spazio. } 9... Ng6
+{ Il cavallo nero si è ritirato in g6. Quale salto centrale attacca l’alfiere e7? } 10. Nf5
+{ Nf5 attacca e7 e costringe il Nero a una decisione concreta. } 10... Bxf5 11. exf5
+{ Riprendi l’alfiere con il pedone e: ora quel pedone attacca anche il cavallo g6. } 11... O-O
+{ Il Nero ha arroccato lasciando un pezzo attaccato. Devi continuare il piano o catturare? } 12.
+fxg6 { fxg6 cattura il cavallo. Anche dopo hxg6 hai guadagnato un pezzo per un pedone. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "4"]
+[White "Repertorio Bianco"]
+[Black "Cambio: sviluppo classico"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "04. Be7 e arrocco corto: piano semplice"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Be7
+{ Il Nero ha sviluppato l’alfiere. Come completi lo sviluppo senza spingere subito i pedoni del re? }
+6. Be2 { Be2 prepara un arrocco corto semplice. La variante con Nbd7 richiede un piano diverso. }
+6... O-O 7. O-O Nc6 8. Be3 { Be3 sviluppa l’alfiere c1 e sostiene il cavallo d4. } 8... Re8 9. Qd2
+Bf8 10. Rad1
+{ La torre a1 entra in d1 dietro al cavallo. Hai più spazio; prepara le rotture centrali invece di cercare un sacrificio a ogni costo. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "5"]
+[White "Repertorio Bianco"]
+[Black "Cambio: sviluppo classico"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "05. Arrocco corto e c6 del Nero"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Be7 6. Be2 O-O 7. O-O c6
+{ c6 prepara d5. Puoi aumentare la pressione sul pedone d6 sviluppando un pezzo? } 8. Bf4
+{ Bf4 sviluppa l’alfiere sulla diagonale f4-e5-d6. } 8... Re8 9. Qd2 Bf8 10. Rad1
+{ La torre sostiene il gioco sulla colonna d. Sorveglia la spinta liberatrice d5 del Nero. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "6"]
+[White "Repertorio Bianco"]
+[Black "Cambio: sviluppo classico"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "06. Nbd7 e Be7 senza Ne5"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Nbd7 6. Bg5 Be7
+{ Il Nero non ha portato il cavallo in e5. Come prepari comunque l’arrocco lungo? } 7. Qd2
+{ Qd2 libera d1 e collega il piano di sviluppo con l’arrocco lungo. } 7... O-O 8. O-O-O Nc5 9. f3
+{ f3 sostiene e4 e prepara g4. Prima di attaccare controlla le possibilità sulla colonna c. } 9...
+c6 10. g4 Qa5 11. Kb1
+{ Il Nero ha mosso la donna verso il tuo re. Kb1 è una precauzione utile prima di proseguire le spinte. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "7"]
+[White "Repertorio Bianco"]
+[Black "Cambio: sviluppo classico"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "07. Nbd7 e c6 prima di Be7"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Nbd7 6. Bg5 c6
+{ c6 prepara d5: non perdere di vista il centro mentre prepari l’attacco. } 7. Qd2
+{ La donna si sviluppa in d2 e libera d1. } 7... Be7
+{ Prima dell’arrocco, quale salto centrale mette sotto pressione l’alfiere e7? } 8. Nf5
+{ Nf5 attacca e7. Qui hai un’occasione concreta prima di completare il piano di sviluppo. } 8...
+Bf8 9. O-O-O { Dopo la ritirata dell’alfiere arrocca lungo, sviluppando la torre sulla colonna d. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "8"]
+[White "Repertorio Bianco"]
+[Black "Cambio: fianchetto"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "08. Nf6 e g6: centro e arrocco lungo"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 g6
+{ Il Nero prepara Bg7. Come sviluppi l’alfiere c1 sostenendo il cavallo d4? } 6. Be3
+{ Be3 sostiene d4 e prepara Qd2 senza indebolire i pedoni. } 6... Bg7 7. Qd2 O-O 8. O-O-O Nc6 9. f3
+{ f3 sostiene il centro prima di cercare gioco sul lato di re. } 9... Nxd4
+{ Il cavallo c6 cambia in d4. Quale pezzo sviluppato può riprendere? } 10. Bxd4
+{ L’alfiere e3 riprende in d4: resta attivo al centro. } 10... Be6 11. Kb1
+{ Allontana il re dalla colonna c; valuta poi le spinte sul lato di re secondo il gioco del Nero. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "9"]
+[White "Repertorio Bianco"]
+[Black "Cambio: fianchetto"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "09. g6 prima di Nf6: riconoscere la trasposizione"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 g6
+{ Il Nero cambia l’ordine dello sviluppo. Devi cambiare per forza anche il tuo piano? } 5. Nc3
+{ Nc3 sviluppa un pezzo e sostiene e4. } 5... Bg7 6. Be3 Nf6 7. Qd2
+{ È la stessa posizione della linea con Nf6 prima di g6: scegli ancora Qd2. } 7... O-O 8. O-O-O
+{ Arrocca lungo: la trasposizione non cambia la risposta prevista dal repertorio. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "10"]
+[White "Repertorio Bianco"]
+[Black "Cambio: altri ordini"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "10. Be7 prima di Nf6"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Be7 { Il Nero sviluppa prima l’alfiere: come consolidi il centro? } 5. Nc3
+{ Nc3 sostiene e4. Dopo Nf6 si rientra nella linea classica. } 5... Nf6 6. Be2
+{ La posizione è identica a quella raggiunta con Nf6 prima di Be7: prepara lo stesso arrocco corto. }
+6... O-O 7. O-O
+{ Re al sicuro: non confondere questo impianto con il piano Bg5 e Qd2 contro Nbd7. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "11"]
+[White "Repertorio Bianco"]
+[Black "Cambio: altri ordini"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "11. Nc6 prima di Nf6"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nc6
+{ Nc6 attacca il cavallo d4, ma un cambio può essere ripreso dalla donna. Come sviluppi? } 5. Nc3
+{ Nc3 sostiene il centro e mantiene la scelta di riprendere con la donna se il Nero cambia in d4. }
+5... Nf6 6. Be2 Be7 7. O-O O-O 8. Be3
+{ Be3 completa lo sviluppo dei pezzi minori e sostiene il cavallo d4. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "12"]
+[White "Repertorio Bianco"]
+[Black "Cambio: altri ordini"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "12. c5 attacca il cavallo d4"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 c5
+{ Il pedone c5 attacca il cavallo. Devi spostarlo prima di completare lo sviluppo. } 5. Nb3
+{ Nb3 conserva il cavallo e lascia al Bianco la possibilità di controllare d5. } 5... Nf6 6. Nc3
+Nc6 7. Bf4 { Bf4 sviluppa l’alfiere mirando a d6. } 7... Be7 8. Qd2 O-O 9. O-O-O
+{ Arrocca lungo dopo aver controllato le vie di attacco del Nero. Evita di indebolire il tuo re con spinte automatiche. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "13"]
+[White "Repertorio Bianco"]
+[Black "Hanham e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "13. Nf6 e Nbd7: sviluppo con Bc4"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Nf6
+{ Il Nero attacca e4 senza cambiare in d4. Come difendi e4 sviluppando un pezzo? } 4. Nc3
+{ Nc3 difende e4 e mantiene il centro d4-e4. } 4... Nbd7 5. Bc4
+{ Bc4 sviluppa l’alfiere sulla diagonale verso f7. } 5... Be7 6. O-O O-O 7. Re1
+{ La torre sostiene e4 e libera f1 per eventuali manovre. } 7... c6 8. a4
+{ a4 ostacola la spinta b5 del Nero. Non è una promessa di attacco forzato. } 8... Qc7 9. h3 Re8
+10. Be3
+{ Be3 completa lo sviluppo. Hai più spazio: mantieni il centro e sorveglia le rotture d5 e b5. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "14"]
+[White "Repertorio Bianco"]
+[Black "Hanham e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "14. Nd7 prima di Nf6"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Nd7
+{ Il Nero sostiene e5 con Nd7. Puoi continuare sviluppando il cavallo? } 4. Nc3
+{ Nc3 consolida il centro. Non devi forzare subito il recupero del pedone e5. } 4... Ngf6 5. Bc4
+{ Si rientra nella stessa posizione Hanham: sviluppa l’alfiere in c4. } 5... Be7 6. O-O O-O 7. Re1
+c6 8. a4 { a4 rende meno comoda la spinta b5. Lo stesso piano vale nonostante l’ordine diverso. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "15"]
+[White "Repertorio Bianco"]
+[Black "Hanham e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "15. Nd7 e c6: evitare di cambiare schema"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Nd7
+4. Nc3 c6 { Il Nero prepara una struttura compatta. Come sviluppi l’alfiere f1? } 5. Bc4
+{ Bc4 punta a f7 e prepara l’arrocco. } 5... Be7 6. O-O Ngf6 7. Re1
+{ La torre sostiene e4 prima di espanderti. } 7... O-O 8. a4 Qc7 9. h3
+{ h3 controlla g4 e prepara lo sviluppo dell’alfiere c1 senza fretta. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "16"]
+[White "Repertorio Bianco"]
+[Black "Hanham e trasposizioni"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "16. Il Nero cambia in d4 dopo Nc3"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Nf6
+4. Nc3 exd4 { Il Nero ha cambiato con un tempo di ritardo. Come riprendi? } 5. Nxd4
+{ Riprendi col cavallo f3. Si rientra nella variante di cambio. } 5... Be7 6. Be2
+{ La stessa posizione richiede la stessa risposta: Be2 e arrocco corto. } 6... O-O 7. O-O Nc6 8.
+Be3 { Sostieni d4 sviluppando l’alfiere c1. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "17"]
+[White "Repertorio Bianco"]
+[Black "Inchiodature e cambi precoci"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "17. Be7 prematura: aprire il centro"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Be7
+{ Il Nero sviluppa l’alfiere prima dei cavalli: come apri subito il centro? } 4. dxe5
+{ dxe5 sfrutta il ritardo nello sviluppo del Nero. Non giocare lo schema Hanham in automatico. }
+4... Nd7
+{ Nd7 difende e5 e prepara lo sviluppo. Puoi aumentare la pressione sul re prima di cambiare altri pedoni? }
+5. Bc4
+{ Bc4 sviluppa un pezzo puntando a f7. Il centro aperto e il ritardo del Nero sono più importanti di prendere subito un altro pedone. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "18"]
+[White "Repertorio Bianco"]
+[Black "Inchiodature e cambi precoci"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "18. Bg4 e Bxf3: pressione su f7"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Bg4
+{ L’alfiere g4 inchioda il cavallo. Il tuo pedone d4 può agire al centro? } 4. dxe5
+{ Cambia in e5: apri le linee mentre il Nero ha ancora poco sviluppo. } 4... Bxf3
+{ Il Nero cambia il cavallo f3: quale pezzo riprende senza indebolire i pedoni? } 5. Qxf3
+{ La donna riprende in f3; osserva la pressione futura su f7. } 5... dxe5 6. Bc4
+{ Bc4 punta a f7 insieme alla donna. } 6... Nf6 7. Qb3
+{ Qb3 aumenta la pressione su f7 e b7. Calcola le difese del Nero prima di catturare un pedone. }
+7... Qe7 8. Nc3 c6 9. Bg5 { Bg5 sviluppa l’alfiere e inchioda Nf6 alla donna e7. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "19"]
+[White "Repertorio Bianco"]
+[Black "Inchiodature e cambi precoci"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "19. Bg4 e cambio delle donne"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Bg4
+4. dxe5 { Apri il centro senza sacrificare il cavallo inchiodato. } 4... dxe5
+{ Il cambio dei pedoni ha liberato la colonna d. Quale cambio obbliga il re nero a muoversi? } 5.
+Qxd8+ { Cambia le donne: il Nero perde il diritto di arroccare. } 5... Kxd8 6. Nxe5
+{ Prendi il pedone e5 ora che la donna è stata cambiata e il cavallo non è più inchiodato. } 6...
+Be6 7. Bc4 Bxc4 8. Nxc4 { Riprendi l’alfiere con il cavallo: non regalare il vantaggio materiale. }
+8... Nc6 9. Nc3 { Completa lo sviluppo e prepara l’arrocco, senza inseguire altri pedoni. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "20"]
+[White "Repertorio Bianco"]
+[Black "Controgambetto e altre difese"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "20. f5 e ripresa di pedone: finale favorevole"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... f5
+{ Il Nero attacca il centro con f5. Quale cambio centrale è disponibile? } 4. dxe5
+{ Cambia in e5: qui analizziamo la risposta dxe5 del Nero. } 4... dxe5 5. Qxd8+
+{ Il cambio delle donne toglie al Nero l’arrocco. } 5... Kxd8 6. Nxe5
+{ Ora puoi catturare e5: sviluppa poi i pezzi invece di tentare un attacco senza donne. } 6... Ke8
+7. Bc4 Nf6 8. Nc3 { Sviluppa il cavallo e prepara l’arrocco: il vantaggio va consolidato. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "21"]
+[White "Repertorio Bianco"]
+[Black "Controgambetto e altre difese"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "21. f5 e fxe4: il centro è tattico"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... f5
+4. dxe5 fxe4 { Il Nero ha catturato e4 e attacca il cavallo f3. Dove lo sviluppi con minacce? } 5.
+Ng5 { Ng5 attiva il cavallo e sostiene la spinta e6. } 5... d5 6. e6
+{ e6 limita il Nero e mantiene un pedone avanzato sostenuto dal cavallo. } 6... Nh6 7. Nc3 c6
+{ Il centro è bloccato e il tuo alfiere f1 deve ancora svilupparsi. Quale preparazione è più utile di una rottura immediata? }
+8. g3
+{ g3 prepara Bg2 e controlla f4. Non aprire automaticamente con f3: prima completa lo sviluppo e valuta il destino del re. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "22"]
+[White "Repertorio Bianco"]
+[Black "Controgambetto e altre difese"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "22. Nc6 e cambio precoce delle donne"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Nc6
+{ Il Nero sostiene e5 con Nc6. Puoi aprire subito la colonna d? } 4. dxe5
+{ Cambia in e5: il pedone d6 è invitato a lasciare la colonna. } 4... dxe5 5. Qxd8+
+{ Cambia le donne e costringi il re nero a muoversi. } 5... Kxd8 6. Bc4
+{ Sviluppa l’alfiere: il cavallo c6 difende e5, quindi non puoi prendere quel pedone senza calcolare. }
+6... Be6 7. Bxe6 fxe6 8. Be3
+{ Be3 sviluppa l’ultimo alfiere e controlla d4. Il Nero ha pedoni doppiati, ma non è una posizione vinta automaticamente. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "23"]
+[White "Repertorio Bianco"]
+[Black "La posizione della foto"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "23. Foto: la ripresa Bxd6 scopre la donna"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Nbd7 6. Bg5 Ne5 7. Qd2 Be7
+{ È la posizione della foto: prepara il re prima dell’attacco. } 8. O-O-O
+{ Arrocca lungo e sviluppa la torre. } 8... O-O 9. f4 Nc6 10. Nxc6 bxc6 11. e5
+{ e5 attacca il cavallo f6. } 11... Nd7 12. exd6 Bxd6
+{ L’alfiere nero ha lasciato e7. Guarda la diagonale g5-f6-e7-d8: quale pezzo è rimasto esposto? }
+13. Bxd8
+{ Bxd8 cattura la donna. Anche dopo Rxd8 il Nero ha dato la donna per un alfiere: non ignorare una tattica concreta per continuare lo sviluppo in automatico. }
+*
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "24"]
+[White "Repertorio Bianco"]
+[Black "Inchiodature e cambi precoci"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "24. Be7 prematura: il Nero riprende dxe5"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3... Be7
+{ L’alfiere nero è uscito prima dei cavalli: controlla la possibilità di aprire il centro. } 4.
+dxe5 { Cambia in e5 prima di svilupparti con mosse generiche. } 4... dxe5 5. Qxd8+
+{ Cambia le donne sulla colonna aperta. } 5... Bxd8 6. Nxe5
+{ Prendi il pedone e5: i pezzi neri non lo difendono. } 6... Be6 7. Bc4 Bxc4 8. Nxc4
+{ Riprendi l’alfiere con il cavallo e conserva il vantaggio materiale. } 8... Nc6 9. Nc3
+{ Completa lo sviluppo del cavallo e prepara l’arrocco. } *
+
+[Event "Anti Philidor - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "25"]
+[White "Repertorio Bianco"]
+[Black "La posizione della foto"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Anti Philidor - Bianco"]
+[ChapterName "25. Nf5 e Bxf5: il Nero salva il cavallo g6"]
+
+1. e4 e5 2. Nf3 d6 { La Philidor difende e5 con d6. Come contesti subito il centro? } 3. d4
+{ d4 attacca e5 e occupa il centro. Il seguito dipende da come il Nero difende o cambia. } 3...
+exd4 4. Nxd4 Nf6 5. Nc3 Nbd7 6. Bg5 Ne5 7. Qd2 c6
+{ Completa la sicurezza del re prima di aprire linee. } 8. O-O-O { Arrocca lungo. } 8... Be7 9. f4
+Ng6 10. Nf5 { Nf5 attacca l’alfiere e7. } 10... Bxf5 11. exf5
+{ Riprendi l’alfiere con il pedone e4: il pedone f5 attacca il cavallo g6. } 11... Nf8
+{ Qui il Nero salva il cavallo in f8. Non puoi più catturare in g6: quale torre può entrare sulla colonna e? }
+12. Re1
+{ La torre d1 si porta in e1. Controlla prima le risposte attive del Nero, senza cercare catture che non esistono più. }
+12... d5 13. Bb5
+{ Bb5 inchioda il pedone c6 al re e8. La posizione richiede gioco attivo al centro. } *

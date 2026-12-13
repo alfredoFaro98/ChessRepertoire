@@ -1,0 +1,666 @@
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "1"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "01. Nxe4 e d5: la difesa principale"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... d5 { d5 attacca l’alfiere c4. Guarda anche il cavallo e4 inchiodato sulla colonna e. } 7. Bxd5
+{ Bxd5 cambia il pedone che attacca l’alfiere. La donna dovrà riprendere. } 7... Qxd5 8. Nc3
+{ Nc3 sviluppa con tempo sulla donna d5: non basta cercare di riprendere il pedone d4. } 8... Qa5
+9. Nxe4 { Nxe4 recupera il cavallo inchiodato e attiva i tuoi pezzi. } 9... Be7 10. Bg5
+{ Porta il alfiere in g5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... O-O 11. Bxe7
+{ Cattura il alfiere in e7. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+11... Nxe7 12. Nxd4
+{ Cattura il pedone in d4. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+12... Qb6 13. Nc3
+{ Porta il cavallo in c3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "2"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "02. La donna ripiega in h5"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... d5 7. Bxd5 Qxd5 8. Nc3 Qh5
+{ La donna si è spostata in h5: non perdere di vista il cavallo e4. } 9. Nxe4
+{ Riprendi il cavallo e4. La donna h5 non impedisce questa cattura. } 9... Be7 10. Bg5
+{ Porta il alfiere in g5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Bg4 11. Bxe7
+{ Cattura il alfiere in e7. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+11... Bxf3 12. gxf3
+{ Cattura il alfiere in f3. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+12... Nxe7 13. Qe2
+{ Porta il donna in e2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "3"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "03. La donna torna in d8"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... d5 7. Bxd5 Qxd5 8. Nc3 Qd8
+{ La donna è tornata in d8. Quale torre può catturare il cavallo e4 con scacco? } 9. Rxe4+
+{ La torre riprende e4 con scacco: continua a sviluppare mentre recuperi il materiale. } 9... Be7
+10. Nxd4
+{ Cattura il pedone in d4. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+10... f5 11. Rf4
+{ Porta il torre in f4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+11... O-O 12. Be3
+{ Porta il alfiere in e3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+12... Ne5 13. Ndb5
+{ Porta il cavallo in b5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "4"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "04. La donna si sposta in c4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... d5 7. Bxd5 Qxd5 8. Nc3 Qc4
+{ La donna c4 punta alla tua torre f1 lungo la diagonale c4-d3-e2-f1. Calcola prima di riprendere e4. }
+9. Nd2 { Nd2 sviluppa il cavallo f3 proteggendo f1 e guadagnando tempo sulla donna c4. } 9... Qb4
+10. Nd5
+{ Porta il cavallo in d5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Qa5 11. c4
+{ Porta il pedone in c4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+11... Bf5 12. Nb3
+{ Porta il cavallo in b3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+12... Qxe1+ 13. Qxe1
+{ Cattura il donna in e1. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "5"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "05. La donna si sposta in d6"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... d5 7. Bxd5 Qxd5 8. Nc3 Qd6
+{ La donna in d6 lascia e4 esposta: controlla il cavallo nero inchiodato. } 9. Nxe4
+{ Riprendi e4 e mantieni attiva la torre sulla colonna e. } 9... Qe6 10. Ng3
+{ Porta il cavallo in g3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Bb4 11. Rxe6+
+{ Cattura il donna in e6. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+11... Bxe6 12. Bd2
+{ Porta il alfiere in d2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+12... Bxd2 13. Qxd2
+{ Cattura il alfiere in d2. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "6"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "06. Nxe4 e Be7: recuperare con la torre"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... Be7 { Be7 interrompe l’inchiodatura ma non difende il cavallo e4. Quale cattura puoi fare? }
+7. Rxe4 { Rxe4 recupera il pezzo e mantiene la torre attiva. } 7... d5
+{ d5 attacca torre e alfiere insieme. C’è un cambio con scacco prima di ritirarsi? } 8. Rxe7+
+{ Rxe7+ elimina l’alfiere e7 con scacco. Dopo Qxe7 puoi catturare il pedone d5 con l’alfiere. }
+8... Qxe7 9. Bxd5
+{ Cattura il pedone in d5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+9... O-O 10. Bf4
+{ Porta il alfiere in f4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Nb4 11. Bc4
+{ Porta il alfiere in c4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "7"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "07. Nxe4 e d6: attenzione al centro"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... d6 { d6 non libera il cavallo dalla colonna e. Puoi riprendere con scacco? } 7. Rxe4+
+{ Rxe4+ recupera il cavallo. Attenzione alle future spinte d5 contro torre e alfiere. } 7... Be7 8.
+Bf1
+{ Bf1 ritira l’alfiere c4 prima di d5: evita che il pedone attacchi insieme alfiere e torre e4. }
+8... d5 9. Re1
+{ Dopo d5 ritira la torre in e1. Aver tolto prima l’alfiere c4 evita una forchetta. } 9... Bg4 10.
+Be2
+{ Porta il alfiere in e2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Bxf3 11. Bxf3
+{ Cattura il alfiere in f3. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "8"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "08. Nxe4 e f5: il pedone non toglie l’inchiodatura"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... f5
+{ Il pedone f5 difende il cavallo e4, ma quel cavallo resta inchiodato al re. Cerca una mossa attiva. }
+7. Bd5
+{ Bd5 sviluppa l’alfiere attaccando e4. Non confondere un pezzo difeso con un pezzo libero di muoversi. }
+7... Be7 8. Ng5
+{ Porta il cavallo in g5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+8... Bxg5 9. Qh5+
+{ Porta il donna in h5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+9... g6 10. Qxg5
+{ Cattura il alfiere in g5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+10... Qxg5 11. Bxg5
+{ Cattura il donna in g5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "9"]
+[White "Repertorio Bianco"]
+[Black "Attacco Max Lange"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "09. d5 e Be6: sviluppo con scacco"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Bc5 { Il Nero sviluppa l’alfiere senza catturare e4. Quale spinta centrale attacca Nf6? } 6.
+e5
+{ e5 attacca il cavallo f6 e avvia l’Attacco Max Lange. La risposta d5 del Nero richiede calcolo concreto. }
+6... d5
+{ d5 attacca l’alfiere c4 e risponde all’attacco sul cavallo f6. Qui la posizione è concreta. } 7.
+exf6 { exf6 cattura il cavallo: il Nero può rispondere prendendo il tuo alfiere c4. } 7... dxc4
+{ Il Nero ha catturato l’alfiere, ma ha aperto la colonna e. Quale sviluppo arriva con scacco? } 8.
+Re1+ { Re1+ sviluppa la torre con scacco. Il pedone f6 è ancora utile per l’attacco. } 8... Be6 9.
+Ng5
+{ Ng5 attacca l’alfiere e6 e sostiene le operazioni al centro. Calcola: non è un sacrificio da ripetere a memoria in altre posizioni. }
+9... Qd5 10. Nc3
+{ Porta il cavallo in c3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Qf5 11. Nce4
+{ Porta il cavallo in e4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+11... O-O-O 12. Nxe6
+{ Cattura il alfiere in e6. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+12... fxe6 13. g4
+{ Porta il pedone in g4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+13... Qe5 14. fxg7
+{ Cattura il pedone in g7. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "10"]
+[White "Repertorio Bianco"]
+[Black "Attacco Max Lange"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "10. Be6 e Qxf6: la donna entra in gioco"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Bc5 { Il Nero sviluppa l’alfiere senza catturare e4. Quale spinta centrale attacca Nf6? } 6.
+e5
+{ e5 attacca il cavallo f6 e avvia l’Attacco Max Lange. La risposta d5 del Nero richiede calcolo concreto. }
+6... d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5 Qxf6
+{ La donna ha catturato f6. L’alfiere e6 è attaccato dal cavallo g5: quale cambio apre linee? } 10.
+Nxe6 { Nxe6 elimina l’alfiere e6. Dopo la ripresa di pedone controlla gli scacchi della donna. }
+10... fxe6 11. Qh5+
+{ Porta il donna in h5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+11... Qf7 12. Qxc5
+{ Cattura il alfiere in c5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+12... c3 13. bxc3
+{ Cattura il pedone in c3. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+13... Rf8 14. f3
+{ Porta il pedone in f3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "11"]
+[White "Repertorio Bianco"]
+[Black "Attacco Max Lange"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "11. Il cavallo si ritira in e4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Bc5 { Il Nero sviluppa l’alfiere senza catturare e4. Quale spinta centrale attacca Nf6? } 6.
+e5
+{ e5 attacca il cavallo f6 e avvia l’Attacco Max Lange. La risposta d5 del Nero richiede calcolo concreto. }
+6... Ne4 { Ne4 non risolve il ritardo di sviluppo del re nero. Quale torre può entrare con tempo? }
+7. Re1
+{ Re1 attacca il cavallo e4 lungo la colonna aperta. Valuta sempre gli scacchi e le catture del Nero. }
+7... Nxf2 8. Kxf2
+{ Cattura il cavallo in f2. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+8... h6 9. Kg1
+{ Porta il re in g1 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+9... O-O 10. Nbd2
+{ Porta il cavallo in d2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... d5 11. exd6
+{ Cattura il pedone in d6. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "12"]
+[White "Repertorio Bianco"]
+[Black "Attacco Max Lange"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "12. Il cavallo si ritira in g4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Bc5 { Il Nero sviluppa l’alfiere senza catturare e4. Quale spinta centrale attacca Nf6? } 6.
+e5
+{ e5 attacca il cavallo f6 e avvia l’Attacco Max Lange. La risposta d5 del Nero richiede calcolo concreto. }
+6... Ng4 { Il cavallo si ritira in g4: devi recuperare subito d4 o usare il centro? } 7. c3
+{ c3 attacca il pedone d4 e prepara lo sviluppo. Non lasciare che il pedone avanzato blocchi tutti i tuoi pezzi. }
+7... d5 8. Bb5
+{ Porta il alfiere in b5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+8... dxc3 9. Nxc3
+{ Cattura il pedone in c3. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+9... O-O 10. Bxc6
+{ Cattura il cavallo in c6. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+10... bxc6 11. h3
+{ Porta il pedone in h3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "13"]
+[White "Repertorio Bianco"]
+[Black "Attacco Max Lange"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "13. Il Nero gioca d6 al posto di d5"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Bc5 { Il Nero sviluppa l’alfiere senza catturare e4. Quale spinta centrale attacca Nf6? } 6.
+e5
+{ e5 attacca il cavallo f6 e avvia l’Attacco Max Lange. La risposta d5 del Nero richiede calcolo concreto. }
+6... d6 { d6 non mette al sicuro il cavallo f6 attaccato dal pedone e5. Controlla la cattura. } 7.
+exf6
+{ Prendi il cavallo f6. Le successive riprese del Nero non cancellano il vantaggio materiale. }
+7... Qxf6 8. Nbd2
+{ Porta il cavallo in d2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+8... Bf5 9. Re1+
+{ Porta il torre in e1 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+9... Ne5 10. Nb3
+{ Porta il cavallo in b3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Bg4 11. Nxc5
+{ Cattura il alfiere in c5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "14"]
+[White "Repertorio Bianco"]
+[Black "Altre difese alla quinta mossa"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "14. d5 subito: chiarire il centro"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... d5 { Il Nero spinge d5 prima di catturare e4: chiarisci il centro. } 6. exd5
+{ exd5 cambia il pedone centrale e apre linee per i pezzi. } 6... Nb4 7. Bb5+
+{ Bb5+ sposta l’alfiere con scacco: sfrutta il re nero al centro prima di pensare a catturare d4. }
+7... Bd7 8. Qe1+
+{ Porta il donna in e1 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+8... Qe7 9. d6
+{ Porta il pedone in d6 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+9... Qxe1 10. Rxe1+
+{ Cattura il donna in e1. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "15"]
+[White "Repertorio Bianco"]
+[Black "Altre difese alla quinta mossa"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "15. Be7: sviluppo prima del recupero"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Be7
+{ Il Nero sviluppa Be7 senza catturare e4. Quale torre può aumentare la pressione sul centro? } 6.
+Re1
+{ Re1 sostiene e4 e l’eventuale avanzata e5. La ripresa del pedone d4 può arrivare dopo: non c’è bisogno di affrettarla. }
+6... d6 7. Nxd4
+{ Cattura il pedone in d4. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+7... Nxd4 8. Qxd4
+{ Cattura il cavallo in d4. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+8... O-O 9. Nc3
+{ Porta il cavallo in c3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+9... Ng4 10. h3
+{ Porta il pedone in h3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "16"]
+[White "Repertorio Bianco"]
+[Black "Altre difese alla quinta mossa"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "16. h6: sfruttare il tempo di sviluppo"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... h6 { h6 non sviluppa un pezzo né risolve la tensione al centro. Come guadagni tempo su Nf6? }
+6. e5 { e5 attacca il cavallo. Il Nero può reagire al centro: continua a calcolare. } 6... d5 7.
+Bb5
+{ Porta il alfiere in b5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+7... Nd7 8. Re1
+{ Porta il torre in e1 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+8... Nc5 9. Nxd4
+{ Cattura il pedone in d4. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+9... Bd7 10. Bxc6
+{ Cattura il cavallo in c6. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "17"]
+[White "Repertorio Bianco"]
+[Black "Altre difese alla quinta mossa"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "17. d6: il Nero consolida d4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... d6 { Il Nero consolida il pedone con d6. Puoi riprenderlo sviluppando un pezzo? } 6. Nxd4
+{ Nxd4 recupera il pedone e occupa il centro. } 6... Be7 7. Nc3
+{ Porta il cavallo in c3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+7... O-O 8. a4
+{ Porta il pedone in a4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+8... Nxd4 9. Qxd4
+{ Cattura il cavallo in d4. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+9... Be6 10. a5
+{ Porta il pedone in a5 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "18"]
+[White "Repertorio Bianco"]
+[Black "Attacco Max Lange"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "18. Il Nero riprende in f6 col pedone"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Bc5 { Il Nero sviluppa l’alfiere senza catturare e4. Quale spinta centrale attacca Nf6? } 6.
+e5
+{ e5 attacca il cavallo f6 e avvia l’Attacco Max Lange. La risposta d5 del Nero richiede calcolo concreto. }
+6... d5 7. exf6 gxf6
+{ Il Nero riprende in f6 col pedone g e lascia il centro aperto. Quale sviluppo attacca il cavallo c6? }
+8. Bb5
+{ Bb5 sviluppa l’alfiere con pressione su c6. Rispetta comunque le possibilità di controgioco del Nero. }
+8... O-O 9. c3
+{ Porta il pedone in c3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+9... dxc3 10. Nxc3
+{ Cattura il pedone in c3. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+10... Ne5 11. Nxe5
+{ Cattura il cavallo in e5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+11... fxe5 12. Qxd5
+{ Cattura il pedone in d5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "19"]
+[White "Repertorio Bianco"]
+[Black "Attacco Max Lange"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "19. Il re va in f8 sullo scacco"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Bc5 { Il Nero sviluppa l’alfiere senza catturare e4. Quale spinta centrale attacca Nf6? } 6.
+e5
+{ e5 attacca il cavallo f6 e avvia l’Attacco Max Lange. La risposta d5 del Nero richiede calcolo concreto. }
+6... d5 7. exf6 dxc4 8. Re1+ Kf8
+{ Il re ha rinunciato all’arrocco andando in f8. Il tuo pedone f6 può catturare con scacco? } 9.
+fxg7+
+{ fxg7+ cattura il pedone g7 e costringe il re a un’altra decisione. Nf6 è già stato catturato: non cercare un’inchiodatura di un cavallo che non c’è più. }
+9... Kxg7 10. Nbd2
+{ Porta il cavallo in d2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+10... Bg4 11. Ne4
+{ Porta il cavallo in e4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+11... Be7 12. h3
+{ Porta il pedone in h3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+12... Bh5 13. Ng3
+{ Porta il cavallo in g3 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "20"]
+[White "Repertorio Bianco"]
+[Black "Altre difese alla quinta mossa"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "20. Ne5: controllare i pezzi indifesi"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Ne5 { Il cavallo c6 è andato in e5. Prima di fare altre mosse, controlla se è difeso. } 6.
+Nxe5
+{ Nxe5 cattura il cavallo esposto. Non restituire il vantaggio cercando un matto che non c’è. }
+6... d5 7. exd5
+{ Cattura il pedone in d5. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+7... Bd6 8. f4
+{ Porta il pedone in f4 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+8... O-O 9. Qxd4
+{ Cattura il pedone in d4. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+9... Re8 10. Kh1
+{ Porta il re in h1 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*
+
+[Event "Gambetto Scozzese - Repertorio del Bianco"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "21"]
+[White "Repertorio Bianco"]
+[Black "Gambetto accettato"]
+[Result "*"]
+[Orientation "white"]
+[StudyName "Gambetto Scozzese - Bianco"]
+[ChapterName "21. Qa5 e Be6: l’impianto classico"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+{ I due cavalli neri sono sviluppati. In questo repertorio scegli il gioco centrale immediato. } 4.
+d4 { d4 contesta il centro e apre la diagonale dell’alfiere c1. } 4... exd4
+{ Il Nero ha catturato d4. In questo gambetto scegli prima la sicurezza del re. } 5. O-O
+{ Arrocca: è la posizione della tua foto. Accetti temporaneamente il pedone in meno per attivare i pezzi. }
+5... Nxe4
+{ Il cavallo cattura e4, ma il re nero è ancora sulla colonna e. Quale torre puoi attivare? } 6.
+Re1
+{ Re1 attacca il cavallo e4 inchiodato al re. Prima di raccogliere materiale sfrutta lo sviluppo con tempo. }
+6... d5 7. Bxd5 Qxd5 8. Nc3 Qa5 9. Nxe4 Be6
+{ Be6 sviluppa l’alfiere contro il tuo cavallo e4. Come mantieni l’attività con un tempo sul difensore? }
+10. Neg5
+{ Neg5 porta il cavallo e4 in g5 e attacca l’alfiere e6. Il cavallo f3 resta vicino al tuo re. }
+10... O-O-O 11. Nxe6
+{ Cattura il alfiere in e6. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+11... fxe6 12. Rxe6
+{ Cattura il pedone in e6. Prima della mossa successiva controlla le possibili riprese e gli scacchi del Nero. }
+12... Qd5 13. Qe2
+{ Porta il donna in e2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+13... h6 14. Bd2
+{ Porta il alfiere in d2 mantenendo i pezzi coordinati. Ricalcola le minacce dopo la risposta del Nero. }
+*

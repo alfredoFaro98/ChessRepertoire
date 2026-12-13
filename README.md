@@ -712,6 +712,40 @@ Stockfish 19; non costituiscono un albero esaustivo di tutte le risposte bianche
 .\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/anti-e3-vant-kruijs-nero.pgn --name "Anti 1.e3 · Van’t Kruijs" --black --description "Repertorio del Nero contro 1.e3: centro con d5, sviluppo e trasposizioni nel Rifiutato; 20 linee con indizi e spiegazioni."
 ```
 
+Contro la **Philidor**, `repertoire/data/anti-philidor-bianco.pgn` propone
+25 linee per il Bianco con 3.d4. Include la posizione fornita dall’utente dopo
+`1.e4 e5 2.Nf3 d6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Nbd7 6.Bg5 Ne5 7.Qd2 Be7`,
+le strutture Hanham, i fianchetti, ...Bg4 e ...f5. Le risposte del Bianco sono
+coerenti tra le linee anche dopo trasposizioni; indizi e spiegazioni restano
+legati alla posizione corretta. Mosse e tattiche sono state controllate con
+Stockfish 19. Il pacchetto contiene anche risposte a errori del Nero, senza
+presentarle come continuazioni forzate contro ogni difesa.
+
+Riferimento per la classificazione e le famiglie principali:
+[Philidor Defence](https://en.wikipedia.org/wiki/Philidor_Defence).
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/anti-philidor-bianco.pgn --name "Anti Philidor · Bianco" --description "Repertorio del Bianco contro la Philidor con 3.d4: 25 linee con indizi e spiegazioni."
+```
+
+Il **Gambetto Scozzese** è in `repertoire/data/gambetto-scozzese-bianco.pgn`:
+21 linee per il Bianco dall’ordine della foto
+`1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d4 exd4 5.O-O`. Il pacchetto segue questo
+ordine italiano, senza aggiungere una diversa scelta bianca alla terza mossa.
+Copre ...Nxe4 con Re1 e la difesa ...d5, l’Attacco Max Lange contro ...Bc5,
+gli spostamenti di donna e le altre difese alla quinta mossa. Gli indizi
+precedono le scelte chiave; le spiegazioni seguono la propria mossa.
+
+Legalità, coerenza delle risposte bianche e continuazioni sono state controllate
+con Stockfish 19. Il gambetto offre attività e richiede calcolo: le linee non
+promettono un vantaggio forzato contro ogni risposta del Nero.
+Riferimenti: [Scotch Game, sezione Scotch Gambit](https://en.wikipedia.org/wiki/Scotch_Game#Scotch_Gambit),
+[ordine con 5.O-O Nxe4](https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Bc4/3...Nf6/4._d4/4...exd4/5._O-O/5...Nxe4).
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/gambetto-scozzese-bianco.pgn --name "Gambetto Scozzese · Bianco" --description "Repertorio del Bianco con Bc4, d4 e O-O: gambetto accettato, Re1, Attacco Max Lange e altre difese; 21 linee con indizi e spiegazioni."
+```
+
 ## Alternative del repertorio e prosecuzione dell’allenamento
 
 Se una risposta diversa da quella attesa è prevista in un’altra linea della
