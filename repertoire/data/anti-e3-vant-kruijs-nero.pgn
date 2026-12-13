@@ -1,0 +1,413 @@
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "1"]
+[White "Gambetto di Donna"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "01. d4 e c4: fianchetto nel Rifiutato"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. d4 Nf6 3. c4
+{ Il Bianco offre il pedone c4: quale struttura del tuo repertorio puoi raggiungere? } 3... e6
+{ Sostieni d5 con e6: ora siamo nel Gambetto di Donna Rifiutato, con e3 già giocata. } 4. Nc3 Be7
+5. Nf3 O-O 6. Be2 { Come prepari lo sviluppo dell’alfiere c8? } 6... b6
+{ b6 prepara Bb7. Con e3 già giocata il Bianco non ha la consueta uscita diretta Bg5 dell’alfiere c1. }
+7. O-O Bb7 { L’alfiere b7 controlla la diagonale lunga, mentre mantieni d5. } 8. b3 c5 9. Bb2 Nc6
+{ Il centro d5-e6 e la spinta c5 sono gli stessi temi del tuo Rifiutato. Questa linea usa il fianchetto in b7, senza richiedere la variante con Bg5 della raccolta Anti d4. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "2"]
+[White "Gambetto di Donna"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "02. d4 e c4: sviluppo tranquillo con Bd3"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. d4 Nf6 3. c4 e6 4. Nc3 Be7 5. Nf3 O-O 6. Bd3
+{ Il Bianco ha sviluppato l’alfiere senza inchiodare il cavallo. Come contesti d4? } 6... c5
+{ La spinta c5 colpisce d4. Non restare passivo dietro il centro bianco. } 7. O-O Nc6 8. b3 b6
+{ Prepari Bb7; completa lo sviluppo prima di cercare combinazioni. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "3"]
+[White "Gambetto di Donna"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "03. cxd5: riprendere nel centro"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. d4 Nf6 3. c4 e6 4. Nc3 Be7 5. Nf3 O-O 6. cxd5
+{ Il Bianco ha cambiato in d5. Con quale pedone mantieni un saldo appoggio centrale? } 6... exd5
+{ Riprendi da e6: il pedone c7 resta disponibile per sostenere d5. } 7. Bd3 c6 8. O-O Re8
+{ La torre occupa la colonna e; prepara lo sviluppo dell’alfiere c8 secondo la posizione. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "4"]
+[White "Sistemi con d4"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "04. Colle: reagire con c5"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. d4 Nf6 3. Nf3 e6 4. Bd3
+{ Il Bianco prepara c3 ed e4. Come metti subito pressione al suo centro? } 4... c5
+{ La spinta c5 è la tua reazione centrale. Non serve cercare una confutazione di e3. } 5. c3 Nc6 6.
+Nbd2 Bd6 7. O-O O-O 8. dxc5 Bxc5
+{ Riprendi sviluppando l’alfiere e continua a controllare le case centrali. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "5"]
+[White "Sistemi con d4"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "05. Stonewall: d4, e3 e f4"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. d4 Nf6 3. Bd3 e6 4. f4 { I pedoni d4-e3-f4 annunciano lo Stonewall: dove devi reagire? } 4... c5
+{ Attacca d4 con c5 prima che il Bianco inizi l’attacco sull’ala di re. } 5. c3 Nc6 6. Nf3 Bd6 7.
+O-O O-O 8. Ne5
+{ Il cavallo arriva in e5. Puoi aumentare la pressione senza cambiare automaticamente? } 8... Qc7
+{ La donna sostiene l’alfiere d6 contro e5. Prima di aprire linee, valuta sempre anche la sicurezza del re. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "6"]
+[White "Sistemi senza d4 immediata"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "06. f4: sviluppo contro la Bird"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. f4 { Il Bianco controlla e5 con f4. Serve inseguire i suoi pedoni? } 2... Nf6
+{ Sviluppa il cavallo: controlli e4 e sostieni d5 senza creare debolezze. } 3. Nf3 e6 4. b3 Be7 5.
+Bb2 O-O 6. Be2 c5 { Con il re al sicuro, contesti il centro con c5. } 7. O-O Nc6
+{ Completa lo sviluppo e sorveglia l’avanzata Ne5: f4 non è una mossa da punire a tutti i costi. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "7"]
+[White "Sistemi con d4"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "07. Nf3 e d4: riconoscere la trasposizione"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Nf3 Nf6 3. d4 { È cambiato l’ordine delle mosse, ma riconosci la struttura? } 3... e6
+{ Questa posizione è la stessa raggiunta dopo 2.d4 Nf6 3.Nf3: valgono gli stessi piani. } 4. Bd3 c5
+5. c3 Nc6 6. Nbd2 Bd6 7. O-O O-O
+{ Il re è al sicuro. Controlla la preparazione di e4 e scegli le aperture di centro con attenzione. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "8"]
+[White "Sistemi senza d4 immediata"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "08. Nf3 e b3: non lasciare il centro"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Nf3 Nf6 3. b3
+{ Il Bianco prepara il fianchetto: come completi lo sviluppo mantenendo il centro? } 3... e6
+{ Sostieni d5 e liberi l’alfiere f8. Non occorre inseguire l’alfiere b2. } 4. Bb2 Be7 5. Be2 O-O 6.
+O-O c5 { Guadagni spazio con c5, mantenendo d5 come punto d’appoggio. } 7. d4 Nc6
+{ Il cavallo aumenta il controllo di d4 ed e5: la posizione si gioca con piani centrali. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "9"]
+[White "Sistemi senza d4 immediata"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "09. b3 subito: lo stesso impianto"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. b3
+{ Il Bianco vuole sviluppare l’alfiere sulla diagonale b2-h8. Come rispondi senza indebolire il re? }
+2... Nf6 { Sviluppa Nf6 e mantieni il centro. } 3. Bb2 e6 4. Nf3 Be7 5. Be2 O-O 6. O-O c5
+{ La spinta c5 occupa spazio e prepara la pressione su un futuro d4. È lo stesso impianto della linea con Nf3 prima di b3. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "10"]
+[White "Deviazioni centrali"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "10. c4: ritorno al Gambetto di Donna"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. c4 { Il Bianco attacca d5 con c4. Puoi difenderlo sviluppando un pezzo? } 2... Nf6
+{ Nf6 difende d5. Prepari e6 e una struttura del Gambetto di Donna Rifiutato. } 3. Nc3 e6 4. Nf3
+Be7 5. d4 { Con d4 il Bianco completa il centro: riconosci la trasposizione? } 5... O-O 6. Bd3 c5
+{ La rottura c5 attacca d4: non dipende dal nome dato all’apertura alla prima mossa. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "11"]
+[White "Deviazioni centrali"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "11. c4 e cxd5 prima di d4"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. c4 Nf6 3. cxd5 { Il pedone e non è ancora in e6. Quale pezzo può riprendere in d5? } 3... Nxd5
+{ Il cavallo riprende il pedone e occupa una casa centrale. Non inventare una ripresa di pedone che non esiste. }
+4. Nc3 e6 5. Nf3 Be7 6. d4 O-O 7. Bd3 c5
+{ Contesti d4 con c5. Se il Bianco cambia il cavallo d5, ricontrolla la struttura dei pedoni prima di scegliere il piano. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "12"]
+[White "Sistemi con d4"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "12. c3: preparazione del Colle"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. c3 { c3 prepara d4 ma non sviluppa un pezzo. Come procedi? } 2... Nf6
+{ Sviluppa Nf6: non c’è bisogno di spingere subito un pedone laterale. } 3. d4 e6 4. Bd3 c5
+{ Appena appare il centro d4-e3, lo attacchi con c5. } 5. Nf3 Nc6 6. Nbd2 Bd6 7. O-O O-O
+{ È una trasposizione del Colle: gli stessi pezzi e pedoni significano gli stessi piani, anche con un ordine diverso. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "13"]
+[White "Sistemi senza d4 immediata"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "13. d3 e g3: sviluppo contro il fianchetto"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. d3 Nf6 3. Nf3 e6 4. g3 { Il Bianco prepara Bg2. Devi già avviare un attacco sul suo re? } 4...
+Be7
+{ Sviluppa l’alfiere e prepara l’arrocco: la sicurezza del re viene prima delle spinte laterali. }
+5. Bg2 O-O 6. O-O c5 7. Nbd2 Nc6
+{ Hai spazio e sviluppo. Sorveglia e4 e d4 senza aprire il centro prima di averne valutato i cambi. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "14"]
+[White "Deviazioni centrali"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "14. Nc3 seguito da d4"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Nc3 { Il cavallo c3 controlla d5: quale sviluppo difende il centro? } 2... Nf6
+{ Nf6 sostiene d5; e6 arriverà prima di completare lo sviluppo. } 3. Nf3 e6 4. d4 Be7 5. Bd3 O-O 6.
+O-O c5 { Reagisci con c5 contro d4, senza farti distrarre dall’ordine insolito delle mosse. } 7. b3
+Nc6 { Sviluppo completato: valuta la tensione in d4 prima di cambiare o avanzare pedoni. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "15"]
+[White "Il Bianco perde un tempo con e4"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "15. Nc3 ed e4: cambiare il pedone centrale"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Nc3 Nf6 3. e4
+{ Il pedone e ha impiegato due mosse per arrivare in e4. Puoi accettare il cambio? } 3... dxe4
+{ Cattura in e4. Il cavallo f6 ti permette di rispondere a Nxe4. } 4. Nxe4 Nxe4
+{ Cambia il cavallo che ha ripreso: il Nero rimane con un pedone in più. } 5. d3
+{ Il pedone d3 attacca il cavallo. Serve salvarlo prima di continuare lo sviluppo. } 5... Nf6
+{ Ritira il cavallo in f6: il vantaggio materiale non giustifica perdere un pezzo. } 6. Nf3 Nc6 7.
+Be2 e5
+{ Occupare e5 sviluppa l’iniziativa e libera l’alfiere f8. Continua con sviluppo e arrocco. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "16"]
+[White "Il Bianco perde un tempo con e4"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "16. e4 subito: non temere la ripresa di cavallo"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. e4 { Il Bianco avanza lo stesso pedone due volte. Quale cambio centrale è disponibile? } 2...
+dxe4 { Prendi e4: il Bianco dovrà spendere tempi per recuperare il pedone. } 3. Nc3 Nf6 4. Nxe4
+Nxe4
+{ La stessa posizione della linea con Nc3 prima di e4: cambia il cavallo e conserva il pedone in più. }
+5. d3 Nf6 6. Nf3 Nc6
+{ Sviluppa un altro pezzo. Non cercare di vincere subito: evita controgioco e prepara l’arrocco. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "17"]
+[White "Uscite precoci di donna"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "17. Qh5 e ritirata: sviluppare con tempo"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Qh5 { La donna attacca d5. Quale sviluppo difende il pedone e attacca la donna? } 2... Nf6
+{ Nf6 fa entrambe le cose: il cavallo difende d5 e attacca h5. } 3. Qd1 e5
+{ Dopo la ritirata occupi anche e5. Non è matto forzato: sfrutta il tempo per sviluppare i pezzi. }
+4. d4 Nc6 5. Nf3 Bd6 6. Be2 O-O
+{ Arrocca prima di lanciare i pedoni: il vantaggio di tempi si usa mettendo i pezzi in gioco. } *
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "18"]
+[White "Uscite precoci di donna"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "18. Qf3: sviluppare l’alfiere con tempo"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Qf3 { La donna è uscita presto, ma non puoi attaccarla con una mossa qualsiasi. Come sviluppi? }
+2... Nf6 { Nf6 sostiene d5 e prepara lo sviluppo. Dopo Qf3, Bc4 sarebbe esposto al pedone d5. } 3.
+b3 e5 4. Bb2 Bd6 5. d4
+{ Prima di cambiare o spingere e5, quale pezzo può svilupparsi attaccando la donna? } 5... Bg4
+{ Bg4 sviluppa l’alfiere c8 con tempo sulla donna f3. Il cavallo f6 protegge l’alfiere in g4. } 6.
+Qg3 { La donna g3 attacca l’alfiere g4, ma quel pezzo è difeso: puoi agire al centro? } 6... exd4
+{ Prendi il pedone d4. La donna non può catturare impunemente l’alfiere g4, protetto dal cavallo. Controlla ora le possibilità dxe3 e Bb4+ prima di arroccare. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "19"]
+[White "Scacchi e pezzi esposti"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "19. Bb5+: parare sviluppando il centro"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Bb5+ { È scacco: puoi ignorarlo per continuare il tuo schema? } 2... c6
+{ No: c6 para lo scacco e attacca l’alfiere, sostenendo d5. } 3. Be2 e5
+{ Con l’alfiere ritirato puoi occupare e5. } 4. d4
+{ Il Bianco attacca il pedone e5. Quale avanzata lo mette al sicuro e impedisce Nf3? } 4... e4
+{ e4 guadagna spazio e controlla f3; il pedone d5 la sostiene. Il cavallo g1 dovrà cercare un altro percorso. }
+5. c4 Nf6 6. Nc3 Bd6 7. Bd2 O-O
+{ Arrocca. Lo scacco prematuro non ti ha costretto a rinunciare al centro. } 8. Qc2 Re8
+{ Sviluppa la torre sulla colonna e. Le spinte d5 ed e4 richiedono attenzione alla tensione creata da c4. }
+*
+
+[Event "Anti 1.e3 - Repertorio del Nero"]
+[Site "?"]
+[Date "2026.12.13"]
+[Round "20"]
+[White "Scacchi e pezzi esposti"]
+[Black "Repertorio Nero"]
+[Result "*"]
+[Orientation "black"]
+[StudyName "Anti 1.e3 - Van’t Kruijs"]
+[ChapterName "20. Bc4??: il pedone d5 può catturare"]
+
+1. e3 { Il Bianco prepara d4 ma non occupa il centro. Come prendi spazio senza creare debolezze? }
+1... d5
+{ Occupa d5 e libera l’alfiere c8. Sviluppa i pezzi e riconosci le eventuali trasposizioni: 1.e3 non è un errore decisivo. }
+2. Bc4
+{ L’alfiere arriva in c4. Prima di pensare a un matto su f7, controlla: quale pedone nero lo attacca? }
+2... dxc4 { Il pedone d5 cattura l’alfiere in c4: il Bianco ha lasciato un pezzo in presa. } 3. Na3
+e5 4. Nxc4 Nc6
+{ Il Bianco ha recuperato il pedone c4, ma non l’alfiere: hai un alfiere per un pedone. Il cavallo c6 sostiene e5; continua sviluppando i pezzi e mettendo al sicuro il re. }
+*

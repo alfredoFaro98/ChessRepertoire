@@ -695,6 +695,23 @@ Per aggiungerlo alla raccolta Anti Pirc, conservando eventuali progressi:
 .\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/anti-pirc-150-attack-bianco.pgn --name "Anti Pirc"
 ```
 
+Contro **1.e3 (Van’t Kruijs)** il pacchetto
+`repertoire/data/anti-e3-vant-kruijs-nero.pgn` propone 20 linee originali per il
+Nero con **1...d5**, con indizi dopo le mosse del Bianco e spiegazioni dopo le
+risposte del Nero. Copre i rientri nel Gambetto di Donna Rifiutato, Colle,
+Stonewall, b3/g3, c4, Nc3, e4 ritardata, scacchi di alfiere e uscite di donna.
+Le risposte sono coerenti anche nelle trasposizioni. Il repertorio non tratta
+1.e3 come un errore decisivo: sviluppa i pezzi e contesta il centro.
+
+Il nome e le risposte iniziali sono consultabili
+nell’[esploratore Lichess](https://lichess.org/opening/Vant_Kruijs_Opening/e3).
+Le linee didattiche del pacchetto sono state controllate per legalità e con
+Stockfish 19; non costituiscono un albero esaustivo di tutte le risposte bianche.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_opening_repertoire repertoire/data/anti-e3-vant-kruijs-nero.pgn --name "Anti 1.e3 · Van’t Kruijs" --black --description "Repertorio del Nero contro 1.e3: centro con d5, sviluppo e trasposizioni nel Rifiutato; 20 linee con indizi e spiegazioni."
+```
+
 ## Alternative del repertorio e prosecuzione dell’allenamento
 
 Se una risposta diversa da quella attesa è prevista in un’altra linea della
