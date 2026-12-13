@@ -22,7 +22,7 @@ function harness(position=false,existing=[],scenario={}) {
   const data={frames,moves,analyses:existing,is_position:position,engine_name:scenario.engineName,side:scenario.side || '',players:scenario.players};
   $('game-data').textContent=JSON.stringify(data);$('game-urls').textContent=JSON.stringify({analysis:'/analysis/',settings:'/settings/'});
   $('evalChart').clientWidth=scenario.chartWidth || 600;
-  $('showBestMove').checked=/<input\b[^>]*id="showBestMove"[^>]*\bchecked\b/.test(template);
+  $('reviewStatus').hidden=/<p\b[^>]*id="reviewStatus"[^>]*\bhidden\b/.test(template);
   class Runner {
     constructor(options){this.options=options;this.running=false;runner=this;}
     run(config){runs.push(config);this.running=true;return new Promise(resolve=>{this.resolve=resolve;});}
@@ -40,7 +40,7 @@ function harness(position=false,existing=[],scenario={}) {
 }
 test('an unanalysed game starts automatically and never displays an empty chart as a completed result',async()=>{
   const h=harness();assert.equal(h.runs.length,1);assert.deepEqual(Array.from(h.runs[0].indices),[0,1,2]);
-  assert.equal(h.nodes.get('showBestMove').checked,true);
+  assert.equal(h.nodes.has('showBestMove'),false);
   assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,'');
   assert.equal(h.nodes.get('evalChart').hidden,true);assert.match(h.nodes.get('chartEmptyTitle').textContent,/calcolando/);
   h.runner.finish(0);await new Promise(setImmediate);
@@ -51,7 +51,7 @@ test('an unanalysed game starts automatically and never displays an empty chart 
 test('a partial review remains paused on reopening and exposes a resume button next to the chart',()=>{
   const h=harness(false,[{ply:0,cp:20,mate:null,pv:['e2e4'],depth:14,movetime:500}]);
   assert.equal(h.runs.length,0);assert.equal(h.nodes.get('startChartReview').hidden,false);
-  assert.equal(h.nodes.get('reviewStatus').textContent,'1/3 posizioni già salvate.');
+  assert.equal(h.nodes.get('reviewStatus').hidden,true);
 });
 
 test('a complete legacy review exposes an engine upgrade instead of claiming it is current',()=>{
@@ -71,7 +71,6 @@ test('a single FEN analyses only position zero and shows its variation without e
 });
 
 const analysis=(ply,pv)=>({ply,cp:20,mate:null,pv,depth:14,movetime:500});
-function toggleBest(h,checked){h.nodes.get('showBestMove').checked=checked;h.nodes.get('showBestMove').listeners.change();}
 
 test('Nf3 displays the knight on f3, Black to move and the score after Nf3 with comparison enabled',()=>{
   const h=harness(false,[analysis(2,['g1f3']),{...analysis(3,['b8c6']),cp:42}],{
@@ -85,10 +84,8 @@ test('Nf3 displays the knight on f3, Black to move and the score after Nf3 with 
   assert.equal(board.turn(),'b');
   assert.equal(h.squares.get('f3').attrs['data-review-symbol'],'★');
   assert.equal(h.nodes.get('positionScore').textContent,'42');
-  toggleBest(h,false);
   assert.equal(h.boardState.fen,h.frames[3].fen);
-  assert.equal(h.nodes.get('positionScore').textContent,'42');
-  h.nodes.get('gameFlip').listeners.click();toggleBest(h,true);
+  h.nodes.get('gameFlip').listeners.click();
   assert.equal(h.boardState.fen,h.frames[3].fen);
   assert.equal(h.squares.get('f3').attrs['data-review-symbol'],'★');
 });
@@ -114,7 +111,7 @@ test('default comparison keeps the played piece and every verdict on its destina
   for(const [category,symbol] of Object.entries({best:'★',good:'✓',inaccuracy:'?!',mistake:'?',blunder:'??'})) {
     const h=harness(false,[analysis(0,['d2d4'])],{review:{category,quality:category}});
     h.nodes.get('gameNext').listeners.click();
-    assert.equal(h.nodes.get('showBestMove').checked,true);
+    assert.equal(h.nodes.has('showBestMove'),false);
     assert.equal(h.boardState.fen,h.frames[1].fen);
     assert.equal(new Chess(h.boardState.fen).get('e4').type,'p');
     assert.equal(new Chess(h.boardState.fen).get('e2'),null);
@@ -127,28 +124,23 @@ test('default comparison keeps the played piece and every verdict on its destina
   }
 });
 
-test('toggling the best-move comparison never changes the played position or its verdict',()=>{
+test('the best-move arrow stays visible during navigation without changing the played position or verdict',()=>{
   const h=harness(false,[analysis(0,['d2d4'])],{review:{category:'inaccuracy',quality:'Imprecisione'}});
-  toggleBest(h,false);
   h.nodes.get('gameNext').listeners.click();
   assert.equal(h.boardState.fen,h.frames[1].fen);
   assert.equal(h.squares.get('e4').attrs['data-review-symbol'],'?!');
-  toggleBest(h,true);
-  assert.equal(h.boardState.fen,h.frames[1].fen);
-  assert.match(h.nodes.get('bestMoveStatus').textContent,/Era meglio: 1\. d4/);
   assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,undefined);
   assert.equal(h.nodes.get('bestMoveArrowPath').attrs.d,'M 3.5 6.5 L 3.5 4.5');
-  assert.equal(h.squares.get('e4').classes.has('review-played-square'),true);
-  assert.equal(h.squares.get('e4').attrs['data-review-symbol'],'?!');
-  toggleBest(h,false);
+  h.nodes.get('gameFirst').listeners.click();
+  h.nodes.get('gameNext').listeners.click();
   assert.equal(h.boardState.fen,h.frames[1].fen);
   assert.equal(h.squares.get('e4').attrs['data-review-symbol'],'?!');
-  assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,'');
+  assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,undefined);
 });
 
 test('arrow follows board rotation; navigation clears stale badges and unavailable alternatives',()=>{
   const h=harness(false,[analysis(0,['d2d4'])],{review:{category:'blunder',quality:'Errore grave'}});
-  h.nodes.get('gameNext').listeners.click();toggleBest(h,true);
+  h.nodes.get('gameNext').listeners.click();
   h.nodes.get('gameFlip').listeners.click();
   assert.equal(h.nodes.get('bestMoveArrowPath').attrs.d,'M 4.5 1.5 L 4.5 3.5');
   assert.equal(h.nodes.get('bestMoveArrowTarget').attrs.cx,'4.5');
@@ -156,48 +148,41 @@ test('arrow follows board rotation; navigation clears stale badges and unavailab
   assert.equal(h.squares.get('e4').attrs['data-review-symbol'],'??');
   assert.equal(h.squares.get('e4').classes.has('review-quality-blunder'),true);
   h.nodes.get('gameNext').listeners.click();
-  assert.equal(h.nodes.get('showBestMove').disabled,true);
   assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,'');
   assert.equal(h.boardState.fen,h.frames[2].fen);
   assert.equal(h.squares.get('e4').attrs['data-review-symbol'],undefined);
   assert.equal(h.squares.get('e5').attrs['data-review-symbol'],'??');
 });
 
-test('FEN suggestions work without a previous move and display promotion notation',()=>{
+test('FEN suggestions work without a previous move for promotions',()=>{
   const h=harness(true,[analysis(0,['a7a8n'])],{fen:'8/P6k/8/8/8/8/8/7K w - - 0 32'});
-  toggleBest(h,true);
-  assert.match(h.nodes.get('bestMoveStatus').textContent,/Mossa migliore: 32\. a8=N/);
+
   assert.equal(h.boardState.fen,h.frames[0].fen);
-  assert.equal(h.nodes.get('boardMoveQuality').textContent,'');
+  assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,undefined);
+  assert.equal(h.nodes.get('bestMoveArrowPath').attrs.d,'M 0.5 1.5 L 0.5 0.5');
 });
 
 test('captures remain on the captured square while castling suggestions use the original king squares',()=>{
   const h=harness(false,[analysis(0,['e1g1'])],{
     fen:'4k3/8/8/8/8/8/1n6/1R2K2R w K - 0 1',sans:['Rxb2'],review:{category:'good',quality:'Buona'},
   });
-  toggleBest(h,false);
+
   h.nodes.get('gameNext').listeners.click();
-  assert.equal(new Chess(h.boardState.fen).get('b2').color,'w');
-  assert.equal(h.squares.get('b2').attrs['data-review-symbol'],'✓');
-  toggleBest(h,true);
   assert.equal(new Chess(h.boardState.fen).get('b2').color,'w');
   assert.equal(new Chess(h.boardState.fen).get('b2').type,'r');
   assert.equal(h.squares.get('b2').attrs['data-review-symbol'],'✓');
-  assert.match(h.nodes.get('bestMoveStatus').textContent,/1\. O-O/);
   assert.equal(h.nodes.get('bestMoveArrowPath').attrs.d,'M 4.5 7.5 L 6.5 7.5');
 });
 
-test('a checked toggle updates when analysis arrives and recognizes a played best move',()=>{
+test('the arrow appears automatically when analysis arrives',()=>{
   const h=harness(false,[analysis(0,['e2e4'])],{review:{category:'best',quality:'Migliore'}});
-  h.nodes.get('gameNext').listeners.click();toggleBest(h,true);
-  assert.match(h.nodes.get('bestMoveStatus').textContent,/Hai giocato la migliore: 1\. e4/);
+  h.nodes.get('gameNext').listeners.click();
   h.nodes.get('gameNext').listeners.click();
   assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,'');
   h.runner.options.analyses.set(1,analysis(1,['e7e5']));
   h.runner.options.onSaved({reviews:[]});
   assert.equal(h.nodes.get('bestMoveArrow').attrs.hidden,undefined);
   assert.equal(h.boardState.fen,h.frames[2].fen);
-  assert.match(h.nodes.get('bestMoveStatus').textContent,/Hai giocato la migliore: 1\.\.\. e5/);
 });
 
 
@@ -250,9 +235,10 @@ test('chart coordinates match the available width so colored markers are not str
   assert.equal(h.nodes.get('evalChart').attrs.viewBox,'0 0 420 130');
   assert.deepEqual(chartDots(h),[[0,85],[210,65],[420,45]]);
   h.nodes.get('evalChart').clientWidth=900;
+  h.nodes.get('evalChart').clientHeight=88;
   h.nodes.get('gameFlip').listeners.click();
-  assert.equal(h.nodes.get('evalChart').attrs.viewBox,'0 0 900 130');
-  assert.deepEqual(chartDots(h),[[0,45],[450,65],[900,85]]);
+  assert.equal(h.nodes.get('evalChart').attrs.viewBox,'0 0 900 88');
+  assert.deepEqual(chartDots(h),[[0,31],[450,44],[900,57]]);
 });
 
 test('mate advantages and final checkmate follow the matching board side too',()=>{

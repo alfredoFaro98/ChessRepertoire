@@ -50,7 +50,7 @@
       }
     }
     const move=index ? data.moves[index-1] : null;
-    const best=bestMoveContext(), showing=$('showBestMove').checked && best;
+    const best=bestMoveContext(), showing=Boolean(best);
     // Navigation always shows the actual position AFTER the selected move.
     // The arrow is a comparison with the engine's suggestion before that move;
     // enabling it must never move pieces back or change the displayed score.
@@ -62,9 +62,6 @@
     board.position(fen,false);
     const analysis=analyses.get(index);
     $('positionScore').textContent=analysis ? ChessEngine.label(analysis) : '—';
-    $('showBestMove').disabled=!best;
-    $('bestMoveStatus').textContent=!best ? 'Mossa migliore non disponibile: analizza questo momento.' : !showing ? 'Attiva per vedere la proposta del motore.' : move ? (move.uci===best.uci ? 'Hai giocato la migliore: '+best.label : 'Era meglio: '+best.label+' · la freccia confronta la proposta con la mossa giocata.') : 'Mossa migliore: '+best.label;
-    $('boardMoveQuality').textContent=move ? (qualitySymbols[move.category] || '…')+' '+move.label+' · '+move.quality : '';
     // Keep the verdict on the played piece's real destination, independently
     // of the comparison arrow and of board orientation.
     if(move && qualitySymbols[move.category]) {
@@ -113,18 +110,19 @@
     if (data.is_position || analyses.size === 0) return;
     const span = Math.max(1, data.frames.length-1);
     // Match SVG units to CSS pixels so markers remain round on every screen.
-    const width=svg.clientWidth || 600;
-    svg.setAttribute('viewBox',`0 0 ${width} 130`);
+    const width=svg.clientWidth || 600, height=svg.clientHeight || 130;
+    const middle=height/2, range=middle-5;
+    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
     function path(d, cls) { const el=document.createElementNS(ns,'path'); el.setAttribute('d',d); el.setAttribute('class',cls); svg.appendChild(el); }
     // Each side's advantage follows its physical side of the board.
     // Stored scores and the numeric score still use White's perspective.
-    for(const [y, cls] of [[0,whiteAtTop ? 'chart-white-area' : 'chart-black-area'],[65,whiteAtTop ? 'chart-black-area' : 'chart-white-area']]) {
+    for(const [y, cls] of [[0,whiteAtTop ? 'chart-white-area' : 'chart-black-area'],[middle,whiteAtTop ? 'chart-black-area' : 'chart-white-area']]) {
       const area=document.createElementNS(ns,'rect');
       area.setAttribute('x','0'); area.setAttribute('y',y);
-      area.setAttribute('width',width); area.setAttribute('height','65');
+      area.setAttribute('width',width); area.setAttribute('height',middle);
       area.setAttribute('class',cls); svg.appendChild(area);
     }
-    path(`M 0 65 H ${width}`,'chart-zero');
+    path(`M 0 ${middle} H ${width}`,'chart-zero');
     let d='', connected=false, previousEngine=null;
     const points=[];
     data.frames.forEach((frame, i) => {
@@ -133,7 +131,7 @@
       const engine=analyses.get(i).engine;
       if(previousEngine && engine!==previousEngine && engine!=='Posizione conclusa' && previousEngine!=='Posizione conclusa') connected=false;
       previousEngine=engine;
-      const x=i*width/span, y=65+(whiteAtTop ? -1 : 1)*60*Math.max(-600,Math.min(600,value))/600;
+      const x=i*width/span, y=middle+(whiteAtTop ? -1 : 1)*range*Math.max(-600,Math.min(600,value))/600;
       d+=(connected?' L ':' M ')+x+' '+y; connected=true;
       const move=i ? data.moves[i-1] : null;
       const category=move && qualitySymbols[move.category] ? move.category : 'pending';
@@ -149,7 +147,7 @@
       dot.addEventListener('click',event=>{event.stopPropagation();show(i);});
       points.push(dot);
     });
-    path(d,'chart-line'); const x=index*width/span; path(`M ${x} 0 V 130`,'chart-current');
+    path(d,'chart-line'); const x=index*width/span; path(`M ${x} 0 V ${height}`,'chart-current');
     // Keep colored markers above the curve and the position cursor.
     points.forEach(dot=>svg.appendChild(dot));
   }
@@ -162,7 +160,9 @@
     $('chartEmptyMessage').textContent=analysisError || (runner.running ? 'La prima valutazione apparirà fra pochi secondi. Lascia aperta questa pagina.' : data.is_position ? 'Avvia Stockfish per valutare questa posizione.' : 'Servono le valutazioni delle mosse per disegnare l’andamento.');
     $('engineUpgradeNotice').hidden=!outdated;
     $('engineUpgradeNotice').textContent=outdated ? `Stockfish 19 completo è pronto. ${outdated} posizioni hanno ancora valutazioni del motore precedente. Avvia la revisione per aggiornarle; le analisi già salvate restano visibili durante il ricalcolo.` : '';
-    $('startReview').textContent=outdated ? 'Aggiorna analisi a Stockfish 19' : 'Avvia / riprendi revisione';
+    const startLabel=outdated ? 'Aggiorna analisi a Stockfish 19' : 'Avvia / riprendi revisione';
+    $('startReview').setAttribute('aria-label',startLabel);
+    $('startReview').setAttribute('title',startLabel);
     $('startChartReview').hidden=!missing;
     $('startChartReview').disabled=runner.running;
     $('startChartReview').textContent=outdated ? 'Aggiorna con Stockfish 19' : data.is_position ? 'Analizza posizione' : analyses.size ? 'Completa l’andamento' : 'Calcola l’andamento';
@@ -218,13 +218,15 @@
     const deep=$('reviewMode').value==='deep';
     analysisError='';
     $('startReview').disabled=$('reviewHere').disabled=$('reviewMode').disabled=true; $('pauseReview').disabled=false;
+    $('reviewStatus').hidden=false;
     $('reviewStatus').textContent='Avvio di Stockfish…';
     const indices=here ? data.is_position ? [0] : Array.from(new Set([Math.max(0,index-1),Math.min(data.frames.length-1,index===0?1:index)])) : data.frames.map((_,i)=>i);
     try {
       const pending=runner.run({depth:deep?22:14,movetime:deep?5000:500,indices,engineName:data.engine_name});
       chartStatus();
       const result=await pending;
-      $('reviewStatus').textContent=result.paused ? `Revisione in pausa · ${updatedCount()}/${data.frames.length} posizioni aggiornate.` : here ? 'Momento analizzato e salvato.' : `Revisione completata · ${updatedCount()}/${data.frames.length} posizioni aggiornate.`;
+      $('reviewStatus').hidden=!result.paused;
+      $('reviewStatus').textContent=result.paused ? `Revisione in pausa · ${updatedCount()}/${data.frames.length} posizioni aggiornate.` : '';
     } catch(error) { analysisError=error.message; $('reviewStatus').textContent='Revisione interrotta: '+error.message; }
     finally { $('startReview').disabled=$('reviewHere').disabled=$('reviewMode').disabled=false; $('pauseReview').disabled=true; chartStatus(); }
   }
@@ -232,12 +234,41 @@
   $('startChartReview').addEventListener('click',()=>run(false));
   $('pauseReview').addEventListener('click',()=>{runner.pause(); $('reviewStatus').textContent='Pausa richiesta: salvo la posizione corrente…'; $('pauseReview').disabled=true;});
   $('gameFirst').addEventListener('click',()=>show(0)); $('gamePrev').addEventListener('click',()=>show(index-1)); $('gameNext').addEventListener('click',()=>show(index+1)); $('gameLast').addEventListener('click',()=>show(data.frames.length-1)); $('gameFlip').addEventListener('click',()=>{board.flip();renderBoard();chart();});
-  $('showBestMove').addEventListener('change',renderBoard);
   $('evalChart').addEventListener('click',event=>{const rect=event.currentTarget.getBoundingClientRect(); show(Math.round((event.clientX-rect.left)/rect.width*(data.frames.length-1)));});
   document.addEventListener('keydown',event=>{if(/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return; if(event.key==='ArrowLeft') {event.preventDefault();show(index-1);} if(event.key==='ArrowRight') {event.preventDefault();show(index+1);}});
   $('reviewProgress').value=100*updatedCount()/data.frames.length;
-  $('reviewStatus').textContent=`${analyses.size}/${data.frames.length} posizioni già salvate.`;
   show(0);
+  // Keep the square board and the review panel inside the available viewport.
+  if (typeof ResizeObserver !== 'undefined') {
+    const workspace=document.querySelector('#gameReview .game-workspace');
+    const column=workspace.querySelector('.game-board-column');
+    let lastGeometry='';
+    function fitWorkspace() {
+      const desktop=window.matchMedia('(min-width:1001px) and (min-height:561px)').matches;
+      const width=workspace.parentElement.clientWidth;
+      const top=workspace.getBoundingClientRect().top+window.scrollY;
+      const players=[$('reviewPlayerTop'),$('reviewPlayerBottom')].filter(row=>!row.hidden);
+      const chrome=players.reduce((height,row)=>height+row.getBoundingClientRect().height,0)+players.length*8;
+      const geometry=[desktop,width,window.innerHeight,top,chrome].join(':');
+      if(geometry===lastGeometry) return;
+      lastGeometry=geometry;
+      if(desktop) {
+        const size=Math.floor(Math.max(240,Math.min((width-20)*4/7,window.innerHeight-top-chrome-16)));
+        workspace.parentElement.style.setProperty('--review-board-limit',size+'px');
+      } else {
+        workspace.parentElement.style.removeProperty('--review-board-limit');
+        workspace.style.removeProperty('--review-workspace-height');
+      }
+      board.resize();
+      if(desktop) workspace.style.setProperty('--review-workspace-height',column.getBoundingClientRect().height+'px');
+      renderBoard(); chart();
+    }
+    const observer=new ResizeObserver(fitWorkspace);
+    observer.observe(workspace.parentElement);
+    observer.observe(document.querySelector('#gameReview .games-head'));
+    window.addEventListener('resize',fitWorkspace);
+    fitWorkspace();
+  }
   // Start a first review automatically; a partially completed review stays paused.
   if(analyses.size===0) run(false);
 })();

@@ -2,12 +2,32 @@
 {% block title %}{{ game.display_title }} · Revisione{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
-<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=review-layout">
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=review-controls-row">
 <div class="games-page" id="gameReview">
-  <div class="games-head"><div><div class="games-eyebrow"><a href="{% url 'games_list' %}">Le mie partite</a> / Revisione</div><h1>{{ game.display_title }}</h1><div class="game-row-meta">{% if game.is_position %}<span class="games-pill">Posizione FEN</span>{% else %}<span>{{ game.played_on }}</span><span class="games-pill">{{ game.result }}</span>{% endif %}<span>{{ game.headers.ECO }}</span><span>{{ game.headers.Termination }}</span></div></div><div class="games-actions"><a class="games-btn" href="{% url 'games_import' %}">Importa nuova</a><a class="games-btn" href="{% url 'game_download' game.id %}">Esporta PGN</a></div></div>
-  {% if request.GET.imported %}<div class="games-notice">{% if game.is_position %}Posizione FEN importata.{% else %}Partita importata. La prima revisione parte automaticamente.{% endif %}</div>{% elif request.GET.duplicate %}<div class="games-notice">Questo contenuto era già presente: hai aperto la copia esistente, con le sue analisi.</div>{% endif %}
-  <section class="games-card"><div class="review-toolbar"><span class="games-pill">Stockfish 19 completo</span><button id="startReview" class="games-btn primary" type="button">Avvia / riprendi revisione</button><select id="reviewMode" aria-label="Qualità della revisione"><option value="quick">Rapida · fino a 0,5 s per posizione</option><option value="deep">Approfondita · fino a 5 s per posizione</option></select><button id="pauseReview" class="games-btn" type="button" disabled>Pausa</button><button id="reviewHere" class="games-btn" type="button">Analizza questo momento</button></div><progress id="reviewProgress" class="review-progress" value="0" max="100" aria-label="Avanzamento revisione"></progress><p id="reviewStatus" class="review-status" role="status">Pronto per analizzare.</p><div class="games-muted">Analisi locale finché la pagina resta aperta. Posizioni completate salvate automaticamente.</div></section>
-  <div id="engineUpgradeNotice" class="games-notice" role="status" hidden></div>
+  <div class="games-head">
+    <div class="review-heading">
+      <div class="games-eyebrow"><a href="{% url 'games_list' %}">Le mie partite</a> / Revisione</div>
+      <div class="review-title-row">
+        <h1 class="review-title">
+          <span>{{ game.display_title }}</span>
+          {% if not game.is_position %}<span class="games-pill review-result">{{ game.result }}</span>{% endif %}
+        </h1>
+        <div class="game-row-meta">
+          {% if game.is_position %}<span class="games-pill">Posizione FEN</span>{% else %}<span>{{ game.played_on }}</span>{% endif %}
+          {% if game.headers.ECO %}<span>{{ game.headers.ECO }}</span>{% endif %}<span>{{ game.headers.Termination }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="games-actions">
+      <a class="games-btn" href="{% url 'games_import' %}">Importa nuova</a>
+      <a class="games-btn" href="{% url 'game_download' game.id %}">Esporta PGN</a>
+    </div>
+  </div>
+  {% if request.GET.duplicate %}
+    <div class="games-notice">Questo contenuto era già presente: hai aperto la copia esistente, con le sue analisi.</div>
+  {% elif request.GET.imported and game.is_position %}
+    <div class="games-notice">Posizione FEN importata.</div>
+  {% endif %}
   <div class="game-workspace">
     <div class="game-board-column">
       <div id="reviewPlayerTop" class="review-player" hidden></div>
@@ -18,6 +38,26 @@
         </div>
       </div>
       <div id="reviewPlayerBottom" class="review-player" hidden></div>
+    </div>
+    <div class="review-sidebar" role="region" aria-label="Revisione partita">
+      <section class="games-card review-analysis-controls"><details class="review-analysis-settings"><summary>Analisi <span class="games-pill">Stockfish 19 completo</span></summary><div class="review-toolbar"><button id="startReview" class="games-btn primary" type="button" aria-label="Avvia / riprendi revisione" title="Avvia / riprendi revisione"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"></use></svg></button><select id="reviewMode" aria-label="Qualità della revisione" title="Rapida: fino a 0,5 s per posizione. Approfondita: fino a 5 s per posizione."><option value="quick">Rapida</option><option value="deep">Approfondita</option></select><button id="pauseReview" class="games-btn" type="button" aria-label="Pausa" title="Pausa" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 8 5 V 19 M 16 5 V 19"></path></svg></button><button id="reviewHere" class="games-btn" type="button" aria-label="Analizza questo momento" title="Analizza questo momento"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg></button></div></details><progress id="reviewProgress" class="review-progress" value="0" max="100" aria-label="Avanzamento revisione"></progress><p id="reviewStatus" class="review-status" role="status" hidden></p></section>
+      <div id="engineUpgradeNotice" class="games-notice" role="status" hidden></div>
+      <section class="games-card review-moves-card"{% if game.is_position %} hidden{% endif %}><h2>Mosse</h2><div id="gameMoveList" class="move-grid"></div></section>
+      <section class="games-card review-chart-card">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2>{% if game.is_position %}Valutazione della posizione{% else %}Andamento della partita{% endif %}</h2><span id="positionScore" class="review-score">—</span></div>
+        <div id="chartEmptyState" class="review-empty" role="status"><strong id="chartEmptyTitle">Analisi da calcolare</strong><p id="chartEmptyMessage">Il grafico si riempie con le valutazioni di Stockfish.</p></div>
+        <div id="evalChartContainer" class="review-chart-container" hidden><svg id="evalChart" class="review-chart" viewBox="0 0 600 130" preserveAspectRatio="none" role="img" aria-label="Valutazione della partita, orientata come la scacchiera; zero indica equilibrio"></svg><span class="review-chart-side review-chart-white" aria-hidden="true">Vantaggio del Bianco</span><span class="review-chart-side review-chart-black" aria-hidden="true">Vantaggio del Nero</span><span class="review-chart-zero" aria-hidden="true">0 · equilibrio</span></div>
+        <button id="startChartReview" class="games-btn primary review-chart-action" type="button">{% if game.is_position %}Analizza posizione{% else %}Calcola l'andamento{% endif %}</button>
+        {% if game.is_position %}<p class="review-score-caption">La FEN è una singola posizione: non contiene le mosse precedenti per ricostruire l'andamento. Valori positivi: vantaggio del Bianco.</p>{% endif %}
+        <div id="criticalMoves" class="review-critical"></div><p id="reviewSummary" class="games-muted"></p>
+      </section>
+
+      {% if game.is_position %}
+      <div class="review-position-details">
+      <section class="games-card" aria-labelledby="momentTitle"><h2 id="momentTitle">Il momento selezionato</h2><p id="moveVerdict" class="game-result-message"></p><p id="moveExplanation" class="games-muted"></p><details id="bestLineDetails" style="margin-top:16px"><summary>Mostra alternativa e variante</summary><p id="bestLine" class="review-pv"></p><p id="analysisDepth" class="games-muted"></p></details></section>
+      <section class="games-card"><h2>Una posizione da studiare</h2><p>{{ position_repertoire_message }}</p><p class="games-muted">Confronto per sequenza di mosse con le linee del tuo repertorio.</p></section>
+      </div>
+      {% endif %}
       <div class="review-board-controls" role="group" aria-label="Comandi della scacchiera">
         <div class="review-board-navigation" role="group" aria-label="Navigazione della partita">
           <button type="button" class="games-btn" id="gameFirst" aria-label="Posizione iniziale" title="Posizione iniziale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 6 5 V 19 M 18 6 L 12 12 L 18 18"></path></svg></button>
@@ -30,25 +70,9 @@
           <span>Ruota scacchiera</span>
         </button>
       </div>
-      <div class="review-board-options"><label class="review-best-toggle" for="showBestMove"><input id="showBestMove" type="checkbox" checked aria-describedby="bestMoveStatus"> Mostra mossa migliore</label><p id="bestMoveStatus" class="review-best-status" role="status" aria-live="polite"></p><p id="boardMoveQuality" class="review-move-quality" role="status" aria-live="polite"></p><details class="review-quality-legend"{% if game.is_position %} hidden{% endif %}><summary>Colori delle mosse</summary><div><span class="review-legend-item review-quality-best">★ Migliore</span><span class="review-legend-item review-quality-good">✓ Buona</span><span class="review-legend-item review-quality-inaccuracy">?! Imprecisione</span><span class="review-legend-item review-quality-mistake">? Errore</span><span class="review-legend-item review-quality-blunder">?? Errore grave</span></div></details></div>
-    </div>
-    <div>
-      <section class="games-card">
-        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2>{% if game.is_position %}Valutazione della posizione{% else %}Andamento della partita{% endif %}</h2><span id="positionScore" class="review-score">—</span></div>
-        <div id="chartEmptyState" class="review-empty" role="status"><strong id="chartEmptyTitle">Analisi da calcolare</strong><p id="chartEmptyMessage">Il grafico si riempie con le valutazioni di Stockfish.</p></div>
-        <div id="evalChartContainer" class="review-chart-container" hidden><svg id="evalChart" class="review-chart" viewBox="0 0 600 130" preserveAspectRatio="none" role="img" aria-label="Valutazione della partita, orientata come la scacchiera; zero indica equilibrio"></svg><span class="review-chart-side review-chart-white" aria-hidden="true">Vantaggio del Bianco</span><span class="review-chart-side review-chart-black" aria-hidden="true">Vantaggio del Nero</span><span class="review-chart-zero" aria-hidden="true">0 · equilibrio</span></div>
-        <button id="startChartReview" class="games-btn primary review-chart-action" type="button">{% if game.is_position %}Analizza posizione{% else %}Calcola l'andamento{% endif %}</button>
-        {% if game.is_position %}<p class="review-score-caption">La FEN è una singola posizione: non contiene le mosse precedenti per ricostruire l'andamento. Valori positivi: vantaggio del Bianco.</p>{% endif %}
-        <div id="criticalMoves" class="review-critical"></div><p id="reviewSummary" class="games-muted"></p>
-      </section>
-      <section class="games-card"{% if game.is_position %} hidden{% endif %}><h2>Mosse</h2><div id="gameMoveList" class="move-grid"></div></section>
-      {% if game.is_position %}
-      <section class="games-card" aria-labelledby="momentTitle"><h2 id="momentTitle">Il momento selezionato</h2><p id="moveVerdict" class="game-result-message"></p><p id="moveExplanation" class="games-muted"></p><details id="bestLineDetails" style="margin-top:16px"><summary>Mostra alternativa e variante</summary><p id="bestLine" class="review-pv"></p><p id="analysisDepth" class="games-muted"></p></details></section>
-      <section class="games-card"><h2>Una posizione da studiare</h2><p>{{ position_repertoire_message }}</p><p class="games-muted">Confronto per sequenza di mosse con le linee del tuo repertorio.</p></section>
-      {% endif %}
     </div>
   </div>
 </div>
 {{ game_data|json_script:"game-data" }}{{ game_urls|json_script:"game-urls" }}
-<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script><script src="{% static 'vendor/chessjs/chess.min.js' %}"></script><script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script><script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/review-runner.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/game-review.js' %}?v=review-layout"></script>
+<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script><script src="{% static 'vendor/chessjs/chess.min.js' %}"></script><script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script><script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/review-runner.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/game-review.js' %}?v=review-controls-row"></script>
 {% endblock %}
