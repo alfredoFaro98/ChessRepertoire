@@ -279,6 +279,19 @@ def line_detail(request, root_id, line_num):
         position = next(i for i, candidate in enumerate(lines) if candidate.pk == line.pk)
     prev_line = lines[position - 1] if position else None
     next_line = lines[position + 1] if position + 1 < len(lines) else None
+    board = chess.Board()
+    frames = [{'ply': 0, 'fen': board.fen(), 'label': 'Posizione iniziale', 'san': '', 'from': None, 'to': None}]
+    study_error = ''
+    try:
+        for token in tokenize_pgn(line.pgn):
+            move = board.parse_san(token)
+            san = board.san(move)
+            label = f'{board.fullmove_number}{"." if board.turn else "…"} {san}'
+            board.push(move)
+            frames.append({'ply': len(frames), 'fen': board.fen(), 'label': label, 'san': san,
+                           'from': chess.square_name(move.from_square), 'to': chess.square_name(move.to_square)})
+    except ValueError:
+        study_error = 'Questa linea contiene una mossa da verificare. Puoi rivedere le posizioni precedenti.'
 
     return render(
         request,
@@ -290,6 +303,8 @@ def line_detail(request, root_id, line_num):
             "next_line": next_line,
             "total_lines": len(lines),
             "line_position": position + 1,
+            "study_frames": frames,
+            "study_error": study_error,
             "opening_annotations": opening_annotations(line.pgn),
         },
     )
@@ -344,6 +359,7 @@ def line_training(request, root_id, numero):
             "next_line": next_line,
             "training_event_url": reverse("line_training_event", args=[root_id, numero]),
             "training_signature": hashlib.sha256(line.pgn.encode('utf-8')).hexdigest(),
+            "training_side": 'b' if line.root.difesa else 'w',
             "training_next_line": training_next_line,
             "next_section": next_line is None and training_next_line is not None,
             "training_alternatives": training_alternatives(line),

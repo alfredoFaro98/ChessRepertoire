@@ -5,7 +5,7 @@ const template=fs.readFileSync(path.join(__dirname,'../templates/repertoire/game
 function harness(position=false,existing=[],scenario={}) {
   const nodes=new Map(),runs=[],requests=[];let runner;
   class Element {
-    constructor(){this.textContent='';this.hidden=false;this.disabled=false;this.checked=false;this.children=[];this.listeners={};this.attrs={};this.value='quick';this.classes=new Set();this.classList={toggle(){},add:(...keys)=>keys.forEach(key=>this.classes.add(key)),remove:(...keys)=>keys.forEach(key=>this.classes.delete(key))};}
+    constructor(){this.textContent='';this.hidden=false;this.disabled=false;this.checked=false;this.children=[];this.listeners={};this.attrs={};this.style={};this.value='quick';this.classes=new Set();this.classList={toggle(){},add:(...keys)=>keys.forEach(key=>this.classes.add(key)),remove:(...keys)=>keys.forEach(key=>this.classes.delete(key))};}
     append(...items){this.children.push(...items);this.lastElementChild=this.children.at(-1);}
     appendChild(item){this.append(item);}
     replaceChildren(...items){this.children=[];this.append(...items);}
@@ -289,4 +289,67 @@ test('markers retain their move quality after board flips and are absent from mi
     assert.equal(point.attrs['data-quality'],before[i].quality);
     assert.equal(Number(point.attrs.cy)+before[i].y,130);
   });
+});
+
+test('the evaluation bar follows the selected position, orientation and missing scores',()=>{
+  const h=harness(false,chartAnalyses.slice(0,2));
+  const bar=h.nodes.get('reviewEvalBar'),white=h.nodes.get('reviewEvalWhite'),label=h.nodes.get('reviewEvalScore');
+  assert.ok(parseFloat(white.style.height)>50);
+  assert.equal(bar.attrs['data-label-side'],'bottom');
+  assert.match(bar.attrs['aria-label'],/Vantaggio del Bianco/);
+  h.nodes.get('gameFlip').listeners.click();
+  assert.equal(bar.attrs['data-orientation'],'black');
+  assert.equal(bar.attrs['data-label-side'],'top');
+  assert.equal(label.textContent,'200');
+  h.nodes.get('gameNext').listeners.click();
+  assert.equal(white.style.height,'50%');
+  assert.match(bar.attrs['aria-label'],/equilibrata/);
+  h.nodes.get('gameNext').listeners.click();
+  assert.equal(bar.attrs['data-state'],'pending');
+  assert.equal(label.textContent,'—');
+  assert.match(bar.attrs['aria-label'],/non disponibile/);
+  h.runner.options.analyses.set(2,chartAnalyses[2]);
+  h.runner.options.onSaved({reviews:[]});
+  assert.equal(bar.attrs['data-state'],'ready');
+  assert.equal(bar.attrs['data-label-side'],'bottom');
+  assert.ok(parseFloat(white.style.height)<50);
+  assert.match(bar.attrs['aria-label'],/Vantaggio del Nero/);
+});
+
+test('the bar handles forced mates and terminal mate zero for either winner',()=>{
+  for(const [mate,share] of [[3,'100%'],[-2,'0%']]) {
+    const h=harness(true,[{...chartAnalyses[0],mate,cp:null}]);
+    assert.equal(h.nodes.get('reviewEvalWhite').style.height,share);
+  }
+  for(const [sans,share] of [[['f3','e5','g4','Qh4#'],'0%'],[['e4','f6','d4','g5','Qh5#'],'100%']]) {
+    const h=harness(false,[{...chartAnalyses[0],ply:sans.length,mate:0,cp:null}],{sans});
+    h.nodes.get('gameLast').listeners.click();
+    assert.equal(h.nodes.get('reviewEvalWhite').style.height,share);
+  }
+});
+
+test('accuracy averages only evaluated moves per player and updates after saving and flipping',()=>{
+  const players={w:{name:'Alice',rating:1200},b:{name:'Bob',rating:1300}};
+  const h=harness(false,chartAnalyses,{players,sans:['e4','e5','Nf3']});
+  const row=side=>h.nodes.get(side==='w'?'reviewPlayerBottom':'reviewPlayerTop').children[3];
+  assert.equal(row('w').children[1].textContent,'—/100');
+  assert.equal(row('b').children[1].textContent,'—/100');
+  const reviews=[{ply:1,side:'w',category:'best',loss:0},{ply:2,side:'b',category:'blunder',loss:600}];
+  h.runner.options.onSaved({reviews});
+  assert.equal(row('w').children[1].textContent,'100,0/100');
+  assert.equal(row('w').children[2].textContent,'1/2 mosse · parziale');
+  assert.equal(row('b').children[1].textContent,'13,5/100');
+  assert.equal(row('b').children[2].textContent,'1/1 mosse');
+  // An incomparable engine pair remains pending and must not inflate accuracy.
+  h.runner.options.onSaved({reviews:[{ply:3,side:'w',category:'pending',loss:null}]});
+  assert.equal(row('w').children[1].textContent,'100,0/100');
+  h.runner.options.onSaved({reviews:[{ply:3,side:'w',category:'mistake',loss:300}]});
+  assert.equal(row('w').children[1].textContent,'68,4/100');
+  assert.equal(row('w').children[2].textContent,'2/2 mosse');
+  h.nodes.get('gameFlip').listeners.click();
+  const top=h.nodes.get('reviewPlayerTop').children[3];
+  assert.equal(top.children[1].textContent,'68,4/100');
+  assert.match(top.attrs['aria-label'],/Bianco/);
+  const fen=harness(true,chartAnalyses,{players});
+  assert.equal(fen.nodes.has('reviewPlayerTop'),false);
 });

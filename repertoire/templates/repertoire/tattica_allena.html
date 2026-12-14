@@ -7,9 +7,9 @@
   body.suite-layout:has(.ta-page) { display: flow-root; }
   .suite-layout .site-main:has(> .ta-page) { min-height: 0; padding-bottom: 0; }
   .ta-page { width: 100%; margin: 0 auto; padding: 12px 0 20px; min-height: calc(100dvh - 20px); display: flex; flex-direction: column; justify-content: center; container-type: inline-size; }
-  .ta-layout { --tactics-side-width: 320px; --tactics-gap: 22px; display: grid; width: 100%; grid-template-columns: minmax(0, var(--tactics-board-size, 640px)) var(--tactics-side-width); justify-content: center; gap: var(--tactics-gap); align-items: start; }
+  .ta-layout { --tactics-side-width: 480px; --tactics-gap: 20px; display: grid; width: 100%; grid-template-columns: minmax(0, var(--tactics-board-size, 640px)) minmax(0, var(--tactics-side-width)); justify-content: center; gap: var(--tactics-gap); align-items: start; }
   .ta-board-col { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
-  #boardWrap { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; }
+  #boardWrap { position: relative; width: 100%; aspect-ratio: 1; }
   .ta-board-loading { position:absolute; inset:0; z-index:20; display:grid; place-content:center; justify-items:center; gap:12px; border-radius:var(--radius); background:color-mix(in srgb,var(--bg-card) 88%,transparent); color:var(--text); font-size:13px; }
   .ta-board-loading[hidden] { display:none; }
   .ta-board-spinner { width:42px; height:42px; border:4px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:ta-spin .8s linear infinite; }
@@ -28,7 +28,7 @@
     content: ""; position: absolute; top: 50%; left: 50%; width: 30%; height: 30%;
     transform: translate(-50%, -50%); border-radius: 50%; background: rgba(20, 30, 20, 0.25); pointer-events: none;
   }
-  .ta-board-meta { width: 100%; max-width: 640px; min-height: 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--text-muted); }
+  .ta-board-meta { width: 100%; min-height: 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--text-muted); }
   .ta-board-meta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ta-board-meta > span:last-child { flex-shrink: 0; }
 
@@ -294,12 +294,12 @@
     const layout = document.querySelector('.ta-layout');
     const compact = window.innerWidth <= 900 || layout.clientWidth <= 760;
     const styles = getComputedStyle(layout);
-    const sideWidth = parseFloat(styles.getPropertyValue('--tactics-side-width')) || 320;
-    const gap = parseFloat(styles.getPropertyValue('--tactics-gap')) || 22;
+    const gap = parseFloat(styles.getPropertyValue('--tactics-gap')) || 20;
     const maxByHeight = compact ? 9999 : window.innerHeight - 108;
-    const availableWidth = layout.clientWidth - (compact ? 0 : sideWidth + gap);
-    const size = Math.floor(Math.max(1, Math.min(640, availableWidth, maxByHeight)));
+    const availableWidth = compact ? layout.clientWidth : (layout.clientWidth - gap) * 4 / 7;
+    const size = Math.floor(Math.max(1, Math.min(compact ? 640 : Infinity, availableWidth, maxByHeight)));
     layout.style.setProperty('--tactics-board-size', size + 'px');
+    layout.style.setProperty('--tactics-side-width', size * 3 / 4 + 'px');
     wrap.style.width = size + 'px';
     board.resize();
     layout.style.setProperty('--tactics-board-height', (wrap.getBoundingClientRect().height || size) + 'px');

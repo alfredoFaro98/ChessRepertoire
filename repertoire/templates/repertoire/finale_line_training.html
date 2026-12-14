@@ -230,10 +230,14 @@
     left: 50%;
     transform: translate(-50%, -50%);
     font-size: 10px;
+    max-width:100%;
+    white-space:nowrap;
+    text-align:center;
+    box-sizing:border-box;
     font-weight: bold;
     color: #fff;
     background: rgba(0,0,0,0.5);
-    padding: 2px 4px;
+    padding: 2px 1px;
     border-radius: 4px;
     pointer-events: none;
     z-index: 10;
@@ -742,8 +746,8 @@
 {{ training_alternatives|json_script:'training-alternatives' }}
 <script src="{% static 'repertoire/js/training-alternatives.js' %}?v=20261211"></script>
 <script src="{% static 'repertoire/js/promotion.js' %}?v=20261211-legal"></script>
-<script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script>
-<script src="{% static 'repertoire/js/training-engine.js' %}?v=20261130-sf19"></script>
+<script src="{% static 'repertoire/js/engine.js' %}?v=20261214-terminal"></script>
+<script src="{% static 'repertoire/js/training-engine.js' %}?v=20261214-terminal"></script>
 <script>
 (function () {
   const PIECE_BASE = "{% static 'vendor/chessboardjs/img/' %}";
@@ -785,7 +789,7 @@
   let completionSent = false;
 
   const engine = createTrainingEngine("{% static 'vendor/stockfish/stockfish-19-single.js' %}");
-  function evaluateCurrentPosition() { engine.analyse(game.fen()); }
+  function evaluateCurrentPosition() { engine.setOrientation(board.orientation()); engine.analyse(game.fen()); }
 
   function getCookie(name) {
     const value = `; ${document.cookie}`;
@@ -874,7 +878,7 @@
   resizeBoard();
 
   document.getElementById('flipAnalysisBoard').addEventListener('click', () => {
-    hideHintArrow(); board.flip(); paintSelectedMoves();
+    hideHintArrow(); board.flip(); engine.setOrientation(board.orientation()); paintSelectedMoves();
   });
 
   setSide(fenTurn);

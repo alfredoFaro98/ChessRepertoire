@@ -68,6 +68,13 @@
       this.worker.postMessage('go depth ' + (this.options.depth || 14) + ' movetime ' + movetime);
       this.searchTimer = setTimeout(() => this.fail(), movetime + 20000);
     }
+    cancel() {
+      this.pending = null;
+      if (this.active && !this.stopping && !this.closed) {
+        this.stopping = true;
+        this.worker.postMessage('stop');
+      }
+    }
     message(message) {
       if (this.closed) return;
       if (message.startsWith('id name ')) {

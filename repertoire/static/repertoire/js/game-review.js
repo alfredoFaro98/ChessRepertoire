@@ -46,7 +46,19 @@
         const color=document.createElement('img');color.className='player-color';color.src='/static/vendor/chessboardjs/img/'+(side==='w'?'wK':'bK')+'.svg';color.alt=side==='w'?'Bianco':'Nero';color.width=24;color.height=24;color.title='Gioca con il '+color.alt;
         const name=document.createElement('span');name.className='player-name';name.textContent=player.name;
         const rating=document.createElement('span');rating.className='player-rating';rating.textContent=player.rating===null?'':player.rating;
-        row.append(color,name,rating);
+        const accuracy=document.createElement('span');accuracy.className='player-accuracy';
+        const moves=data.moves.filter(move=>move.side===side);
+        const reviewed=moves.filter(move=>move.category!=='pending' && Number.isFinite(move.loss));
+        // Local estimate: average per-move accuracy, with 300 cp as the loss scale.
+        // Use the server's comparable, validated move losses, including best moves.
+        const value=reviewed.length ? reviewed.reduce((total,move)=>total+100*Math.exp(-Math.max(0,move.loss)/300),0)/reviewed.length : null;
+        const label=document.createElement('span');label.textContent='Precisione';
+        const result=document.createElement('strong');result.textContent=value===null ? '—/100' : value.toFixed(1).replace('.',',')+'/100';
+        const coverage=document.createElement('small');coverage.textContent=reviewed.length+'/'+moves.length+' mosse'+(reviewed.length<moves.length ? ' · parziale' : '');
+        accuracy.title='Stima locale basata sulla perdita di valutazione rispetto alle mosse migliori di Stockfish: più le mosse sono precise, più il punteggio si avvicina a 100. '+coverage.textContent+'.';
+        accuracy.setAttribute('aria-label','Precisione del '+(side==='w'?'Bianco':'Nero')+': '+(value===null ? 'da calcolare' : result.textContent)+'. '+coverage.textContent);
+        accuracy.append(label,result,coverage);
+        row.append(color,name,rating,accuracy);
       }
     }
     const move=index ? data.moves[index-1] : null;
@@ -62,6 +74,7 @@
     board.position(fen,false);
     const analysis=analyses.get(index);
     $('positionScore').textContent=analysis ? ChessEngine.label(analysis) : '—';
+    renderEvalBar(analysis);
     // Keep the verdict on the played piece's real destination, independently
     // of the comparison arrow and of board orientation.
     if(move && qualitySymbols[move.category]) {
@@ -101,6 +114,21 @@
     if (!item) return null;
     if (item.mate !== null) return item.mate === 0 ? (new Chess(data.frames[ply].fen).turn()==='w' ? -10000 : 10000) : item.mate>0 ? 10000 : -10000;
     return item.cp;
+  }
+  function renderEvalBar(analysis) {
+    const bar=$('reviewEvalBar'), white=$('reviewEvalWhite'), label=$('reviewEvalScore');
+    const value=score(analysis,index), available=Number.isFinite(value);
+    const black=board.orientation()==='black';
+    const whiteShare=!available ? 50 : analysis.mate!==null ? (value>0 ? 100 : 0) : 50+50*Math.tanh(value/400);
+    bar.setAttribute('data-orientation',black ? 'black' : 'white');
+    bar.setAttribute('data-state',available ? 'ready' : 'pending');
+    white.style.height=whiteShare+'%';
+    label.textContent=available ? ChessEngine.label(analysis) : '—';
+    bar.setAttribute('data-label-side',!available ? 'center' : ((value>=0)!==black ? 'bottom' : 'top'));
+    bar.setAttribute('data-advantage',value>=0 ? 'white' : 'black');
+    const description=!available ? 'Valutazione non disponibile: posizione da analizzare.' : value===0 ? 'Posizione equilibrata · '+label.textContent : 'Vantaggio del '+(value>0 ? 'Bianco' : 'Nero')+' · '+label.textContent;
+    bar.setAttribute('aria-label',description);
+    bar.title=description+' Valori positivi a favore del Bianco; negativi a favore del Nero.';
   }
   function chart() {
     const svg = $('evalChart'), ns = 'http://www.w3.org/2000/svg'; svg.replaceChildren();

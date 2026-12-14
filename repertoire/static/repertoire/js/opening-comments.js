@@ -18,15 +18,19 @@
       this.prev.addEventListener('click',()=>{const p=this.annotated.filter(p=>p.ply<this.ply).at(-1);if(p&&onJump)onJump(p.ply);});
       this.next.addEventListener('click',()=>{const p=this.annotated.find(p=>p.ply>this.ply);if(p&&onJump)onJump(p.ply);});
     }
-    show(ply,{pause=false}={}) {
+    show(ply,{pause=false,previousPly=null}={}) {
       this.ply=ply;
+      this.previousPly=previousPly;
       const position=this.positions.find(p=>p.ply===ply);
-      const hasNote=!!(position && (position.comment || position.symbols.length));
+      const previous=previousPly!==null && previousPly!==ply ? this.positions.find(p=>p.ply===previousPly) : null;
+      const notes=[previous,position].filter(p=>p && (p.comment || p.symbols.length));
+      const hasNote=notes.length>0;
       this.element.hidden=this.onJump ? !this.annotated.length : !hasNote;
       this.waiting=hasNote && pause;
       this.proceed.hidden=!this.waiting;
-      this.label.textContent=position ? [position.label,...position.symbols].join(' ') : 'Commenti della posizione';
-      this.text.textContent=hasNote ? position.comment : 'Nessun commento per questa posizione.';
+      this.label.textContent=hasNote ? notes.map(p=>[p.label,...p.symbols].join(' ')).join(' · ') : position ? [position.label,...position.symbols].join(' ') : 'Commenti della posizione';
+      this.text.textContent=hasNote ? notes.map(p=>p.comment).filter(Boolean).join('\n\n') : 'Nessun commento per questa posizione.';
+      this.text.scrollTop=0;
       this.prev.hidden=this.next.hidden=!this.onJump;
       this.prev.disabled=!this.annotated.some(p=>p.ply<ply);
       this.next.disabled=!this.annotated.some(p=>p.ply>ply);

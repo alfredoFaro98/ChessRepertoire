@@ -20,6 +20,22 @@ GROUPS = (
 GROUP_TITLES = {key: title for key, title, _, _ in GROUPS}
 CARO_PREFIX = ('e2e4', 'c7c6')
 CARO_MAIN = CARO_PREFIX + ('d2d4', 'd7d5')
+FANTASY_PREFIX = CARO_MAIN + ('f2f3',)
+ANTI_CARO_GROUPS = (
+    ('fantasy-base', 'Fantasy · posizione di partenza', 'Impara la sequenza comune: e4, d4 e f3 per sostenere il centro.', False),
+    ('fantasy-e5', 'Accettata · …e5 e …Bg4', 'Riprendi con fxe4, sviluppa Nf3 e prepara alfiere e arrocco.', False),
+    ('fantasy-gambit', 'Accettata · gambetto con …exd4', 'Attività dei pezzi e pressione su f7 dopo il cambio del centro.', False),
+    ('fantasy-nf6', 'Accettata · …Nf6 ed e5', 'Guadagna spazio attaccando il cavallo e impara le risposte ai suoi ritiri.', False),
+    ('fantasy-accepted-other', 'Accettata · altre difese', 'Sviluppo contro le altre risposte dopo dxe4 e fxe4.', False),
+    ('fantasy-e6', 'Contro 3…e6', 'Sviluppa Nc3 e riconosci quando chiudere il centro o cambiare i pedoni.', False),
+    ('fantasy-qb6', 'Contro 3…Qb6', 'Proteggi il centro e rispondi alla pressione sulla diagonale e sul pedone b2.', False),
+    ('fantasy-g6', 'Contro 3…g6', 'Sviluppo e attacco contro il fianchetto del Nero.', False),
+    ('fantasy-counter', 'Contro 3…e5', 'Il controgambetto: difendi il re mentre il Nero cerca attività sul centro.', False),
+    ('fantasy-early-nf6', 'Contro 3…Nf6', 'Spazio con e5 prima che il Nero cambi il pedone d5.', False),
+    ('fantasy-other', 'Altre risposte del Nero', 'Le deviazioni meno comuni presenti nel repertorio.', False),
+    ('fantasy-outside', 'Altre linee salvate', 'Contenuti esterni al percorso Fantasy, conservati separatamente.', True),
+    ('invalid', 'Linee da verificare', 'Queste sequenze richiedono un controllo prima dell’allenamento.', True),
+)
 CARO_GROUPS = (
     ('caro-base', 'Posizione di partenza', 'La struttura iniziale con …c6 e …d5.', False),
     ('caro-advance', 'Avanzata · 3…c5', 'Il tuo percorso principale: pressione sul centro contro c3, dxc5 e Nf3.', False),
@@ -68,7 +84,35 @@ def is_caro_root(root):
 
 
 def is_study_root(root):
-    return is_italian_root(root) or is_caro_root(root)
+    return is_italian_root(root) or is_caro_root(root) or is_anti_caro_root(root)
+
+
+def is_anti_caro_root(root):
+    if root.difesa:
+        return False
+    try:
+        return move_sequence(root.moves)[0] in (CARO_PREFIX, FANTASY_PREFIX)
+    except (ValueError, TypeError):
+        return False
+
+
+def anti_caro_family(sequence):
+    if sequence[:min(len(sequence), 5)] != FANTASY_PREFIX[:min(len(sequence), 5)]:
+        return 'fantasy-outside'
+    if len(sequence) <= 5:
+        return 'fantasy-base'
+    reply = sequence[5]
+    if reply == 'd5e4':
+        if len(sequence) <= 7:
+            return 'fantasy-base'
+        fourth = sequence[7] if len(sequence) > 7 else ''
+        if fourth == 'e7e5':
+            return 'fantasy-gambit' if sequence[9:10] == ('e5d4',) else 'fantasy-e5'
+        if fourth == 'g8f6':
+            return 'fantasy-nf6'
+        return 'fantasy-accepted-other'
+    return {'e7e6': 'fantasy-e6', 'd8b6': 'fantasy-qb6', 'g7g6': 'fantasy-g6',
+            'e7e5': 'fantasy-counter', 'g8f6': 'fantasy-early-nf6'}.get(reply, 'fantasy-other')
 
 
 def caro_family(sequence):
@@ -301,6 +345,12 @@ def caro_study_plan(root, lines=None):
 def opening_study_plan(root, lines=None):
     if is_italian_root(root):
         return italian_study_plan(root, lines)
+    if is_anti_caro_root(root):
+        labels = {key: title for key, title, _, _ in ANTI_CARO_GROUPS}
+        return _build_study_plan(root, lines, ANTI_CARO_GROUPS, anti_caro_family,
+                                 lambda key, sequence, title: labels.get(key, title),
+                                 lambda key: 2 if key == 'fantasy-base' else 5,
+                                 placeholders=('provino', 'prova'))
     return caro_study_plan(root, lines)
 
 

@@ -2,7 +2,45 @@
 
 Applicazione Django locale disponibile su http://127.0.0.1:5076.
 
+## Anti Caro-Kann per il Bianco
+
+La raccolta **Anti Caro Kann** propone la Fantasy con `1.e4 c6 2.d4 d5 3.f3`:
+217 linee, comprendenti 58 basi progressive e 159 continuazioni. Il percorso
+raggruppa le sequenze comuni, presenta le basi prima dei seguiti e mantiene lo
+stesso ordine nello studio e nel pulsante **Prossima linea**. Le difese del Nero
+comprendono la Fantasy accettata, `...e6`, `...Qb6`, `...g6`, `...e5` e `...Nf6`.
+Le note in italiano includono indizi prima delle mosse e spiegazioni dopo.
+
+Il contenuto versionato è in `repertoire/data/anti-caro-fantasy.json`, con fonti
+per ciascuna linea, e nel PGN portabile `repertoire/data/anti-caro-fantasy.pgn`.
+Le sequenze sono state selezionate da studi pubblici Lichess; i commenti italiani
+sono originali. La validazione richiede mosse legali e una sola risposta del
+Bianco per ogni stessa posizione, includendo trasposizioni, diritti di arrocco
+ed en passant legale. Stockfish 19 ha controllato 712 scelte del Bianco a nodi
+limitati; i controlli al motore non costituiscono una prova teorica completa.
+
+Per installare o ripetere l'importazione:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py seed_anti_caro --dry-run
+.\.venv\Scripts\python.exe manage.py seed_anti_caro
+```
+
+L'importazione conserva numeri, contenuti personali e progressi; ripeterla non
+aggiunge duplicati. Il vecchio segnaposto senza note viene arricchito con titolo
+e spiegazione. Se una linea esistente richiede una risposta del Bianco diversa
+nella stessa posizione, l'importazione si interrompe senza modificare i dati.
+
 ## Aspetto
+
+Le pagine di studio delle linee usano posizioni FEN validate con python-chess,
+compresi arrocco, en passant, promozione e disambiguazione. La scacchiera segue
+il colore dell'apertura; frecce della tastiera, Home/Fine, mosse cliccabili e
+cursore permettono di rivedere la sequenza. La riproduzione automatica si ferma
+alla fine, salvo attivare **Ripeti**; la navigazione manuale la interrompe.
+I commenti compaiono sotto la scacchiera, come nell'allenamento. Durante
+l'allenamento l'avversario risponde automaticamente anche alle mosse annotate:
+la spiegazione resta leggibile insieme all'eventuale indizio sulla nuova posizione.
 
 La voce **Impostazioni** in fondo alla sidebar apre un modale condiviso da
 tutte le pagine. Le sezioni Scacchiere, Pezzi, Sfondo e Preimpostati offrono sei

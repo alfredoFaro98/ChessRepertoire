@@ -2,7 +2,8 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 
 for(const name of ['line_training','finale_line_training']) {
   const template=fs.readFileSync(path.join(__dirname,'../templates/repertoire/'+name+'.html'),'utf8');
-  const source=template.slice(template.indexOf('  function alignHintArrow('),template.indexOf('  function setSide('));
+  const end=template.indexOf('  function resetTraining(');
+  const source=template.slice(template.indexOf('  function alignHintArrow('),end<0?template.indexOf('  function setSide('):end);
   function harness(orientation='white') {
     const nodes=new Map(),timers=new Map();let sequence=0;
     const bounds={left:107,top:207,width:50,height:50};

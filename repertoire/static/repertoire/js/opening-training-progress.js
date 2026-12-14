@@ -36,11 +36,12 @@
       return this.write({version: 1, round: book.round + 1, sessions: {}, lastLineId: null});
     }
     // Validate by replaying the source, never by trusting a saved FEN or counter.
-    validate(state, moves, Chess) {
+    validate(state, moves, Chess, requiredSide) {
       if (!state || !['w', 'b'].includes(state.side) || !Number.isInteger(state.idx) ||
           state.idx < 0 || state.idx > moves.length || !Number.isSafeInteger(state.wrong) || state.wrong < 0 ||
           typeof state.waiting !== 'boolean' || typeof state.completed !== 'boolean' ||
           state.completed !== (state.idx === moves.length) || state.completionSent !== state.completed) return null;
+      if (requiredSide !== undefined && state.side !== requiredSide) return null;
       const game = new Chess();
       let correct = 0;
       try {

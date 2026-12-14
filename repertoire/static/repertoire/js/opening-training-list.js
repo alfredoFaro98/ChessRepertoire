@@ -9,7 +9,10 @@
   const status = document.getElementById('openingRoundStatus');
   function refresh() {
     const book = store.read();
-    const states = new Map(lines.map(line => [String(line.id), store.get(line.id, line.signature)]));
+    const states = new Map(lines.map(line => {
+      const state = store.get(line.id, line.signature);
+      return [String(line.id), state && (!element.dataset.side || state.side === element.dataset.side) ? state : null];
+    }));
     document.querySelectorAll('[data-training-line]').forEach(card => {
       const state = states.get(card.dataset.trainingLine);
       const play = card.querySelector('[data-line-play]');

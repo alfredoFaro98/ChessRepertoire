@@ -178,11 +178,13 @@ class TrainingAndGamesPageTests(TestCase):
             pgn="1. c4 e5 2. Nc3 Nc6 3. g3",
         )
 
-    def test_training_page_shows_completion_panel(self):
+    def test_training_page_shows_compact_completion_bar(self):
         response = self.client.get(reverse("line_training", args=[self.root.id, self.line.numero]))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Completamento linea")
-        self.assertContains(response, "Accuratezza")
+        self.assertContains(response, 'role="progressbar"')
+        self.assertContains(response, 'id="progressPct"')
+        self.assertNotContains(response, "Accuratezza")
 
     def test_minigiochi_page_is_available(self):
         response = self.client.get(reverse("minigiochi"))

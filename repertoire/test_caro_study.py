@@ -78,8 +78,8 @@ class CaroStudyTests(TestCase):
             self.assertEqual(last.context['prev_line'].pk, base.pk)
             self.assertIsNone(last.context['next_line'])
 
-    def test_white_anti_caro_and_other_black_openings_keep_their_order(self):
-        for name, moves, defence in [('Anti Caro Kann', '1.e4 c6', False), ('Francese', '1.e4 e6', True)]:
+    def test_other_black_openings_keep_their_order(self):
+        for name, moves, defence in [('Francese', '1.e4 e6', True)]:
             root = OpeningRoot.objects.create(nome=name, moves=moves, difesa=defence)
             OpeningLine.objects.create(root=root, numero=2, pgn=moves, titolo='Titolo personale')
             OpeningLine.objects.create(root=root, numero=1, pgn=moves)

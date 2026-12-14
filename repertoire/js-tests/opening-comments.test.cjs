@@ -29,7 +29,7 @@ test('reader navigation jumps between annotated positions and renders notes as p
   assert.equal(h.nodes.get('[data-comment-prev]').disabled,true);h.nodes.get('[data-comment-next]').click();assert.deepEqual(jumps,[1]);
   h.comments.show(4);assert.equal(h.nodes.get('[data-comment-next]').disabled,true);h.nodes.get('[data-comment-prev]').click();assert.deepEqual(jumps,[1,3]);
 });
-test('Black training waits on the annotated Black position before playing White, then saves completion',()=>{
+test('Black training keeps explanations and hints readable while White replies automatically',()=>{
   const game=new Chess();game.move('d4');const events=[];
   const context={game,Chess,replay:{reviewing:false},ChessPromotion:require('../static/repertoire/js/promotion.js'),sideToTrain:'b',lineaCompletata:false,idx:1,movesSAN:['d4','d5','c4','e6'],sessionCorrectMoves:0,sessionWrongAttempts:0,completionSent:false,
     board:{position(){}},addMoveChip(){},hideHintArrow(){},setFeedback(){},updateProgress(){},saveCurrentSession(){},evaluateCurrentPosition(){},
@@ -37,9 +37,10 @@ test('Black training waits on the annotated Black position before playing White,
   const h=panel(positions,{onContinue:()=>context.continueLine()});context.openingComments=h.comments;
   const template=fs.readFileSync(path.join(__dirname,'../templates/repertoire/line_training.html'),'utf8');
   vm.createContext(context);vm.runInContext(template.slice(template.indexOf('  function trainingInputGame('),template.indexOf('  function onDragStart(')),context);
-  assert.equal(context.processMove('d7','d5'),true);assert.equal(context.idx,2);assert.equal(game.turn(),'w');assert.equal(h.comments.waiting,true);
+  assert.equal(context.processMove('d7','d5'),true);assert.equal(context.idx,3);assert.equal(game.turn(),'b');assert.equal(h.comments.waiting,false);
   assert.equal(h.nodes.get('[data-comment-text]').textContent,'Controlla e4.');assert.equal(events.length,0);
-  h.nodes.get('[data-comment-continue]').click();assert.equal(context.idx,3);assert.equal(game.turn(),'b');assert.equal(h.nodes.get('[data-comment-label]').textContent,'2. c4 ??');
+  assert.equal(h.nodes.get('[data-comment-continue]').hidden,true);
+  assert.match(h.nodes.get('[data-comment-label]').textContent,/2. c4/);
   assert.equal(context.processMove('e7','e6'),true);assert.equal(context.lineaCompletata,true);assert.equal(events.length,1);assert.equal(events[0].event,'completed');
   assert.equal(h.nodes.get('[data-comment-text]').textContent,'Sostieni d5.');assert.equal(h.comments.waiting,false);
 });

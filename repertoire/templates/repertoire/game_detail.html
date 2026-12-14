@@ -2,7 +2,7 @@
 {% block title %}{{ game.display_title }} · Revisione{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
-<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=review-controls-row">
+<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=review-eval-accuracy">
 <div class="games-page" id="gameReview">
   <div class="games-head">
     <div class="review-heading">
@@ -32,6 +32,10 @@
     <div class="game-board-column">
       <div id="reviewPlayerTop" class="review-player" hidden></div>
       <div class="game-board-shell">
+        <div id="reviewEvalBar" class="review-eval-bar" role="img" aria-label="Valutazione non disponibile" data-state="pending">
+          <div id="reviewEvalWhite" class="review-eval-white"></div>
+          <span id="reviewEvalScore" class="review-eval-score">—</span>
+        </div>
         <div class="review-board-stage">
           <div id="reviewBoard" class="game-board"></div>
           <svg id="bestMoveArrow" class="chess-arrow review-best-arrow" viewBox="0 0 8 8" aria-hidden="true" hidden><defs><marker id="reviewArrowHead" viewBox="0 0 10 10" markerWidth="0.48" markerHeight="0.48" refX="8.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 9 5 L 1 9 L 3 5 Z"></path></marker></defs><circle id="bestMoveArrowTarget" class="review-arrow-target" r="0.25"></circle><path id="bestMoveArrowOutline" class="review-arrow-outline"></path><path id="bestMoveArrowPath" class="review-arrow-line" marker-end="url(#reviewArrowHead)"></path><circle id="bestMoveArrowOrigin" class="review-arrow-origin" r="0.09"></circle></svg>
@@ -74,5 +78,5 @@
   </div>
 </div>
 {{ game_data|json_script:"game-data" }}{{ game_urls|json_script:"game-urls" }}
-<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script><script src="{% static 'vendor/chessjs/chess.min.js' %}"></script><script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script><script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/review-runner.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/game-review.js' %}?v=review-controls-row"></script>
+<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script><script src="{% static 'vendor/chessjs/chess.min.js' %}"></script><script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script><script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/review-runner.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/game-review.js' %}?v=review-eval-accuracy"></script>
 {% endblock %}

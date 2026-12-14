@@ -1,6 +1,7 @@
 import io
 import json
 from datetime import timedelta
+from html.parser import HTMLParser
 
 import chess
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -29,6 +30,29 @@ def make_game(text=PGN):
 
 
 class GameImportTests(TestCase):
+    def test_sidebar_selects_analysis_for_imports_and_fen_and_archive_for_games(self):
+        class ActiveNavigation(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links = []
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == 'a' and 'suite-nav-link' in attrs.get('class', '').split() and attrs.get('aria-current') == 'page':
+                    self.links.append(attrs.get('href'))
+
+        game = make_game()
+        position = PlayedGame.objects.create(**games.parse_import(FEN)[0])
+        archive = reverse('games_list')
+        analysis = reverse('games_import')
+        for url, selected in [(archive, archive), (analysis, analysis),
+                              (reverse('game_detail', args=[game.pk]), archive),
+                              (reverse('game_detail', args=[position.pk]), analysis)]:
+            with self.subTest(url=url):
+                parser = ActiveNavigation()
+                parser.feed(self.client.get(url).content.decode())
+                self.assertEqual(parser.links, [selected])
+
     def test_import_and_player_labels_work_without_saved_profiles(self):
         from .game_views import game_data
         text = PGN.replace('[White "Alice"]', '[White "Alice"]\n[WhiteElo "1234"]\n[BlackElo "?"]')

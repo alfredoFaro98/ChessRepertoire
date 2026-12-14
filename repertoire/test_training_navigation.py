@@ -5,6 +5,20 @@ from .test_italian_study import BASE, EXTRA
 
 
 class TrainingNavigationTests(TestCase):
+    def test_training_color_comes_from_the_opening_even_if_line_orientation_differs(self):
+        for black, expected in ((True, 'b'), (False, 'w')):
+            with self.subTest(color=expected):
+                root = OpeningRoot.objects.create(nome=f'Repertorio {expected}', difesa=black)
+                OpeningLine.objects.create(root=root, numero=1, pgn='1.e4 c6 2.d4 d5', flipped=not black)
+                response = self.client.get(reverse('line_training',args=[root.pk,1]))
+                self.assertEqual(response.context['training_side'],expected)
+                self.assertContains(response, f"const initialSide = '{expected}';")
+                self.assertNotContains(response, 'id="asWhite"')
+                self.assertNotContains(response, 'id="asBlack"')
+                self.assertNotContains(response, 'id="sessionTarget"')
+                self.assertNotContains(response, 'id="progressSummary"')
+                self.assertContains(response, 'role="progressbar"')
+
     def test_numeric_gaps_still_link_to_the_next_saved_line(self):
         root = OpeningRoot.objects.create(nome='Difesa', difesa=True)
         OpeningLine.objects.create(root=root, numero=2, pgn='1.d4 d5')

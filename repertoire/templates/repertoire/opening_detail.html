@@ -127,7 +127,7 @@ html:not(.dark) .dir-btn.active { background: var(--surface-alt); color: var(--t
   {% endif %}
 
   {% if all_lines %}
-  <div class="opening-round" id="openingTraining" data-root="{{ opening.id }}">
+  <div class="opening-round" id="openingTraining" data-root="{{ opening.id }}" data-side="{{ opening.difesa|yesno:'b,w' }}">
     <a class="download-link" id="openingResume" href="{% url 'line_training' all_lines.0.root_id all_lines.0.numero %}">▶ Inizia giro</a>
     <button class="download-link" id="openingNewRound" type="button" title="Riparti dalla prima linea mantenendo lo storico dei progressi">↻ Nuovo giro</button>
     <span class="opening-round-status" id="openingRoundStatus" role="status"></span>
@@ -397,7 +397,7 @@ function initGraph() {
 }
 </script>
 {{ training_lines|json_script:'opening-training-lines' }}
-<script src="{% static 'repertoire/js/opening-training-progress.js' %}?v=20261211"></script>
-<script src="{% static 'repertoire/js/opening-training-list.js' %}?v=20261211" defer></script>
+<script src="{% static 'repertoire/js/opening-training-progress.js' %}?v=20261214-fixed-side"></script>
+<script src="{% static 'repertoire/js/opening-training-list.js' %}?v=20261214-fixed-side" defer></script>
 {% if study_groups %}<script src="{% static 'repertoire/js/opening-groups.js' %}?v=20261208-italian" defer></script>{% endif %}
 {% endblock %}

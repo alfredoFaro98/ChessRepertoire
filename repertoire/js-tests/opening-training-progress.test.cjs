@@ -31,6 +31,15 @@ test('validation replays SAN and rejects inconsistent counters, positions or com
     assert.equal(s.validate(checkpoint(extra),moves,Chess),null);
   assert.equal(s.validate(checkpoint(),['d4','illegal'],Chess),null);
 });
+
+test('resuming a line cannot override the color assigned to its opening',()=>{
+  const s=new Store(1,storage()),black=checkpoint();
+  const white=checkpoint({side:'w',idx:1,correct:1});
+  assert.equal(s.validate(black,moves,Chess,'b'),black);
+  assert.equal(s.validate(white,moves,Chess,'w'),white);
+  assert.equal(s.validate(black,moves,Chess,'w'),null);
+  assert.equal(s.validate(white,moves,Chess,'b'),null);
+});
 function restore(state){
   const chips=[],frames=[],events=[],game=new Chess();
   const context={game,movesSAN:moves,idx:0,sideToTrain:'b',sessionCorrectMoves:0,sessionWrongAttempts:0,lineaCompletata:false,completionSent:false,
@@ -40,12 +49,13 @@ function restore(state){
     restartBtn:{style:{}},nextLineBtn:{classList:{toggle(){}}},setFeedback(){},updateProgress(){},rememberTrainingSession(){},evaluateCurrentPosition(){},saveCurrentSession(){},
     postTrainingEvent:event=>events.push(event)};
   vm.createContext(context);vm.runInContext(template.slice(template.indexOf('  function restoreSession('),template.indexOf('  function setFeedback(')),context);
+  vm.runInContext(template.slice(template.indexOf('  function continueLine('),template.indexOf('  function onDragStart(')),context);
   context.restoreSession(state);return {context,chips,frames,events,game};
 }
 test('restoring a paused comment reconstructs the live board, replay and exact counters without scoring',()=>{
-  const h=restore(checkpoint());assert.equal(h.game.fen(),h.context.displayed);assert.equal(h.frames.length,3);
-  assert.deepEqual(h.chips.map(c=>c.san),['d4','d5']);assert.equal(h.context.sessionWrongAttempts,2);assert.equal(h.context.sessionCorrectMoves,1);
-  assert.equal(h.context.note.idx,2);assert.equal(h.context.note.pause,true);assert.equal(h.events.length,0);
+  const h=restore(checkpoint());assert.equal(h.game.fen(),h.context.displayed);assert.equal(h.frames.length,4);
+  assert.deepEqual(h.chips.map(c=>c.san),['d4','d5','c4']);assert.equal(h.context.sessionWrongAttempts,2);assert.equal(h.context.sessionCorrectMoves,1);
+  assert.equal(h.context.note.idx,3);assert.equal(h.context.note.previousPly,2);assert.equal(h.events.length,0);
 });
 test('restoring a completed line cannot submit a second completion',()=>{
   const h=restore(checkpoint({idx:4,correct:2,waiting:false,completed:true,completionSent:true}));

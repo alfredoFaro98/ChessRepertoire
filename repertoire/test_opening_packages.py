@@ -93,21 +93,23 @@ class OpeningPackageImportTests(TestCase):
         self.assertEqual(OpeningRoot.objects.count(), 1)
         self.assertFalse(OpeningLine.objects.exists())
 
-    def test_guides_are_available_escaped_and_closed_during_black_training(self):
+    def test_black_repertoire_keeps_notes_and_escapes_titles_without_removed_guide_panels(self):
         self.seed()
         root = OpeningRoot.objects.get(nome='Difesa Slava')
         line = root.linee.get(numero=1)
         line.note += '\n<script>alert(1)</script>'
+        line.titolo += ' <script>alert(1)</script>'
         line.save()
         for name in ('line_training', 'line_detail'):
             response = self.client.get(reverse(name, args=[root.pk, 1]))
             self.assertContains(response, escape(line.titolo))
-            self.assertContains(response, 'Guida della linea')
+            self.assertNotContains(response, 'Guida della linea')
             self.assertContains(response, '&lt;script&gt;alert(1)&lt;/script&gt;')
             self.assertNotContains(response, '<script>alert(1)</script>')
         response = self.client.get(reverse('line_training', args=[root.pk, 1]))
-        self.assertContains(response, '<details class="engine-analysis opening-lesson">')
-        self.assertContains(response, 'const isDifesa = "True"')
+        self.assertContains(response, "const initialSide = 'b';")
+        saved = OpeningLine.objects.get(pk=line.pk)
+        self.assertEqual(saved.note, line.note)
         response = self.client.get(reverse('opening_detail', args=[root.pk]))
         self.assertContains(response, escape(line.titolo))
         self.assertEqual([item.numero for item in response.context['all_lines']], list(range(1, 17)))

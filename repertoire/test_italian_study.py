@@ -84,9 +84,9 @@ class ItalianStudyTests(TestCase):
         self.assertEqual([group['id'] for group in detail.context['study_groups']], ['piano', 'pianissimo', 'before-italian'])
 
     def test_other_openings_keep_their_saved_numeric_order_and_custom_titles(self):
-        other = OpeningRoot.objects.create(nome='Caro-Kann', moves='1.e4 c6')
-        OpeningLine.objects.create(root=other, numero=2, pgn='1.e4 c6 2.d4', titolo='Mio titolo')
-        OpeningLine.objects.create(root=other, numero=1, pgn='1.e4 c6')
+        other = OpeningRoot.objects.create(nome='Siciliana', moves='1.e4 c5')
+        OpeningLine.objects.create(root=other, numero=2, pgn='1.e4 c5 2.Nf3', titolo='Mio titolo')
+        OpeningLine.objects.create(root=other, numero=1, pgn='1.e4 c5')
         self.assertFalse(is_italian_root(other))
         self.assertIsNone(italian_study_plan(other))
         page = self.client.get(reverse('opening_detail', args=[other.pk]))
