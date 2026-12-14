@@ -1,0 +1,105 @@
+{
+  "name": "Endgame Heroes",
+  "provider": "Chess.com",
+  "catalog_id": "9e491068-e4f9-11f1-9f24-c5773b9b2275",
+  "catalog_url": "https://www.chess.com/rpc/chesscom.themes.v2.ThemesService/ListAllThemeElements",
+  "retrieved_on": "2026-12-14",
+  "files": [
+    {
+      "path": "wP.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/wp.png",
+      "sha256": "af2bb97fa5d9cad7244ac4359e534285084519d4b76c5457e78452e1c58de97d",
+      "bytes": 11004,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "wN.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/wn.png",
+      "sha256": "7b4f508f45a8d08339fb76f3dd6d8c14aa04ddc1bd7e882801f538f0eea8f498",
+      "bytes": 16597,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "wB.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/wb.png",
+      "sha256": "c52cf0ac59e9b202d0cc9d6d4d7373a6ca04379af97d4bc1ddf18521cf6da074",
+      "bytes": 12928,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "wR.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/wr.png",
+      "sha256": "b571798ed6fe5032cb48bf30e05e07ed25462ea103390cc7860ae3adee73168f",
+      "bytes": 11834,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "wQ.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/wq.png",
+      "sha256": "735aab3efdae618d0c88313ae12a9b9ea0002709df01a25777d84b94d17e4892",
+      "bytes": 18258,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "wK.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/wk.png",
+      "sha256": "b50638d2c7fe1eb5d2748f93c7e19cc78ea2ae76177ebdaf99ba1c4307d5b83c",
+      "bytes": 17721,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "bP.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/bp.png",
+      "sha256": "f58452de445e7cb2c4f3dfe180ca757a039f336d8daada2df91aac2da8bffd26",
+      "bytes": 10351,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "bN.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/bn.png",
+      "sha256": "066b496c143a06cf756cdff57224ff787d95a834d50f6bef944e271714afdb71",
+      "bytes": 14180,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "bB.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/bb.png",
+      "sha256": "b06a6697653da75d5ada1d0e806fca53a92dfb65a09d8091848508b11f4b7733",
+      "bytes": 9581,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "bR.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/br.png",
+      "sha256": "272e4e272e54d0029d5dbeee40d970251c622b9715ee057c5f313d316290b1ac",
+      "bytes": 11055,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "bQ.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/bq.png",
+      "sha256": "64f0ab30ef3e1c336c1cce9f51f5ab290a1c384ac3249dba80bf706e77db28d0",
+      "bytes": 38247,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "path": "bK.png",
+      "url": "https://assets-themes.chess.com/image/zsao7/300/bk.png",
+      "sha256": "d156de8d849e9c3c95e5b3948ffa2e5e1d303107f506cccf7d71fa92b5c84043",
+      "bytes": 12856,
+      "width": 300,
+      "height": 300
+    }
+  ]
+}

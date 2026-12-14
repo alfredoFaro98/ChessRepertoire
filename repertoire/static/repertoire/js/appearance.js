@@ -12,7 +12,8 @@
       {id:'slate',name:'Ardesia',light:'#cbd2d8',dark:'#586675'},
       {id:'gray',name:'Grigio',light:'#e2e2df',dark:'#8d9590'},
     ],
-    pieces:[{id:'classic',name:'Classici'},{id:'merida',name:'Merida'},{id:'chessnut',name:'Chessnut'}],
+    pieces:[{id:'classic',name:'Classici'},{id:'merida',name:'Merida'},{id:'chessnut',name:'Chessnut'},
+      {id:'endgame-heroes',name:'Endgame Heroes',format:'png'}],
     backgrounds:[
       {id:'default',name:'Originale',color:'#171e1a',lightColor:'#f5f6f3'},
       {id:'forest',name:'Foresta',color:'#14211b',lightColor:'#e8eee8'},
@@ -45,7 +46,8 @@
   function pieceUrl(code,setId) {
     if(!/^[wb][KQRBNP]$/.test(code)) return '';
     const set=catalog.pieces.some(item=>item.id===setId)?setId:current.pieces;
-    return set==='classic'?'/static/vendor/chessboardjs/img/'+code+'.svg':staticRoot+'pieces/'+set+'/'+code+'.svg';
+    const format=catalog.pieces.find(item=>item.id===set)?.format || 'svg';
+    return set==='classic'?'/static/vendor/chessboardjs/img/'+code+'.svg':staticRoot+'pieces/'+set+'/'+code+'.'+format;
   }
   function boardVariables(element,config) {
     const board=catalog.boards.find(item=>item.id===config.board);

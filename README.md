@@ -44,7 +44,7 @@ la spiegazione resta leggibile insieme all'eventuale indizio sulla nuova posizio
 
 La voce **Impostazioni** in fondo alla sidebar apre un modale condiviso da
 tutte le pagine. Le sezioni Scacchiere, Pezzi, Sfondo e Preimpostati offrono sei
-scacchiere (incluse texture legno e ghiaccio), tre set di pezzi, tema chiaro o
+scacchiere (incluse texture legno e ghiaccio), quattro set di pezzi, tema chiaro o
 scuro, quattro sfondi e quattro abbinamenti pronti. Le selezioni aggiornano
 soltanto l'anteprima fino a **Salva**; chiudere annulla le modifiche. Ripristina
 predefiniti prepara i valori iniziali nell'anteprima, da confermare con Salva.
@@ -57,6 +57,10 @@ scaricare risorse esterne durante l'uso: pezzi e texture sono serviti dal PC.
 Le fonti e le licenze dei set aggiunti sono in
 `repertoire/static/repertoire/pieces/{merida,chessnut}/ATTRIBUTION.md` e
 `LICENSE.txt`, con manifest delle fonti fissate e hash in `pieces/SOURCES.json`.
+Il set **Endgame Heroes** di Chess.com è selezionabile in **Impostazioni → Pezzi**:
+include tutti i dodici pezzi PNG originali trasparenti a 300×300 pixel, serviti
+localmente anche nelle anteprime. Fonte, titolarità e hash sono documentati in
+`pieces/endgame-heroes/ATTRIBUTION.md` e `SOURCES.json`.
 
 La pagina iniziale `/` e il **Menu principale**, con sette accessi a studio,
 allenamento, analisi e importazione. Le aperture hanno la pagina dedicata
