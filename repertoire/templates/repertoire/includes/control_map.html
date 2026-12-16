@@ -1,0 +1,9 @@
+<div class="control-map-tools{% if choose_side %} control-map-tools-with-side{% endif %}">
+  <label class="control-map-toggle" title="Mostra quanti pezzi controllano ogni casa, compresi attacchi e difese.">
+    <input id="controlMapToggle" type="checkbox" aria-label="Controllo delle case" aria-describedby="controlMapHelp">
+    <span>{% if choose_side %}Controllo case{% else %}Controllo delle case{% endif %}</span>
+  </label>
+  {% if choose_side %}<select id="controlMapSide" aria-label="Colore della mappa" disabled><option value="w">Bianco</option><option value="b">Nero</option></select>{% endif %}
+  <select id="controlMapSquare" aria-label="Ispeziona una casa" aria-describedby="controlMapHelp" disabled><option value="">Casa…</option></select>
+  <span id="controlMapHelp" class="control-map-help">I numeri contano i pezzi del colore selezionato che attaccano o difendono una casa. Il blu aumenta con il numero. L'asterisco indica un pezzo inchiodato al re. Passa sopra una casa o sceglila nel selettore per vedere i pezzi che la controllano.</span>
+</div>

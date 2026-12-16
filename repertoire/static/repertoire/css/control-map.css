@@ -1,0 +1,24 @@
+.control-map-tools { display:grid; grid-template-columns:minmax(0,1fr) 88px; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-card); }
+.control-map-tools .control-map-toggle { display:flex; align-items:center; gap:8px; min-height:28px; margin:0; color:var(--text); font-size:13px; font-weight:600; cursor:pointer; }
+.control-map-toggle input { width:17px; height:17px; flex:0 0 17px; margin:0; accent-color:var(--accent); cursor:pointer; }
+.control-map-tools select { width:100%; min-width:0; min-height:30px; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); padding:3px 6px; font:12px var(--font-family); }
+.control-map-tools select:disabled { opacity:.5; }
+.control-map-tools-with-side { grid-template-columns:minmax(0,1fr) 74px 64px; gap:6px; padding:8px 10px; flex-shrink:0; }
+.control-map-tools-with-side .control-map-toggle { font-size:12px; gap:6px; }
+#gameReview .review-sidebar { overflow-y:auto; }
+.control-map-tools :is(input,select):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.control-map-help { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.control-map-tint, .control-map-source, .control-map-target { position:absolute; inset:0; pointer-events:none; }
+.control-map-tint { z-index:0; background:rgb(24 125 205 / var(--control-opacity)); }
+.control-map-enabled .square-55d63 img { position:relative; z-index:1; }
+.control-map-enabled .notation-322f9 { z-index:2; }
+.control-map-count { position:absolute; z-index:3; top:3%; right:3%; min-width:1.35em; height:1.4em; padding:0 .2em; border-radius:4px; background:#103d60; color:#fff; font:700 clamp(10px,1.1vw,14px)/1.4 var(--font-family); text-align:center; pointer-events:none; box-shadow:0 1px 2px #0003; }
+.game-board.control-map-enabled .control-map-count { top:auto; bottom:3%; left:3%; right:auto; }
+.control-map-source { z-index:3; inset:5%; border:3px solid #68e2ff; border-radius:8%; box-shadow:0 0 0 1px #103d60; }
+.control-map-source.control-map-pinned { border-color:#ffcf70; }
+.control-map-target { z-index:3; inset:2px; border:2px dashed #fff; box-shadow:inset 0 0 0 1px #103d60; }
+.control-map-tooltip { position:fixed; z-index:80; display:grid; gap:4px; width:max-content; max-width:min(270px,calc(100vw - 16px)); padding:12px 14px; border:1px solid var(--accent-border); border-radius:8px; background:var(--bg-card); color:var(--text); box-shadow:0 5px 22px #0004; font:13px/1.45 var(--font-family); pointer-events:none; overflow-wrap:anywhere; }
+.control-map-tooltip[hidden] { display:none; }
+.control-map-tooltip strong { color:var(--accent); }
+.control-map-tooltip small { max-width:235px; color:var(--text-muted); font-size:11px; margin-top:3px; }
+@media(max-width:600px) { .control-map-count { font-size:10px; } .control-map-source { border-width:2px; } }

@@ -3,7 +3,7 @@ const mod=require('../static/vendor/chessjs/chess.min.js'),Chess=mod.Chess || mo
 const source=fs.readFileSync(path.join(__dirname,'../static/repertoire/js/game-review.js'),'utf8');
 const template=fs.readFileSync(path.join(__dirname,'../templates/repertoire/game_detail.html'),'utf8');
 function harness(position=false,existing=[],scenario={}) {
-  const nodes=new Map(),runs=[],requests=[];let runner;
+  const nodes=new Map(),runs=[],requests=[],controlMaps=[];let runner;
   class Element {
     constructor(){this.textContent='';this.hidden=false;this.disabled=false;this.checked=false;this.children=[];this.listeners={};this.attrs={};this.style={};this.value='quick';this.classes=new Set();this.classList={toggle(){},add:(...keys)=>keys.forEach(key=>this.classes.add(key)),remove:(...keys)=>keys.forEach(key=>this.classes.delete(key))};}
     append(...items){this.children.push(...items);this.lastElementChild=this.children.at(-1);}
@@ -31,13 +31,24 @@ function harness(position=false,existing=[],scenario={}) {
   }
   const boardState={fen:frames[0].fen,orientation:scenario.side==='b'?'black':'white'};
   const context={Chess,ChessReviewRunner:Runner,ChessEngine:{label:item=>String(item.cp),line:()=> 'e4'},
+    ChessControlMap:{Controller:class {constructor(options){this.side=options.side;this.frames=[options.position];controlMaps.push(this);}update(fen){this.frames.push(fen);}}},
     document:{cookie:'csrftoken=csrf',getElementById:$,createElement:tag=>Object.assign(new Element(),{tag}),createElementNS:()=>new Element(),createTextNode:text=>text,addEventListener(){}},
     window:{addEventListener(){}},Chessboard:()=>({position(fen){boardState.fen=fen;},orientation(side){if(side)boardState.orientation=side;return boardState.orientation;},flip(){boardState.orientation=boardState.orientation==='white'?'black':'white';}}),AbortController,setTimeout:()=>1,clearTimeout(){},
     fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return {ok:true,json:async()=>({ok:true,created:true,url:'/train/'})};},
   };
   vm.runInNewContext(source,context);
-  return {nodes,runs,requests,runner,squares,boardState,frames};
+  return {nodes,runs,requests,runner,squares,boardState,frames,controlMaps};
 }
+
+test('square control follows the selected actual position and keeps the player color when the board is flipped',()=>{
+  const h=harness(false,[{ply:0,cp:20,mate:null,pv:[],depth:14,movetime:500}],{side:'b'});
+  const map=h.controlMaps[0];assert.equal(map.side,'b');assert.equal(map.frames.at(-1),h.frames[0].fen);
+  h.nodes.get('gameNext').listeners.click();assert.equal(map.frames.at(-1),h.frames[1].fen);
+  h.nodes.get('gameFlip').listeners.click();assert.equal(map.side,'b');assert.equal(map.frames.at(-1),h.frames[1].fen);
+  h.nodes.get('gameFirst').listeners.click();assert.equal(map.frames.at(-1),h.frames[0].fen);
+  const position=harness(true,[{ply:0,cp:20,mate:null,pv:[],depth:14,movetime:500}]);
+  assert.equal(position.controlMaps[0].frames.at(-1),position.frames[0].fen);
+});
 test('an unanalysed game starts automatically and never displays an empty chart as a completed result',async()=>{
   const h=harness();assert.equal(h.runs.length,1);assert.deepEqual(Array.from(h.runs[0].indices),[0,1,2]);
   assert.equal(h.nodes.has('showBestMove'),false);

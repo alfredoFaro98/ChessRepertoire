@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="{% static 'repertoire/css/opening-comments.css' %}?v=20261214-compact">
 <link rel="stylesheet" href="{% static 'repertoire/css/training-replay.css' %}?v=20261211">
 <link rel="stylesheet" href="{% static 'repertoire/css/training-alternatives.css' %}?v=20261211">
+<link rel="stylesheet" href="{% static 'repertoire/css/control-map.css' %}?v=20261216">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allenamento - {{ line.root.nome }} - Linea {{ line.numero }}</title>
@@ -40,6 +41,7 @@
     height: 100dvh;
     padding: 12px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     gap: 12px;
   }
@@ -69,6 +71,7 @@
 
 
   .container {
+    min-width: 0;
     min-height: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 390px;
@@ -76,6 +79,7 @@
   }
 
   .panel {
+    min-width: 0;
     min-height: 0;
     border-radius: var(--radius);
     border: 1px solid var(--border);
@@ -126,6 +130,7 @@
   html:not(.dark) .board-stage-title { color: var(--text); }
 
   .board-stage-body {
+    min-width: 0;
     min-height: 0;
     display: flex;
     align-items: center;
@@ -586,11 +591,14 @@
 
   @media (max-width: 980px) {
     body { overflow: auto; }
-    .page-shell { min-height: 100dvh; height: auto; }
-    .container { grid-template-columns: 1fr; }
+    .page-shell { min-height: 100dvh; height: auto; grid-template-rows:auto auto; align-content:start; }
+    .container { grid-template-columns: minmax(0, 1fr); grid-template-rows:auto auto; }
     .board-stage { min-height: 420px; }
     .sidebar { grid-template-rows: auto auto auto auto auto; }
-    .page-shell .sidebar.training-sidebar { max-height: calc(100dvh - 80px); }
+    .page-shell .sidebar.training-sidebar { height:auto; max-height:none; overflow:visible; }
+    .training-sidebar-content { flex:0 0 auto; overflow:visible; }
+    .training-sidebar-content .moves-card { flex:0 0 auto; }
+    .moves-scroll { max-height:300px; }
   }
 
   @media (max-width: 680px) {
@@ -678,6 +686,7 @@
         </div>
       </div>
       <div id="feedback" role="status" hidden></div>
+      {% include 'repertoire/includes/control_map.html' %}
       <button id="retryTrainingBtn" type="button" class="btn light" hidden>Riprova salvataggio</button>
       <div class="moves-card">
         <div class="moves-card-head">Mosse</div>
@@ -721,6 +730,7 @@
 <script src="{% static 'repertoire/js/promotion.js' %}?v=20261211-legal"></script>
 <script src="{% static 'repertoire/js/engine.js' %}?v=20261214-terminal"></script>
 <script src="{% static 'repertoire/js/training-engine.js' %}?v=20261214-terminal"></script>
+<script src="{% static 'repertoire/js/control-map.js' %}?v=20261216"></script>
 <script>
 (function () {
   const PIECE_BASE = "{% static 'vendor/chessboardjs/img/' %}";
@@ -837,6 +847,7 @@
     return Math.max(160, Math.floor(Math.min(availableWidth, availableHeight)));
   }
 
+  let controlMap = null;
   const board = Chessboard('board', {
     draggable: true,
     position: 'start',
@@ -846,8 +857,13 @@
     onDrop: onDrop,
     onMouseoverSquare: onMouseoverSquare,
     onMouseoutSquare: removeHighlights,
+    onChange: (_oldPosition, position) => controlMap?.update(position),
     onSnapEnd: () => board.position(replay.fen, false),
   });
+
+  controlMap = new ChessControlMap.Controller({boardElement:document.getElementById('board'),
+    toggle:document.getElementById('controlMapToggle'),inspector:document.getElementById('controlMapSquare'),
+    side:initialSide,position:board.position()});
 
   const replay = new TrainingReplay({game,board,document,element:document.getElementById('trainingReplay'),
     onPosition({fen,ply,reviewing}) {

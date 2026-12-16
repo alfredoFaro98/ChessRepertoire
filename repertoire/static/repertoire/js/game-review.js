@@ -23,6 +23,8 @@
     } finally { clearTimeout(timer); }
   }
   const board = Chessboard('reviewBoard', { position:data.frames[0].fen, orientation:data.side === 'b' ? 'black' : 'white', draggable:false, pieceTheme:'/static/vendor/chessboardjs/img/{piece}.svg' });
+  const controlMap = new ChessControlMap.Controller({boardElement:$('reviewBoard'),toggle:$('controlMapToggle'),
+    inspector:$('controlMapSquare'),sideSelect:$('controlMapSide'),side:data.side==='b'?'b':'w',position:data.frames[0].fen});
   const qualitySymbols = {best:'★',good:'✓',inaccuracy:'?!',mistake:'?',blunder:'??'};
   window.addEventListener('resize', () => { board.resize(); renderBoard(); chart(); });
   function bestMoveContext() {
@@ -72,6 +74,7 @@
     });
     const fen=data.frames[index].fen;
     board.position(fen,false);
+    controlMap.update(fen);
     const analysis=analyses.get(index);
     $('positionScore').textContent=analysis ? ChessEngine.label(analysis) : '—';
     renderEvalBar(analysis);

@@ -3,6 +3,7 @@
 {% block content %}
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
 <link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=review-eval-accuracy">
+<link rel="stylesheet" href="{% static 'repertoire/css/control-map.css' %}?v=20261216">
 <div class="games-page" id="gameReview">
   <div class="games-head">
     <div class="review-heading">
@@ -44,6 +45,7 @@
       <div id="reviewPlayerBottom" class="review-player" hidden></div>
     </div>
     <div class="review-sidebar" role="region" aria-label="Revisione partita">
+      {% include 'repertoire/includes/control_map.html' with choose_side=True %}
       <section class="games-card review-analysis-controls"><details class="review-analysis-settings"><summary>Analisi <span class="games-pill">Stockfish 19 completo</span></summary><div class="review-toolbar"><button id="startReview" class="games-btn primary" type="button" aria-label="Avvia / riprendi revisione" title="Avvia / riprendi revisione"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"></use></svg></button><select id="reviewMode" aria-label="Qualità della revisione" title="Rapida: fino a 0,5 s per posizione. Approfondita: fino a 5 s per posizione."><option value="quick">Rapida</option><option value="deep">Approfondita</option></select><button id="pauseReview" class="games-btn" type="button" aria-label="Pausa" title="Pausa" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 8 5 V 19 M 16 5 V 19"></path></svg></button><button id="reviewHere" class="games-btn" type="button" aria-label="Analizza questo momento" title="Analizza questo momento"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg></button></div></details><progress id="reviewProgress" class="review-progress" value="0" max="100" aria-label="Avanzamento revisione"></progress><p id="reviewStatus" class="review-status" role="status" hidden></p></section>
       <div id="engineUpgradeNotice" class="games-notice" role="status" hidden></div>
       <section class="games-card review-moves-card"{% if game.is_position %} hidden{% endif %}><h2>Mosse</h2><div id="gameMoveList" class="move-grid"></div></section>
@@ -78,5 +80,5 @@
   </div>
 </div>
 {{ game_data|json_script:"game-data" }}{{ game_urls|json_script:"game-urls" }}
-<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script><script src="{% static 'vendor/chessjs/chess.min.js' %}"></script><script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script><script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/review-runner.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/game-review.js' %}?v=review-eval-accuracy"></script>
+<script src="{% static 'vendor/jquery/jquery-3.7.1.min.js' %}"></script><script src="{% static 'vendor/chessjs/chess.min.js' %}"></script><script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script><script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/review-runner.js' %}?v=20261130-sf19"></script><script src="{% static 'repertoire/js/control-map.js' %}?v=20261216"></script><script src="{% static 'repertoire/js/game-review.js' %}?v=20261216-control-map"></script>
 {% endblock %}

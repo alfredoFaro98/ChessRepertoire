@@ -62,6 +62,21 @@ include tutti i dodici pezzi PNG originali trasparenti a 300×300 pixel, serviti
 localmente anche nelle anteprime. Fonte, titolarità e hash sono documentati in
 `pieces/endgame-heroes/ATTRIBUTION.md` e `SOURCES.json`.
 
+Nell'allenamento delle aperture il flag **Controllo delle case** sovrappone un
+conteggio e una sfumatura blu alle case controllate dal colore del repertorio.
+Include attacchi, difese e pedoni; le linee di alfiere, torre e donna si fermano
+al primo pezzo. Un asterisco segnala contributi di pezzi inchiodati al re, che
+contano nel controllo geometrico ma possono avere mosse illegali. Il numero
+non valuta la sicurezza di una cattura. Passando su una casa, o scegliendola
+dal selettore **Casa…** anche con tastiera o telefono, vengono evidenziati i
+pezzi che la controllano. Il flag viene ricordato nel browser; la mappa segue
+anche ripresa della sessione, revisione delle mosse e rotazione, senza
+modificare scacchiera, progressi o dimensioni del pannello dei commenti.
+Lo stesso flag è disponibile in **Analisi**, per partite PGN e posizioni FEN:
+parte dal colore del giocatore (Bianco se non specificato) e permette di
+scegliere il colore della mappa. Segue la posizione selezionata e mantiene
+separati contatori, simboli di qualità delle mosse e frecce del motore.
+
 La pagina iniziale `/` e il **Menu principale**, con sette accessi a studio,
 allenamento, analisi e importazione. Le aperture hanno la pagina dedicata
 `/openings/`; il logo e la voce Menu principale riportano sempre alla scelta
