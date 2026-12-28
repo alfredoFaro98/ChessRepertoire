@@ -1,0 +1,42 @@
+/* Apollo UI kit. Source of truth for light themes; never defines dark tokens. */
+:root:not([data-theme="dark"]):not(.dark) {
+  --suite-font-family: Manrope, system-ui, sans-serif;
+  --suite-page: #EDEFEC;
+  --suite-sidebar: #1F352C;
+  --suite-sidebar-border: #4C6659;
+  --suite-sidebar-ink: #D2DDD7;
+  --suite-sidebar-strong: #FFFFFF;
+  --suite-sidebar-active: #3F6F5B;
+  --suite-sidebar-hover: #294238;
+  --suite-sidebar-selection: #2F4A3F;
+  --suite-sidebar-folder-icon: #A8CDBB;
+  --suite-sidebar-focus: #A8CDBB;
+  --suite-control-border: #BCC4C0;
+  --suite-surface: #FFFFFF;
+  --suite-panel-border: #C6CDC9;
+  --suite-panel-shadow: 0 1px 3px rgba(28,36,33,0.10);
+  --suite-toolbar: #F4F6F4;
+  --suite-accent: #2C5545;
+  --suite-accent-hover: #1B3A2E;
+  --suite-on-accent: #FFFFFF;
+  --suite-ink: #1C2421;
+  --suite-label: #35403B;
+  --suite-page-muted: #4F5A55;
+  --suite-surface-muted: #56615B;
+  --suite-sidebar-muted: #A5B8AE;
+  --suite-input-border: #8E9A94;
+  --suite-empty-icon-bg: #E3E8E5;
+  --suite-empty-icon-ink: #4F5A55;
+  --suite-placeholder: #5A645F;
+  --suite-success-bg: #D5E0DA;
+  --suite-success-border: #A3B8AD;
+  --suite-success-ink: #1F4335;
+  --suite-error-bg: #FFF0EB;
+  --suite-error-border: #B77C70;
+  --suite-error-ink: #8C3D30;
+  --suite-warning-bg: #FFF3DA;
+  --suite-warning-ink: #755514;
+  --suite-focus-width: 2px;
+  --suite-focus-offset: 2px;
+  --suite-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2335403B' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}

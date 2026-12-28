@@ -1,0 +1,42 @@
+/* Shared dark palette, taken from Hermes. */
+:root:is([data-theme="dark"],.dark) {
+  color-scheme:dark;
+  --suite-font-family:Manrope,system-ui,sans-serif;
+  --suite-page:#131A16;
+  --suite-surface:#1B241E;
+  --suite-toolbar:#202D24;
+  --suite-panel-border:#2B352D;
+  --suite-panel-shadow:0 12px 45px #0004;
+  --suite-ink:#E8EEE9;
+  --suite-label:#C5D1C8;
+  --suite-page-muted:#A0AEA4;
+  --suite-surface-muted:#A0AEA4;
+  --suite-placeholder:#A0AEA4;
+  --suite-control-border:#526459;
+  --suite-input-border:#526459;
+  --suite-accent:#7BD99B;
+  --suite-accent-hover:#96E4B0;
+  --suite-on-accent:#14271C;
+  --suite-sidebar:#1B241E;
+  --suite-sidebar-border:#2B352D;
+  --suite-sidebar-ink:#C5D1C8;
+  --suite-sidebar-strong:#E8EEE9;
+  --suite-sidebar-muted:#A0AEA4;
+  --suite-sidebar-active:#253F2E;
+  --suite-sidebar-hover:#202D24;
+  --suite-sidebar-selection:#253F2E;
+  --suite-sidebar-folder-icon:#7BD99B;
+  --suite-sidebar-focus:#96E4B0;
+  --suite-empty-icon-bg:#253F2E;
+  --suite-empty-icon-ink:#7BD99B;
+  --suite-success-bg:#253F2E;
+  --suite-success-border:#526459;
+  --suite-success-ink:#96E4B0;
+  --suite-warning-bg:#433A23;
+  --suite-warning-ink:#EAD08E;
+  --suite-error-bg:#452B28;
+  --suite-error-border:#9C6960;
+  --suite-error-ink:#F0A595;
+  --suite-focus-width:2px;
+  --suite-focus-offset:2px;
+}

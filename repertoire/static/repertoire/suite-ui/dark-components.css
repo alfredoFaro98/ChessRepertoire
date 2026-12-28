@@ -1,0 +1,48 @@
+/* Theme adapters only. Chessboard colours and piece sets remain separate. */
+:root:is([data-theme="dark"],.dark) {
+  --bg:var(--suite-page);--canvas:var(--suite-page);--paper:var(--suite-surface);--surface:var(--suite-surface);
+  --ink:var(--suite-ink);--text:var(--suite-ink);--muted:var(--suite-page-muted);--quiet:var(--suite-page-muted);--text-muted:var(--suite-page-muted);
+  --line:var(--suite-panel-border);--border:var(--suite-panel-border);--shadow:var(--suite-panel-shadow);--nav-text:var(--suite-sidebar-ink);
+  --green:var(--suite-accent);--green-dark:var(--suite-accent-hover);--green-soft:var(--suite-success-bg);--pale:var(--suite-success-bg);
+  --brand:var(--suite-accent);--brand-strong:var(--suite-accent-hover);--brand-soft:var(--suite-success-bg);--danger:var(--suite-error-ink);--red:var(--suite-error-ink);
+  --accent:var(--suite-accent);--accent-strong:var(--suite-accent-hover);--accent-soft:var(--suite-success-bg);--accent-border:var(--suite-success-border);--accent-foreground:var(--suite-on-accent);
+  --bg-card:var(--suite-surface);--bg-header:var(--suite-surface);--surface-alt:var(--suite-toolbar);--input-bg:var(--suite-surface);--font-family:var(--suite-font-family);
+  --button-bg:var(--suite-accent);--button-text:var(--suite-on-accent);--bs-body-bg:var(--suite-page);--bs-body-color:var(--suite-ink);--bs-border-color:var(--suite-panel-border);--bs-secondary-color:var(--suite-page-muted);
+  --sidebar:var(--suite-sidebar);--sidebar-surface:var(--suite-sidebar);--sidebar-canvas:var(--suite-sidebar-hover);--sidebar-ink:var(--suite-sidebar-ink);--sidebar-quiet:var(--suite-sidebar-muted);--sidebar-line:var(--suite-sidebar-border);--sidebar-brand:var(--suite-accent);--sidebar-soft:var(--suite-sidebar-active);
+  background-color:var(--suite-page);color:var(--suite-ink);font-family:var(--suite-font-family);
+}
+:root:is([data-theme="dark"],.dark) body {background:var(--suite-page);color:var(--suite-ink);font-family:var(--suite-font-family)}
+:root[data-theme="dark"][data-color]{--brand:var(--suite-accent);--brand-soft:var(--suite-success-bg);--button-bg:var(--suite-accent);--button-text:var(--suite-on-accent)}
+:root:is([data-theme="dark"],.dark) :is(h1,h2,h3,h4,.brand,.sidebar,.sidebar-brand,button,input,select,textarea) {font-family:inherit}
+:root:is([data-theme="dark"],.dark) :is(.main-area,.preview-pane) {background:var(--suite-page);color:var(--suite-ink)}
+:root:is([data-theme="dark"],.dark) :is(.panel,.metric,.app-card,.folder-card,.documents,.trip-card,.container-card,.birthday-card,.person-card,.product-card,.card,.modal,dialog,.launch-widget,.birthday-widget,.settings-panel,.topbar,.list-panel,.table-scroll,.doc-row) {background-color:var(--suite-surface);border-color:var(--suite-panel-border);color:var(--suite-ink)}
+:root:is([data-theme="dark"],.dark) :is(.panel,.card,.modal,dialog,.app-card,.metric,.folder-card,.launch-widget,.birthday-widget) {box-shadow:var(--suite-panel-shadow)}
+:root:is([data-theme="dark"],.dark) :is(.secondary,.button.secondary,.button-secondary,.btn-secondary,.theme-button,.icon-button,.filter-select,.form-control,.form-select,.search,.search-box,input:not([type=checkbox]):not([type=radio]),select,textarea) {background-color:var(--suite-surface);border-color:var(--suite-input-border);color:var(--suite-ink)}
+:root:is([data-theme="dark"],.dark) :is(.search,.search-box) input {background:transparent;border:0}
+:root:is([data-theme="dark"],.dark) :is(.secondary,.button.secondary,.button-secondary,.btn-secondary,.icon-button,.doc-row):hover {background-color:var(--suite-toolbar);color:var(--suite-ink)}
+:root:is([data-theme="dark"],.dark) :is(.primary,.button.primary,.button-primary,.btn-primary,.start-apps-button,.app-start-button) {background:var(--suite-accent);border-color:var(--suite-accent);color:var(--suite-on-accent)}
+:root:is([data-theme="dark"],.dark) :is(.primary,.button.primary,.button-primary,.btn-primary,.start-apps-button,.app-start-button):hover {background:var(--suite-accent-hover);border-color:var(--suite-accent-hover);color:var(--suite-on-accent)}
+:root:is([data-theme="dark"],.dark) :is(.subtle-link,.text-button,.team-footer,.person-action,.eyebrow,.back-link) {color:var(--suite-accent)}
+:root:is([data-theme="dark"],.dark) :is(.metric-top,.metric>small,.heading-sub,.card-sub,.list-heading>span,.doc-info small,.row-date,.page-footer,.today-label,.empty-state p,.empty p,.mini-empty,.form-note,.person-contact,.sale-primary small,.sale-amount small,.date-cell,.settings-intro,#detail-status) {color:var(--suite-page-muted)}
+:root:is([data-theme="dark"],.dark) :is(.sale-primary strong,.sale-amount strong,.client-cell,.product-inline,.product-inline strong,.metric>strong,.person-card h2) {color:var(--suite-ink)}
+:root:is([data-theme="dark"],.dark) :is(.field>span,form label) {color:var(--suite-label)}
+:root:is([data-theme="dark"],.dark) :is(.metric-icon,.tile-icon,.empty-icon,.empty-symbol,.file-icon,.app-icon,.green-icon) {background:var(--suite-success-bg);color:var(--suite-accent);border-color:var(--suite-panel-border)}
+:root:is([data-theme="dark"],.dark) :is(input,textarea)::placeholder {color:var(--suite-placeholder);opacity:1}
+:root:is([data-theme="dark"],.dark) :is(td,th,.toolbar,.modal-actions,.person-stats,.person-action,.team-row,.card-bottom,.bag-head,.item-row) {border-color:var(--suite-panel-border)}
+:root:is([data-theme="dark"],.dark) td {color:var(--suite-label)}
+:root:is([data-theme="dark"],.dark) th {color:var(--suite-page-muted)}
+:root:is([data-theme="dark"],.dark) :is(.badge,.status-confirmed,.status-online,.tag-category) {background:var(--suite-success-bg);color:var(--suite-success-ink)}
+:root:is([data-theme="dark"],.dark) :is(.badge.queued,.badge.processing,.status-pending) {background:var(--suite-warning-bg);color:var(--suite-warning-ink)}
+:root:is([data-theme="dark"],.dark) :is(.badge.failed,.danger,.button-danger,.status-offline,.status-cancelled,.form-error,#notice.error) {background:var(--suite-error-bg);color:var(--suite-error-ink);border-color:var(--suite-error-border)}
+:root:is([data-theme="dark"],.dark) :is(.tag,.status-unknown) {background:var(--suite-toolbar);color:var(--suite-label)}
+:root:is([data-theme="dark"],.dark) #notice:not(.error) {background:var(--suite-success-bg);color:var(--suite-success-ink);border-color:var(--suite-success-border)}
+:root:is([data-theme="dark"],.dark) .folder-context-menu {background:var(--suite-surface);border-color:var(--suite-panel-border);color:var(--suite-ink)}
+:root:is([data-theme="dark"],.dark) .folder-context-menu :is(.context-menu-heading,kbd) {color:var(--suite-page-muted)}
+:root:is([data-theme="dark"],.dark) .folder-context-menu [role=menuitem]:is(:hover,:focus) {background:var(--suite-toolbar);color:var(--suite-accent)}
+:root:is([data-theme="dark"],.dark) .folder-context-menu .context-menu-delete {color:var(--suite-error-ink)}
+:root:is([data-theme="dark"],.dark) :is(.folder-tree-row.selected,.unfiled-link.selected) {background:var(--suite-sidebar-selection);color:var(--suite-accent)}
+:root:is([data-theme="dark"],.dark) :is(button,input,select,textarea,a,summary,[tabindex]):focus-visible {outline:2px solid var(--suite-accent);outline-offset:2px}
+:root:is([data-theme="dark"],.dark) dialog::backdrop {background:#0009}
+/* Papers uses the same SVG controls in both themes. */
+:root:is([data-theme="dark"],.dark) .light-icon {display:inline-block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+:root:is([data-theme="dark"],.dark) .legacy-icon {display:none}

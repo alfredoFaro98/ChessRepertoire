@@ -831,3 +831,9 @@ anche uscendo dalla pagina; cancellare i dati del browser elimina questi punti
 di ripresa. Se il PGN cambia, il vecchio punto viene ignorato. Riprendere o
 ricaricare una linea completata non genera un altro evento di completamento;
 i tentativi in attesa di sincronizzazione restano nella coda di salvataggio.
+
+## Versione e schema del database
+
+La versione corrente è `1.1.0`, definita in `VERSION` e pubblicata con tag Git `v1.1.0`. Il numero mostrato nell'interfaccia proviene dalla stessa versione compilata (o da `VERSION` per ChessTrainer). Per una nuova release aggiornare `VERSION`, ricompilare e creare il tag corrispondente sul commit pubblicato.
+
+Lo schema e la procedura di creazione del database sono documentati in [database/README.md](database/README.md).
