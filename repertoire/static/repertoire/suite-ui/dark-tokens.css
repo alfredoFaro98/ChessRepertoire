@@ -37,6 +37,9 @@
   --suite-error-bg:#452B28;
   --suite-error-border:#9C6960;
   --suite-error-ink:#F0A595;
+  --suite-danger-fill:#DB7766;
+  --suite-danger-hover:#EC8D7D;
+  --suite-on-danger:#241512;
   --suite-focus-width:2px;
   --suite-focus-offset:2px;
 }

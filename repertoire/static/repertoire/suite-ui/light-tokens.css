@@ -34,6 +34,9 @@
   --suite-error-bg: #FFF0EB;
   --suite-error-border: #B77C70;
   --suite-error-ink: #8C3D30;
+  --suite-danger-fill: #B33428;
+  --suite-danger-hover: #92271E;
+  --suite-on-danger: #FFFFFF;
   --suite-warning-bg: #FFF3DA;
   --suite-warning-ink: #755514;
   --suite-focus-width: 2px;

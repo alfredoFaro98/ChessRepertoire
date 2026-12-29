@@ -583,13 +583,13 @@
               <h3 class="row-title">{{ item.obj.nome }}</h3>
               <span class="row-badge">{{ item.num_linee }} linee</span>
               <div class="opening-study-actions">
-              <button type="button" class="row-star-btn{% if item.obj.preferito %} active{% endif %}" aria-pressed="{{ item.obj.preferito|lower }}" aria-label="Preferito: {{ item.obj.nome }}" title="{% if item.obj.preferito %}Rimuovi dai preferiti{% else %}Aggiungi ai preferiti{% endif %}">
+              <button type="button" class="row-star-btn{% if item.obj.preferito %} active{% endif %} suite-row-action" aria-pressed="{{ item.obj.preferito|lower }}" aria-label="Preferito: {{ item.obj.nome }}" title="{% if item.obj.preferito %}Rimuovi dai preferiti{% else %}Aggiungi ai preferiti{% endif %}" data-suite-action="star">
                 <svg class="ui-icon" aria-hidden="true"><use href="#icon-star"></use></svg>
               </button>
-              <a href="{% url 'download_opening_lines' item.obj.id %}" class="row-dl-btn" title="Scarica PGN" download>
+              <a href="{% url 'download_opening_lines' item.obj.id %}" class="row-dl-btn suite-row-action" title="Scarica PGN" download data-suite-action="download" aria-label="Scarica PGN">
                 <svg class="ui-icon" aria-hidden="true"><use href="#icon-download"></use></svg>
               </a>
-              <a href="{% url 'opening_reset_progress' item.obj.id %}" class="row-dl-btn opening-reset-btn" title="Resetta progressi" aria-label="Resetta progressi di {{ item.obj.nome }}">
+              <a href="{% url 'opening_reset_progress' item.obj.id %}" class="row-dl-btn opening-reset-btn suite-row-action" title="Resetta progressi" aria-label="Resetta progressi di {{ item.obj.nome }}" data-suite-action="reset">
                 <svg class="ui-icon" aria-hidden="true"><use href="#icon-rotate"></use></svg>
               </a>
               </div>
