@@ -3,7 +3,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="icon" type="image/svg+xml" href="{% static 'repertoire/img/favicon.svg' %}?v=20261208-chesstrainer">
-<meta name="theme-color" content="#20382b">
 <script src="{% static 'repertoire/js/appearance.js' %}?v=20261214-endgame-heroes"></script>
 <link rel="stylesheet" href="{% static 'repertoire/css/appearance.css' %}?v=20261208-settings">
 <link rel="stylesheet" href="{% static 'repertoire/css/settings.css' %}?v=20261208-settings">
@@ -21,3 +20,13 @@
 <link rel="stylesheet" href="{% static 'repertoire/suite-ui/light-components.css' %}?v=3">
 
 <script src="{% static 'repertoire/suite-ui/shell.js' %}?v=2" defer></script>
+    <link rel="manifest" crossorigin="use-credentials" href="{% url 'pwa-manifest' %}" />
+    <meta name="theme-color" content="#1F352C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="ChessTrainer" data-suite-app-aliases="" />
+    <script src="{% static 'repertoire/suite-ui/identity.js' %}?v=1" defer></script>
+    <meta name="apple-mobile-web-app-title" content="ChessTrainer" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'repertoire/pwa/apple-touch-icon.png' %}" />
+    <script src="{% static 'repertoire/suite-ui/pwa.js' %}?v=1" defer></script>

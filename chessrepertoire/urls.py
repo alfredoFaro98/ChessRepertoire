@@ -16,7 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from repertoire import pwa
 urlpatterns = [
+    path('manifest.webmanifest', pwa.manifest, name='pwa-manifest'),
+    path('service-worker.js', pwa.service_worker, name='pwa-service-worker'),
     path('admin/', admin.site.urls),
     path('', include('repertoire.urls')),
 ]
