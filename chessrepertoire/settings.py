@@ -41,7 +41,10 @@ INSTALLED_APPS = [
     'repertoire',  # ✅ la nostra app
 ]
 
+CSRF_FAILURE_VIEW = 'repertoire.suite_errors.csrf_failure'
+
 MIDDLEWARE = [
+    'repertoire.suite_errors.SuiteErrorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',

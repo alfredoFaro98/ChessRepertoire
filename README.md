@@ -1,6 +1,6 @@
 # ChessTrainer su Windows
 
-Applicazione Django locale disponibile su http://127.0.0.1:5076.
+Applicazione Django locale disponibile su http://localhost:5076. Il server ascolta su `127.0.0.1:5076`; aprendo quell’indirizzo nel browser, `localhost.js` porta a `localhost` insieme alle preferenze salvate.
 
 ## Anti Caro-Kann per il Bianco
 
@@ -45,7 +45,8 @@ la spiegazione resta leggibile insieme all'eventuale indizio sulla nuova posizio
 La voce **Impostazioni** in fondo alla sidebar apre un modale condiviso da
 tutte le pagine. Le sezioni Scacchiere, Pezzi, Sfondo e Preimpostati offrono sei
 scacchiere (incluse texture legno e ghiaccio), quattro set di pezzi, tema chiaro o
-scuro, quattro sfondi e quattro abbinamenti pronti. Le selezioni aggiornano
+scuro, quattro colori del tema chiaro (Bosco, Ardesia, Sabbia, Prugna), quattro
+sfondi e quattro abbinamenti pronti. Le selezioni aggiornano
 soltanto l'anteprima fino a **Salva**; chiudere annulla le modifiche. Ripristina
 predefiniti prepara i valori iniziali nell'anteprima, da confermare con Salva.
 
@@ -77,14 +78,19 @@ parte dal colore del giocatore (Bianco se non specificato) e permette di
 scegliere il colore della mappa. Segue la posizione selezionata e mantiene
 separati contatori, simboli di qualità delle mosse e frecce del motore.
 
-La pagina iniziale `/` e il **Menu principale**, con sette accessi a studio,
-allenamento, analisi e importazione. Le aperture hanno la pagina dedicata
-`/openings/`; il logo e la voce Menu principale riportano sempre alla scelta
-delle funzionalita.
-Ogni card del menu ha un'illustrazione SVG dedicata alla funzione, con accenti
-cromatici, dettagli scacchistici e un leggero effetto al passaggio del mouse.
-Le grafiche sono decorative; nomi e descrizioni restano accessibili e gli
-effetti vengono disattivati se il sistema richiede movimento ridotto.
+La pagina iniziale `/` è il **Menu principale**. In alto propone un solo passo:
+riprendere l'ultima apertura o l'ultimo finale allenato che ha ancora ripassi,
+partendo dalla linea scaduta da più tempo; senza ripassi suggerisce i puzzle da
+rivedere e, a database vuoto, l'importazione. Accanto ci sono i puzzle diversi
+risolti oggi rispetto all'obiettivo, i giorni di fila e la settimana: conta un
+giorno con almeno un puzzle, una linea, un finale o un esempio di matto.
+Sotto, le card di **Allenamento** e **Partite e strumenti** mostrano dati reali
+calcolati in `repertoire/home.py`, senza scorrere l'intero catalogo dei puzzle.
+**Personalizza** permette di trascinare le card nella loro sezione (o Alt +
+frecce) e di cambiare l'obiettivo, da 5 a 200, predefinito 20. Ordine e obiettivo
+restano in questo browser. **Consigli** apre la finestra "Prima di muovere".
+Le illustrazioni SVG sono decorative e gli effetti vengono disattivati se il
+sistema richiede movimento ridotto.
 
 Navigazione con sidebar condivisa, riducibile su desktop e a scomparsa sui piccoli
 schermi. La favicon e il marchio usano un re scacchistico SVG nella palette verde.
@@ -537,6 +543,19 @@ Prima dell'aggiornamento è stato creato e verificato il backup SQL Server
 `D:\Sqlserver\MSSQL17.MSSQLSERVER\MSSQL\Backup\ChessRepertoire-before-profiles-puzzles-20261207.bak`.
 
 
+### Percorso dei puzzle
+
+`/tattica/percorso/` dispone i puzzle su un tabellone: 30 livelli, cinque per ogni
+pezzo dal Pedone al Re, da 12 caselle ciascuno. Un puzzle risolto senza aiuti fa
+avanzare di una casella; errore, aiuto o soluzione lasciano fermi e propongono un
+altro puzzle. Le caselle 3 e 8 (cavallo), risolte al primo colpo, saltano anche la
+successiva. Tre stelle senza errori, due fino a due errori, altrimenti una.
+Il livello 1 usa puzzle intorno a 500, ogni livello sale di 75. Sono aperti i
+livelli fino al rating dell'ultimo tentativo valutato e quello dopo ogni livello
+completato. I tentativi contano normalmente per rating, storico e ripasso.
+Le regole sono in `repertoire/puzzle_path.py`: la posizione si ricava rileggendo i
+tentativi delle sessioni con modalità `percorso`, senza tabelle aggiuntive.
+
 ### Catalogo completo e segnalazioni dei puzzle
 
 L'importazione completa del 7 dicembre 2026 ha esaminato tutte le **952.898**
@@ -834,7 +853,7 @@ i tentativi in attesa di sincronizzazione restano nella coda di salvataggio.
 
 ## Versione e schema del database
 
-La versione corrente è `1.1.0`, definita in `VERSION` e pubblicata con tag Git `v1.1.0`. Il numero mostrato nell'interfaccia proviene dalla stessa versione compilata (o da `VERSION` per ChessTrainer). Per una nuova release aggiornare `VERSION`, ricompilare e creare il tag corrispondente sul commit pubblicato.
+La versione corrente è `1.2.0`, definita in `VERSION` e pubblicata con tag Git `v1.2.0`. Il numero mostrato nell'interfaccia proviene dalla stessa versione compilata (o da `VERSION` per ChessTrainer). Per una nuova release aggiornare `VERSION`, ricompilare e creare il tag corrispondente sul commit pubblicato.
 
 Lo schema e la procedura di creazione del database sono documentati in [database/README.md](database/README.md).
 

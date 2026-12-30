@@ -77,4 +77,14 @@
 .suite-appearance-options{display:flex;gap:12px}
 .suite-appearance-options button{flex:1;min-height:44px;padding:10px;border:1px solid var(--suite-control-border);border-radius:5px;background:var(--suite-surface);color:var(--suite-ink);font:inherit;cursor:pointer}
 .suite-appearance-options button[aria-pressed=true]{background:var(--suite-accent);color:var(--suite-on-accent);border-color:var(--suite-accent)}
+.suite-appearance fieldset+fieldset{margin-top:22px}
+.suite-palette-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.suite-palette-options button{display:flex;align-items:center;gap:10px;text-align:left}
+/* Fixed samples: they show each palette whatever the current one is. */
+[data-suite-palette] i{flex:0 0 22px;width:22px;height:22px;border:1px solid #0003;border-radius:50%;background:linear-gradient(90deg,var(--suite-sample-a) 50%,var(--suite-sample-b) 50%)}
+[data-suite-palette][aria-pressed=true] i{border-color:#fff9}
+[data-suite-palette=bosco]{--suite-sample-a:#1F352C;--suite-sample-b:#3F6F5B}
+[data-suite-palette=ardesia]{--suite-sample-a:#26313D;--suite-sample-b:#2F5D8A}
+[data-suite-palette=sabbia]{--suite-sample-a:#E0D8CA;--suite-sample-b:#6B4C30}
+[data-suite-palette=prugna]{--suite-sample-a:#DCD5E0;--suite-sample-b:#5C3F66}
 .suite-appearance :is(button):focus-visible{outline:2px solid var(--suite-accent);outline-offset:2px}

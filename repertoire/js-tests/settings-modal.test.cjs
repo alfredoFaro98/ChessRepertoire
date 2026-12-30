@@ -24,7 +24,7 @@ function harness({absent=false,saveError=false,initial={}}={}) {
     getClientRects(){return this.visible?[{}]:[];}
     getBoundingClientRect(){return {left:100,right:900,top:100,bottom:700};}
   }
-  const ids=new Map(['settingsDialog','suiteSettingsOpen','suiteNavToggle','suiteSidebar','settingsPreview','settingsPreviewBoard','settingsStatus','settingsPreviewCaption','settingsBoards','settingsPieces','settingsThemes','settingsBackgrounds','settingsPresets','settingsClose','settingsReset','settingsSave'].map(id=>[id,new Element()]));
+  const ids=new Map(['settingsDialog','suiteSettingsOpen','suiteNavToggle','suiteSidebar','settingsPreview','settingsPreviewBoard','settingsStatus','settingsPreviewCaption','settingsBoards','settingsPieces','settingsThemes','settingsBackgrounds','settingsPalettes','settingsPresets','settingsClose','settingsReset','settingsSave'].map(id=>[id,new Element()]));
   const dialog=ids.get('settingsDialog'),trigger=ids.get('suiteSettingsOpen'),tabs=[],panels=[];
   dialog.append(...Array.from(ids.values()).filter(node=>node!==dialog && node!==trigger));
   ids.get('settingsPreview').append(ids.get('settingsPreviewBoard'));
@@ -32,11 +32,12 @@ function harness({absent=false,saveError=false,initial={}}={}) {
     const tab=new Element('button'),panel=new Element();tab.dataset.settingsTab=name;panel.dataset.settingsPanel=name;
     tabs.push(tab);panels.push(panel);dialog.append(tab,panel);
   }
-  const defaults={version:1,theme:'dark',board:'green',pieces:'classic',background:'default'};
+  const defaults={version:1,theme:'dark',board:'green',pieces:'classic',background:'default',palette:'bosco'};
   let saved={...defaults,...initial};const saves=[],previews=[];
   const appearance={defaults,get:()=>copy(saved),normalize:value=>Object.fromEntries(Object.keys(defaults).map(key=>[key,value[key] || defaults[key]])),
     catalog:{boards:[{id:'green',name:'Verde',light:'#eeeed2',dark:'#769656'},{id:'wood',name:'Legno',light:'#e8c99e',dark:'#986b41',lightImage:'/wood-light.svg',darkImage:'/wood-dark.svg'}],
       pieces:[{id:'classic',name:'Classici'},{id:'merida',name:'Merida'}],backgrounds:[{id:'default',name:'Classico',color:'#171e1a',lightColor:'#f5f6f3'},{id:'slate',name:'Ardesia',color:'#222933',lightColor:'#e7edf3'}],
+      palettes:[{id:'bosco',name:'Bosco',colors:['#1F352C','#3F6F5B']},{id:'prugna',name:'Prugna',colors:['#DCD5E0','#5C3F66']}],
       presets:[{id:'wooden',name:'Tradizionale',description:'Legno e Merida',board:'wood',pieces:'merida',background:'slate',theme:'light'}]},
     pieceUrl:(piece,set)=>`/pieces/${set}/${piece}.svg`,applyToPreview:(node,value)=>previews.push(copy(value)),
     save:value=>{saves.push(copy(value));if(saveError)return false;saved=copy(value);return true;},
@@ -119,4 +120,12 @@ test('a mobile drawer closed before the settings listener restores focus outside
   h.ids.get('suiteSidebar').inert=false;
   h.document.activeElement=h.ids.get('settingsStatus');h.trigger.fire('click');h.dialog.close();
   assert.equal(h.document.activeElement,h.trigger);
+});
+
+test('a light palette is a draft too, shows the light theme and clears the page background',()=>{
+  const h=harness({initial:{background:'slate'}});h.trigger.fire('click');
+  const plum=h.ids.get('settingsPalettes').children[1];plum.fire('click');
+  assert.equal(h.previews.at(-1).palette,'prugna');assert.equal(h.previews.at(-1).theme,'light');assert.equal(h.previews.at(-1).background,'default');
+  assert.equal(plum.attrs['aria-pressed'],'true');assert.equal(h.saved().palette,'bosco');
+  h.button('settingsThemes','Scuro').fire('click');assert.equal(plum.attrs['aria-pressed'],'false');
 });

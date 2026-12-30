@@ -1,0 +1,42 @@
+{% load static %}<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+<title>{{ status }} · {{ title }} · ChessTrainer</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'repertoire/img/favicon.svg' %}" />
+<link rel="stylesheet" href="{% static 'repertoire/suite-ui/light-tokens.css' %}" /><link rel="stylesheet" href="{% static 'repertoire/suite-ui/palettes.css' %}" /><link rel="stylesheet" href="{% static 'repertoire/suite-ui/dark-tokens.css' %}" />
+<script>
+(() => { const root = document.documentElement; let theme = 'dark';
+  try { theme = JSON.parse(localStorage.getItem('chessTrainerAppearance') || '{}').theme || theme; const palette = localStorage.getItem('suite-palette'); if (palette) root.dataset.palette = palette; } catch {}
+  root.dataset.theme = theme; })();
+</script>
+<style>
+@font-face{font-family:Manrope;font-weight:400 800;font-display:swap;src:url('/static/repertoire/suite-ui/fonts/manrope-latin.woff2') format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--suite-page,#EDEFEC);color:var(--suite-ink,#1C2421);font:400 16px/1.55 Manrope,system-ui,sans-serif}
+main{width:100%;max-width:560px;padding:40px;background:var(--suite-surface,#fff);border:1px solid var(--suite-panel-border,#C6CDC9);border-radius:16px;box-shadow:var(--suite-panel-shadow,0 1px 3px #1c24211a)}
+.app{margin:0;font-weight:700;font-size:14px;color:var(--suite-surface-muted,#56615B)}
+.code{margin:20px 0 0;font-weight:800;font-size:72px;line-height:1;letter-spacing:-.03em;color:var(--suite-accent,#2C5545)}
+h1{margin:12px 0 0;font-size:26px;line-height:1.25;text-wrap:balance}
+.text{margin:12px 0 0;color:var(--suite-surface-muted,#56615B)}
+.address{margin:16px 0 0;font-size:14px;color:var(--suite-surface-muted,#56615B);overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--suite-accent,#2C5545);border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
+.primary{background:var(--suite-accent,#2C5545);color:var(--suite-on-accent,#fff)}.primary:hover{background:var(--suite-accent-hover,#1B3A2E)}
+.actions .secondary{border-color:var(--suite-control-border,#BCC4C0);color:var(--suite-ink,#1C2421)}.secondary:hover{background:var(--suite-toolbar,#F4F6F4)}
+:is(a,summary):focus-visible{outline:2px solid var(--suite-accent,#2C5545);outline-offset:2px}
+details{margin-top:28px;padding-top:16px;border-top:1px solid var(--suite-panel-border,#C6CDC9);font-size:14px;color:var(--suite-surface-muted,#56615B)}
+summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;overflow-wrap:anywhere}pre{margin:10px 0 0;padding:12px;border-radius:8px;background:var(--suite-toolbar,#F4F6F4);color:var(--suite-ink,#1C2421);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:480px){main{padding:28px 22px}.code{font-size:56px} }
+</style>
+</head>
+<body><main>
+<p class="app">ChessTrainer</p>
+<p class="code">{{ status }}</p>
+<h1>{{ title }}</h1>
+<p class="text">{{ text }}</p>
+{% if status == 404 %}<p class="address">Indirizzo richiesto: {{ path }}</p>{% endif %}
+<div class="actions"><a class="primary" href="/">Torna all'inizio</a>{% if retry %}<a class="secondary" href="{{ retry }}">Riprova</a>{% endif %}</div>
+{% if server_error %}<details><summary>Dettagli</summary><p>{{ now|date:"d/m/Y H:i:s" }}</p>{% if error %}<pre>{{ error }}</pre>{% endif %}</details>{% endif %}
+</main></body>
+</html>

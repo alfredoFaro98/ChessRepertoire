@@ -12,6 +12,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .models import PuzzleAttempt, TacticSession
+from . import puzzle_path
 from .puzzle_catalog import session_config
 
 
@@ -33,8 +34,13 @@ def begin(request):
         payload = json.loads(request.body)
         key = payload.get('key', '')
         if not isinstance(key, str) or not re.fullmatch('[a-f0-9]{32}', key): raise ValueError()
-        config = session_config(payload.get('config') or {})
-        if payload.get('bounded') is not True: config.update(count=None, minutes=0)
+        if payload.get('percorso') is not None:
+            level = puzzle_path.parse_level(payload['percorso'])
+            if level is None or not puzzle_path.is_open(level): raise ValueError()
+            config = {'mode': puzzle_path.MODE, 'livello': level}
+        else:
+            config = session_config(payload.get('config') or {})
+            if payload.get('bounded') is not True: config.update(count=None, minutes=0)
     except (ValueError, TypeError, AttributeError) as exc:
         return JsonResponse({'ok': False, 'error': 'Sessione non valida.'}, status=400)
     session, _ = TacticSession.objects.get_or_create(pk=key, defaults={'mode': config['mode'], 'config': config})

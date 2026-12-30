@@ -17,7 +17,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 
 from .models import Puzzle, PuzzleAttempt, PuzzleReport, TacticsPreference
 from .puzzle_catalog import SessionForm, import_chesscom
-from . import tactics
+from . import puzzle_path, tactics
 
 
 def setup_form(request):
@@ -41,6 +41,12 @@ def start_session(request):
     params['custom'] = '1'
     params['run'] = uuid4().hex
     return redirect(reverse('tattica_allena') + '?' + urlencode(params))
+
+
+def path_board(request):
+    context = puzzle_path.page_context(puzzle_path.parse_level(request.GET.get('livello')))
+    context.update(run=uuid4().hex, has_puzzles=Puzzle.objects.exists())
+    return render(request, 'repertoire/puzzle_path.html', context)
 
 
 def history(request):

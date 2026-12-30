@@ -28,7 +28,7 @@ from .models import (
     PuzzleAttempt,
     TrainingEventReceipt,
 )
-from . import tactics
+from . import puzzle_path, tactics
 from .opening_study import is_study_root, opening_study_plan, linked_italian_roots
 from .opening_annotations import extract_opening_records, opening_annotations
 from .training_alternatives import training_alternatives
@@ -82,19 +82,17 @@ def _has_valid_line_number(line):
 
 
 def main_menu(request):
-    items = [
-        ('Aperture','opening_list','book','Studio','Costruisci il repertorio e allena le tue varianti.'),
-        ('Le mie partite','games_list','chart','Analisi','Rivedi le partite e confronta le mosse con Stockfish.'),
-        ('Finali','finali_list','brand','Studio','Tecniche, posizioni teoriche ed esercizi pratici di finale.'),
-        ('Matti','mates_list','brand','Allenamento','Riconosci gli schemi e trova il colpo conclusivo.'),
-        ('Puzzle','tattica','target','Allenamento','Allena combinazioni, motivi tattici e riconoscimento.'),
-        ('Analisi','games_import','upload','Aggiungi materiale','Aggiungi partite da revisionare o una posizione da analizzare.'),
-        ('Importa repertorio','import_pgn','book','Aggiungi materiale','Porta nuove linee PGN nella raccolta delle aperture.'),
-    ]
-    return render(request,'repertoire/main_menu.html',{'menu_items':[
-        {'title':title,'url':reverse(route),'icon':icon,'key':route,'category':category,'description':description}
-        for title,route,icon,category,description in items
-    ]})
+    from .home import menu_context
+    return render(request, 'repertoire/main_menu.html', menu_context(request))
+
+
+@require_POST
+def daily_goal(request):
+    """The goal is a preference of this browser, like the order of the cards."""
+    from .home import GOAL_COOKIE, clean_goal
+    response = redirect('home')
+    response.set_cookie(GOAL_COOKIE, clean_goal(request.POST.get('goal')), max_age=365 * 86400, samesite='Lax', httponly=True)
+    return response
 
 
 @ensure_csrf_cookie
@@ -858,6 +856,7 @@ def tattica(request, session_form=None):
             "session_form": session_form,
             "activity_chart": activity_chart(),
             "training_run": uuid4().hex,
+            "path": puzzle_path.summary(),
             "puzzle_total": Puzzle.objects.count(),
             "puzzle_nuovi": Puzzle.objects.filter(attempt_count=0).count(),
             "due_count": tactics.due_puzzles().count(),
@@ -890,10 +889,18 @@ def tattica_allena(request):
     if theme not in tactics.THEMES or theme not in allowed:
         theme = ""
     puzzle_id = request.GET.get("puzzle") or ""
+    path = None
+    if 'percorso' in request.GET:
+        level = puzzle_path.parse_level(request.GET['percorso'])
+        if level is None or not puzzle_path.is_open(level):
+            return redirect('puzzle_path')
+        path = puzzle_path.board(level, puzzle_path.progress()[0].get(level), restart=True)
+        config, collection, mode, theme, puzzle_id = None, '', 'misto', '', ''
     return render(
         request,
         "repertoire/tattica_allena.html",
         {
+            'path': path,
             'collection': collection,
             'collection_title': 'Allenamento finali' if collection == 'finali' else 'Allenamento matti',
             'collection_url': reverse('finali_list' if collection == 'finali' else 'mates_list') if collection else '',
@@ -932,6 +939,14 @@ def tattica_api_next(request):
         if collection:
             return JsonResponse({'ok':True,'puzzle':None,'message':'Il puzzle non appartiene alla raccolta di '+collection+'.'})
 
+    level = puzzle_path.session_level(training_session)
+    if level:
+        exclude = [int(x) for x in (request.GET.get("exclude") or "").split(",") if x.isdigit()][-200:]
+        puzzle = puzzle_path.select(level, exclude)
+        if puzzle is None:
+            return JsonResponse({"ok": True, "puzzle": None, "message": "Non ci sono altri puzzle per questo livello: aggiungi un catalogo dalla pagina Puzzle."})
+        return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, puzzle_path.MODE, training_session=training_session)})
+
     mode = request.GET.get("mode", "misto")
     if mode not in TATTICA_MODES:
         mode = "misto"
@@ -965,6 +980,7 @@ def _attempt_response(attempt, replayed=False):
         "assisted": attempt.hint_used or attempt.solution_shown,
         "replayed": replayed,
         "session": summary(attempt.session) if attempt.session_id else None,
+        "path": puzzle_path.session_board(attempt.session),
         "themes": [tactics.theme_payload(k) for k in tactics.known_theme_keys(attempt.puzzle)],
     })
 
