@@ -1,0 +1,8 @@
+{% extends 'repertoire/access/base.html' %}
+{% load static %}
+{% block title %}Nuovo indirizzo{% endblock %}
+{% block first %}<script src="{% static 'repertoire/js/localhost.js' %}?v=20261230-localhost"></script>{% endblock %}
+{% block content %}
+<h1>ChessTrainer si apre da localhost</h1>
+<div class="access-links"><a href="{{ address }}">Vai a ChessTrainer</a></div>
+{% endblock %}

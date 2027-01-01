@@ -1,6 +1,7 @@
 (function () {
   'use strict';
-  const storageKey = 'chessTrainingPendingEvents';
+  // Sullo stesso browser possono entrare persone diverse: i salvataggi in attesa restano di chi li ha fatti.
+  const storageKey = 'chessTrainingPendingEvents' + (window.chessStorageSuffix || '');
   window.TrainingSave = class {
     constructor(options) {
       this.options = options;

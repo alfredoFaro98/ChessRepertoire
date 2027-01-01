@@ -115,5 +115,5 @@ body.suite-layout .suite-sidebar .suite-brand {
 body.suite-layout .suite-brand strong {
   font-size: var(--type-logo-size);
   font-weight: 800;
-  color: var(--text);
+  color: var(--suite-sidebar-strong, var(--text));
 }

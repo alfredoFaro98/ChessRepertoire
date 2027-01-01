@@ -1,0 +1,17 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Corsi - ChessTrainer{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/courses.css' %}?v=20270101-cards">
+<div class="course-page">
+  <h1>Corsi</h1>
+  <p class="course-lead">Allenamenti da seguire dall’inizio alla fine.</p>
+  <div class="course-list">
+    {% for c in courses %}<a class="course-card" href="{% url 'course_detail' c.key %}">
+      <img src="{% static 'vendor/chessboardjs/img/wN.svg' %}" width="72" height="72" alt="">
+      <span class="course-card-body"><strong>{{ c.title }}</strong><span>{{ c.text }}</span>
+      {% if c.cycle %}<span class="course-bar" aria-hidden="true"><i style="width:{{ c.cycle.percent }}%"></i></span><span class="course-soft">Ciclo {{ c.cycle.number }} · {{ c.cycle.done }} di {{ c.cycle.total }}</span>{% endif %}</span>
+      <span class="course-btn primary">{% if c.cycle %}Apri{% else %}Inizia{% endif %}</span>
+    </a>{% endfor %}
+  </div>
+</div>
+{% endblock %}

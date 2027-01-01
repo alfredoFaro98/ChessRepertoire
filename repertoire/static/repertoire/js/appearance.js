@@ -2,8 +2,12 @@
   'use strict';
   const key='chessTrainerAppearance', root=document.documentElement;
   const staticRoot='/static/repertoire/';
-  const defaults={version:1,theme:'dark',board:'green',pieces:'classic',background:'default'};
+  const defaults={version:1,theme:'dark',board:'green',pieces:'classic',background:'default',palette:'bosco'};
+  // La tinta del tema chiaro sta nella chiave comune della suite, letta anche da suite-ui/shell.js.
+  const paletteKey='suite-palette';
   const catalog={
+    palettes:[{id:'bosco',name:'Bosco',colors:['#1F352C','#3F6F5B']},{id:'ardesia',name:'Ardesia',colors:['#26313D','#2F5D8A']},
+      {id:'sabbia',name:'Sabbia',colors:['#E0D8CA','#6B4C30']},{id:'prugna',name:'Prugna',colors:['#DCD5E0','#5C3F66']}],
     boards:[
       {id:'green',name:'Verde classico',light:'#eeeed2',dark:'#769656'},
       {id:'wood',name:'Legno',light:'#e8c99e',dark:'#986b41',lightImage:staticRoot+'img/boards/wood-light.svg',darkImage:staticRoot+'img/boards/wood-dark.svg'},
@@ -31,7 +35,7 @@
     const result={...defaults};
     if(!value || typeof value!=='object' || Array.isArray(value)) return result;
     if(value.theme==='dark' || value.theme==='light') result.theme=value.theme;
-    for(const [field,items] of [['board',catalog.boards],['pieces',catalog.pieces],['background',catalog.backgrounds]]) {
+    for(const [field,items] of [['board',catalog.boards],['pieces',catalog.pieces],['background',catalog.backgrounds],['palette',catalog.palettes]]) {
       if(items.some(item=>item.id===value[field])) result[field]=value[field];
     }
     return result;
@@ -39,8 +43,9 @@
   function read() {
     try {
       const saved=window.localStorage.getItem(key);
-      if(saved) return normalize(JSON.parse(saved));
-      return normalize({theme:window.localStorage.getItem('darkMode')==='0'?'light':'dark'});
+      const palette=window.localStorage.getItem(paletteKey) || 'bosco';
+      if(saved) return normalize({...JSON.parse(saved),palette});
+      return normalize({palette,theme:window.localStorage.getItem('darkMode')==='0'?'light':'dark'});
     } catch(_) { return {...defaults}; }
   }
   function pieceUrl(code,setId) {
@@ -69,6 +74,8 @@
     root.classList.toggle('dark',current.theme==='dark');
     root.setAttribute('data-board-theme',current.board);
     root.setAttribute('data-piece-theme',current.pieces);
+    if(current.palette==='bosco') root.removeAttribute('data-palette');
+    else root.setAttribute('data-palette',current.palette);
     root.setAttribute('data-app-background',current.background);
     boardVariables(root,current);
     const background=catalog.backgrounds.find(item=>item.id===current.background);
@@ -135,7 +142,11 @@
   }
   function save(value) {
     const next=normalize(value);
-    try { window.localStorage.setItem(key,JSON.stringify(next)); } catch(_) { return false; }
+    try {
+      window.localStorage.setItem(key,JSON.stringify(next));
+      if(next.palette==='bosco') window.localStorage.removeItem(paletteKey);
+      else window.localStorage.setItem(paletteKey,next.palette);
+    } catch(_) { return false; }
     current=next;
     try { window.localStorage.setItem('darkMode',current.theme==='dark'?'1':'0'); } catch(_) {}
     apply();
@@ -164,6 +175,6 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',observe,{once:true});
   else observe();
-  window.addEventListener('storage',event=>{if(event.key===key || event.key===null) {current=read();apply();}});
+  window.addEventListener('storage',event=>{if(event.key===key || event.key===paletteKey || event.key===null) {current=read();apply();}});
   window.addEventListener('pageshow',()=>{current=read();apply();});
 })();

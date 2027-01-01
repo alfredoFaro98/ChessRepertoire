@@ -1,0 +1,11 @@
+{% extends 'repertoire/access/base.html' %}
+{% block content %}
+<h1>Accedi a ChessTrainer</h1>
+{% if error == 'scaduta' %}<p class="access-notice access-error" role="alert">La pagina era aperta da troppo tempo. Entra di nuovo.</p>
+{% elif error %}<p class="access-notice access-error" role="alert">Nome utente o password non corretti. Dopo cinque tentativi errati l'accesso si blocca per 15 minuti.</p>{% endif %}
+<form method="post" action="/account/accedi">{% csrf_token %}<input type="hidden" name="returnUrl" value="{{ return_url }}">
+  <label>Nome utente<input name="userName" required maxlength="60" autocomplete="username" autocapitalize="none" autofocus></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="access-primary">Accedi</button>
+</form>
+{% endblock %}

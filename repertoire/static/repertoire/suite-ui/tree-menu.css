@@ -1,0 +1,49 @@
+/* Folder tree and context menu, shared by Papers and Mnemos. Markup and behaviour stay in each app; see README.md. */
+:root .folder-navigation {min-height:0;overflow:hidden auto;padding-bottom:12px;scrollbar-width:thin}
+:root .folder-section-head {display:flex;align-items:center;justify-content:space-between;padding:0 10px 8px;color:var(--suite-sidebar-muted);font-size:calc(10px * var(--text-scale,1));font-weight:700;letter-spacing:1.3px}
+:root .folder-section-head a:not(.folder-add) {color:inherit;text-decoration:none}
+:root .folder-section-head a:not(.folder-add):hover {color:var(--suite-sidebar-strong)}
+:root .folder-add {display:grid;place-items:center;width:26px;height:26px;min-height:0;padding:0;border:0;border-radius:5px;background:transparent;color:var(--suite-sidebar-ink);cursor:pointer}
+:root .folder-add:hover {background:var(--suite-sidebar-hover);color:var(--suite-sidebar-strong)}
+:root .folder-add svg {width:16px;height:16px}
+:root .folder-tree {list-style:none;margin:0;padding:0}
+:root .folder-tree .folder-tree {margin-left:13px;padding-left:6px;border-left:1px solid var(--suite-sidebar-border)}
+:root .folder-tree-empty {margin:0;padding:0 10px;color:var(--suite-sidebar-muted);font-size:calc(11px * var(--text-scale,1));line-height:1.7}
+
+:root :is(.folder-tree-row,.unfiled-link) {display:flex;align-items:center;min-width:0;margin:2px 0;border:0;border-radius:5px;background:transparent;color:var(--suite-sidebar-ink)}
+:root :is(.folder-tree-row,.unfiled-link):hover {background:var(--suite-sidebar-hover);color:var(--suite-sidebar-strong)}
+:root :is(.folder-tree-row,.unfiled-link):is(.selected,.context-target) {background:var(--suite-sidebar-selection);color:var(--suite-sidebar-strong)}
+:root :is(.folder-link,.unfiled-link) {gap:8px;min-height:32px;padding:6px;font-family:inherit;font-size:calc(12px * var(--text-scale,1));text-align:left;text-decoration:none;cursor:pointer}
+:root .folder-link {display:flex;align-items:center;flex:1;min-width:0;border:0;background:transparent;color:inherit}
+:root .unfiled-link {width:100%;padding-inline:10px}
+:root :is(.folder-link,.unfiled-link)>svg {width:15px;height:15px}
+:root :is(.folder-link,.unfiled-link)>span {flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root :is(.folder-link,.unfiled-link)>small {margin-left:auto;color:inherit;font-size:calc(10px * var(--text-scale,1));font-variant-numeric:tabular-nums}
+:root .selected>.folder-link,:root .unfiled-link.selected {font-weight:600}
+:root .selected>.folder-link>svg,:root .unfiled-link.selected>svg {color:var(--suite-sidebar-folder-icon)}
+:root .folder-link>.folder-return-icon {display:grid;place-items:center;flex:0 0 14px;overflow:visible}
+:root .folder-return-icon svg {width:13px;height:13px;transform:rotate(-90deg)}
+:root :is(.folder-expand,.folder-expand-spacer) {flex:0 0 20px;width:20px}
+:root .folder-expand {display:grid;place-items:center;height:32px;min-height:0;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+:root .folder-expand svg {width:12px;height:12px}
+:root .folder-expand[aria-expanded=true] svg {transform:rotate(90deg)}
+:root .folder-tree-more {display:grid;place-items:center;flex:0 0 26px;width:26px;height:28px;min-height:0;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;opacity:0;cursor:pointer}
+:root .folder-tree-more:hover {background:color-mix(in srgb,currentColor 14%,transparent)}
+:root .folder-tree-more svg {width:16px;height:16px}
+:root .folder-tree-more:focus-visible,:root .folder-tree-row:is(:hover,:focus-within,.context-target) .folder-tree-more {opacity:1}
+@media (hover:none) {:root .folder-tree-more {opacity:1}}
+
+:root .folder-context-menu {position:fixed;z-index:21;box-sizing:border-box;width:248px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:6px;border:1px solid var(--suite-panel-border);border-radius:9px;background:var(--suite-surface);color:var(--suite-ink);box-shadow:0 12px 40px #0003;font:calc(12px * var(--text-scale,1)) var(--suite-font-family);outline:none}
+:root .folder-context-menu[hidden] {display:none}
+:root .folder-context-menu .context-menu-heading {padding:9px 10px 11px;overflow:hidden;color:var(--suite-surface-muted);font-size:calc(11px * var(--text-scale,1));font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+:root .folder-context-menu [role=menuitem] {display:flex;align-items:center;justify-content:flex-start;gap:10px;box-sizing:border-box;width:100%;min-height:0;padding:10px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;line-height:1.4;text-align:left;text-decoration:none;cursor:pointer}
+:root .folder-context-menu [role=menuitem] svg {width:16px;height:16px;color:var(--suite-surface-muted)}
+:root .folder-context-menu [role=menuitem]:not(:disabled):is(:hover,:focus) {background:var(--suite-toolbar);color:var(--suite-accent)}
+:root .folder-context-menu [role=menuitem]:not(:disabled):is(:hover,:focus) svg {color:inherit}
+:root .folder-context-menu [role=menuitem]:focus-visible {outline:2px solid var(--suite-accent);outline-offset:-2px}
+:root .folder-context-menu [role=menuitem]:disabled {opacity:.45;cursor:default}
+:root .folder-context-menu kbd {margin-left:auto;color:var(--suite-surface-muted);font:inherit;font-size:calc(10px * var(--text-scale,1))}
+:root .folder-context-menu [role=separator] {height:1px;margin:5px 4px;border:0;background:var(--suite-panel-border)}
+:root .folder-context-menu [role=menuitem].context-menu-delete,:root .folder-context-menu [role=menuitem].context-menu-delete:not(:disabled):is(:hover,:focus),:root .folder-context-menu .context-menu-delete svg {color:var(--suite-error-ink)}
+
+:root :is(.folder-navigation,.folder-context-menu) svg,:root .folder-tree-more svg {flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

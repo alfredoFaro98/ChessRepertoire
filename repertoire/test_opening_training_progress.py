@@ -43,7 +43,7 @@ class OpeningTrainingProgressTests(TestCase):
             parser.feed(response.content.decode())
             self.assertFalse(parser.nested)
             self.assertEqual(parser.depth, 0)
-            self.assertEqual(list(root.linee.values_list('completamenti', flat=True)), [0, 0])
+            self.assertEqual([line.completamenti for line in root.linee.all()], [0, 0])
 
     def test_empty_opening_does_not_offer_an_invalid_start_link(self):
         root = OpeningRoot.objects.create(nome='Vuota')

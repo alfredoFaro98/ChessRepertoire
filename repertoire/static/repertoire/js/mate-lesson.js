@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id);
   let index=0, practice=false, finished=false, selected=null;
   let completionSaved=Boolean(data.completed), saving=false, pendingMove=null;
-  const pendingKey='mateExamplePending:'+data.lessonKey+':'+data.exampleHash;
+  const pendingKey='mateExamplePending:'+data.lessonKey+':'+data.exampleHash+(window.chessStorageSuffix||'');
   function remember(move) {
     pendingMove=move;
     try { if(move) localStorage.setItem(pendingKey,move); else localStorage.removeItem(pendingKey); } catch(_) {}

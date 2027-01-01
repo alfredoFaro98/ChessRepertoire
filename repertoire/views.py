@@ -1,11 +1,12 @@
 import json
 import hashlib
 import re
+from collections import Counter
 
 import chess
 import chess.svg
 from django.contrib import messages
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core import signing
 from django.db import transaction
 from django.db.models import Count, F, Max, Q
@@ -26,14 +27,16 @@ from .models import (
     OpeningRoot,
     Puzzle,
     PuzzleAttempt,
+    PuzzleProgress,
     TrainingEventReceipt,
 )
-from . import tactics
+from . import courses, puzzle_path, tactics
 from .opening_study import is_study_root, opening_study_plan, linked_italian_roots
 from .opening_annotations import extract_opening_records, opening_annotations
 from .training_alternatives import training_alternatives
 from .mate_catalog import MATE_KEYS, PATTERNS
 from .endgame_catalog import ENDGAME_KEYS, ENDGAME_THEMES, study_package
+from .personal import current_account_id
 from .validation import position_board, puzzle_line
 from .utils import (
     is_due,
@@ -65,10 +68,6 @@ def _build_move_tree(lines):
     return root
 
 
-def _opening_due_filter(now):
-    return Q(linee__review_attempts=0) | Q(linee__due_at__isnull=True) | Q(linee__due_at__lte=now)
-
-
 def _numbered_related_line_filter(prefix):
     return Q(**{f"{prefix}numero__isnull": False}) & Q(**{f"{prefix}numero__gt": 0})
 
@@ -82,19 +81,17 @@ def _has_valid_line_number(line):
 
 
 def main_menu(request):
-    items = [
-        ('Aperture','opening_list','book','Studio','Costruisci il repertorio e allena le tue varianti.'),
-        ('Le mie partite','games_list','chart','Analisi','Rivedi le partite e confronta le mosse con Stockfish.'),
-        ('Finali','finali_list','brand','Studio','Tecniche, posizioni teoriche ed esercizi pratici di finale.'),
-        ('Matti','mates_list','brand','Allenamento','Riconosci gli schemi e trova il colpo conclusivo.'),
-        ('Puzzle','tattica','target','Allenamento','Allena combinazioni, motivi tattici e riconoscimento.'),
-        ('Analisi','games_import','upload','Aggiungi materiale','Aggiungi partite da revisionare o una posizione da analizzare.'),
-        ('Importa repertorio','import_pgn','book','Aggiungi materiale','Porta nuove linee PGN nella raccolta delle aperture.'),
-    ]
-    return render(request,'repertoire/main_menu.html',{'menu_items':[
-        {'title':title,'url':reverse(route),'icon':icon,'key':route,'category':category,'description':description}
-        for title,route,icon,category,description in items
-    ]})
+    from .home import menu_context
+    return render(request, 'repertoire/main_menu.html', menu_context(request))
+
+
+@require_POST
+def daily_goal(request):
+    """The goal is a preference of this browser, like the order of the cards."""
+    from .home import GOAL_COOKIE, clean_goal
+    response = redirect('home')
+    response.set_cookie(GOAL_COOKIE, clean_goal(request.POST.get('goal')), max_age=365 * 86400, samesite='Lax', httponly=True)
+    return response
 
 
 @ensure_csrf_cookie
@@ -109,22 +106,17 @@ def opening_list(request):
 
     openings = OpeningRoot.objects.annotate(
         num_linee=Count("linee", filter=numbered_related_lines, distinct=True),
-        studied_linee=Count(
-            "linee",
-            filter=numbered_related_lines & Q(linee__completamenti__gt=0),
-            distinct=True,
-        ),
-        due_linee=Count(
-            "linee",
-            filter=numbered_related_lines & _opening_due_filter(now),
-            distinct=True,
-        ),
     )
+    # I progressi sono personali: si contano dalle linee, non dal catalogo.
+    studied = Counter(numbered_opening_lines.filter(completamenti__gt=0).order_by().values_list("root_id", flat=True))
+    scheduled = Counter(numbered_opening_lines.filter(review_attempts__gt=0, due_at__gt=now).order_by().values_list("root_id", flat=True))
     if query:
         openings = openings.filter(nome__icontains=query)
 
     openings = list(openings)
     for opening in openings:
+        opening.studied_linee = studied[opening.pk]
+        opening.due_linee = opening.num_linee - scheduled[opening.pk]
         plan = study_plans.get(opening.pk)
         if plan:
             opening.num_linee = len(plan.lines)
@@ -222,10 +214,11 @@ def opening_detail(request, opening_id):
 def _reset_opening_progress(lines):
     with transaction.atomic():
         # Keep event receipts: retrying an old saved attempt must not restore reset progress.
-        line_ids = list(lines.select_for_update().order_by('pk').values_list('pk', flat=True))
+        line_ids = list(lines.order_by('pk').values_list('pk', flat=True))
         # Bound SQL Server parameters for large repertoires while keeping one atomic reset.
         for start in range(0, len(line_ids), 500):
             batch = line_ids[start:start + 500]
+            list(OpeningLine._base_manager.select_for_update().filter(pk__in=batch).values_list('pk', flat=True))
             OpeningLine.objects.filter(pk__in=batch).update(
                 completamenti=0, last_reviewed=None, due_at=None,
                 review_attempts=0, mistakes=0, accuracy=0,
@@ -375,6 +368,9 @@ def line_training_event(request, root_id, numero):
 
 
 def import_pgn(request):
+    # Il repertorio è comune: solo un amministratore può aggiungere linee.
+    if request.account and not request.account.is_admin:
+        raise PermissionDenied
     openings = OpeningRoot.objects.all().order_by("nome")
 
     if request.method != "POST":
@@ -728,12 +724,14 @@ def _handle_training_event(request, line, mistake_model):
         return JsonResponse({'ok': False, 'error': 'Identificativo del tentativo non valido.'}, status=400)
     scope = f'{mistake_model._meta.label_lower}:{line.pk}:{payload.get("event")}'
     with transaction.atomic():
-        line = type(line).objects.select_for_update().get(pk=line.pk)
+        line = type(line).locked(pk=line.pk)
         receipt = TrainingEventReceipt.objects.filter(pk=key).first() if key else None
         if receipt:
             if receipt.scope != scope:
                 return JsonResponse({'ok': False, 'error': 'Tentativo riferito a un altro esercizio.'}, status=400)
             return JsonResponse(receipt.response)
+        if key and TrainingEventReceipt.everyone.filter(pk=key).exists():
+            return JsonResponse({'ok': False, 'error': 'Tentativo di un altro utente.'}, status=400)
         response = _apply_training_event(payload, line, mistake_model)
         if key and response.status_code == 200:
             TrainingEventReceipt.objects.create(key=key, scope=scope, response=json.loads(response.content))
@@ -789,7 +787,7 @@ def _apply_training_event(payload, line, mistake_model):
             return JsonResponse({"ok": False, "error": "Sessione non completata."}, status=400)
 
         with transaction.atomic():
-            line = type(line).objects.select_for_update().get(pk=line.pk)
+            line = type(line).locked(pk=line.pk)
             result = update_review_fields(line, wrong_attempts, correct_moves, total_moves)
             line.save(
                 update_fields=[
@@ -858,8 +856,9 @@ def tattica(request, session_form=None):
             "session_form": session_form,
             "activity_chart": activity_chart(),
             "training_run": uuid4().hex,
+            "path": puzzle_path.summary(),
             "puzzle_total": Puzzle.objects.count(),
-            "puzzle_nuovi": Puzzle.objects.filter(attempt_count=0).count(),
+            "puzzle_nuovi": Puzzle.objects.count() - PuzzleProgress.objects.filter(attempt_count__gt=0).count(),
             "due_count": tactics.due_puzzles().count(),
             "total_attempts": total_attempts,
             "success_pct": round(100 * solved / total_attempts) if total_attempts else None,
@@ -890,10 +889,26 @@ def tattica_allena(request):
     if theme not in tactics.THEMES or theme not in allowed:
         theme = ""
     puzzle_id = request.GET.get("puzzle") or ""
+    path = course = None
+    if 'corso' in request.GET:
+        course_key = request.GET['corso']
+        active = courses.active_session(course_key)
+        if active is None:
+            return redirect('course_detail', course_key) if course_key in courses.COURSES else redirect('courses')
+        course = courses.public_state(active)
+        config, collection, mode, theme, puzzle_id = None, '', 'misto', '', ''
+    elif 'percorso' in request.GET:
+        level = puzzle_path.parse_level(request.GET['percorso'])
+        if level is None or not puzzle_path.is_open(level):
+            return redirect('puzzle_path')
+        path = puzzle_path.board(level, puzzle_path.progress()[0].get(level), restart=True)
+        config, collection, mode, theme, puzzle_id = None, '', 'misto', '', ''
     return render(
         request,
         "repertoire/tattica_allena.html",
         {
+            'path': path,
+            'course': course,
             'collection': collection,
             'collection_title': 'Allenamento finali' if collection == 'finali' else 'Allenamento matti',
             'collection_url': reverse('finali_list' if collection == 'finali' else 'mates_list') if collection else '',
@@ -932,6 +947,19 @@ def tattica_api_next(request):
         if collection:
             return JsonResponse({'ok':True,'puzzle':None,'message':'Il puzzle non appartiene alla raccolta di '+collection+'.'})
 
+    if training_session and training_session.mode == courses.MODE:
+        puzzle = courses.select(training_session)
+        return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, courses.MODE, training_session=training_session) if puzzle else None,
+                             "message": "Ciclo completato."})
+
+    level = puzzle_path.session_level(training_session)
+    if level:
+        exclude = [int(x) for x in (request.GET.get("exclude") or "").split(",") if x.isdigit()][-200:]
+        puzzle = puzzle_path.select(level, exclude)
+        if puzzle is None:
+            return JsonResponse({"ok": True, "puzzle": None, "message": "Non ci sono altri puzzle per questo livello: aggiungi un catalogo dalla pagina Puzzle."})
+        return JsonResponse({"ok": True, "puzzle": tactics.serialize_puzzle(puzzle, puzzle_path.MODE, training_session=training_session)})
+
     mode = request.GET.get("mode", "misto")
     if mode not in TATTICA_MODES:
         mode = "misto"
@@ -965,6 +993,8 @@ def _attempt_response(attempt, replayed=False):
         "assisted": attempt.hint_used or attempt.solution_shown,
         "replayed": replayed,
         "session": summary(attempt.session) if attempt.session_id else None,
+        "path": puzzle_path.session_board(attempt.session),
+        "course": courses.public_state(attempt.session),
         "themes": [tactics.theme_payload(k) for k in tactics.known_theme_keys(attempt.puzzle)],
     })
 
@@ -994,6 +1024,8 @@ def tattica_api_result(request):
         return JsonResponse({"ok": False, "error": "Payload non valido."}, status=400)
     try:
         token = signing.loads(payload.get("attempt_token", ""), salt='tactic-attempt', max_age=86400)
+        if token.get('account') != current_account_id():
+            raise ValueError('Tentativo di un altro utente.')
         if token['puzzle'] != int(payload.get('puzzle_id')):
             raise ValueError('Puzzle e tentativo non corrispondono.')
         time_ms = max(0, min(86400000, int(payload.get("time_ms") or 0))) or None
@@ -1006,7 +1038,7 @@ def tattica_api_result(request):
         training_session = None
         if token.get('session'):
             training_session = get_object_or_404(TacticSession.objects.select_for_update(), pk=token['session'])
-        puzzle = get_object_or_404(Puzzle.objects.select_for_update(), pk=token['puzzle'])
+        puzzle = get_object_or_404(Puzzle._base_manager.select_for_update(), pk=token['puzzle'])
         previous = PuzzleAttempt.objects.filter(submission_key=token['key']).select_related('puzzle').first()
         if previous:
             return _attempt_response(previous, replayed=True)
@@ -1040,7 +1072,7 @@ def tattica_api_result(request):
         puzzle.fail_count += int(not success)
         puzzle.last_attempt_at = now
         tactics.apply_review_schedule(puzzle, success, now)
-        puzzle.save()
+        puzzle.save(update_fields=list(Puzzle.PERSONAL))
         if training_session:
             training_session.total += 1
             training_session.correct += int(success)
@@ -1049,6 +1081,7 @@ def tattica_api_result(request):
             training_session.streak = training_session.streak + 1 if success else 0
             training_session.best_streak = max(training_session.best_streak, training_session.streak)
             training_session.save(update_fields=['total', 'correct', 'errors', 'assisted', 'streak', 'best_streak'])
+            courses.close_if_done(training_session)
         attempt.rating_delta = (rating_after - rating_before) if rating_after is not None else 0
         return _attempt_response(attempt)
 

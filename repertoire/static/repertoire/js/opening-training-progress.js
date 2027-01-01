@@ -2,7 +2,7 @@
   'use strict';
   class OpeningTrainingProgress {
     constructor(rootId, storage) {
-      this.key = 'chessOpeningTraining:' + rootId;
+      this.key = 'chessOpeningTraining:' + rootId + (global.chessStorageSuffix || '');
       try { this.storage = storage === undefined ? global.localStorage : storage; } catch (_) {}
     }
     read() {

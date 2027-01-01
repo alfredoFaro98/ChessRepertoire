@@ -8,6 +8,7 @@ from zipfile import BadZipFile
 from django import forms
 from django.conf import settings
 from django.contrib import messages
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count
 from django.http import JsonResponse
@@ -17,7 +18,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 
 from .models import Puzzle, PuzzleAttempt, PuzzleReport, TacticsPreference
 from .puzzle_catalog import SessionForm, import_chesscom
-from . import tactics
+from . import puzzle_path, tactics
 
 
 def setup_form(request):
@@ -41,6 +42,12 @@ def start_session(request):
     params['custom'] = '1'
     params['run'] = uuid4().hex
     return redirect(reverse('tattica_allena') + '?' + urlencode(params))
+
+
+def path_board(request):
+    context = puzzle_path.page_context(puzzle_path.parse_level(request.GET.get('livello')))
+    context.update(run=uuid4().hex, has_puzzles=Puzzle.objects.exists())
+    return render(request, 'repertoire/puzzle_path.html', context)
 
 
 def history(request):
@@ -126,6 +133,9 @@ class CatalogForm(forms.Form):
 
 @require_http_methods(['GET', 'POST'])
 def import_catalog(request):
+    # Il catalogo è comune: solo un amministratore può ampliarlo.
+    if request.account and not request.account.is_admin:
+        raise PermissionDenied
     form = CatalogForm(request.POST if request.method == 'POST' else None, request.FILES or None)
     if request.method == 'POST' and form.is_valid():
         file = form.cleaned_data['catalog']

@@ -14,7 +14,7 @@ from django.db import connection, transaction
 from django.db.models import OuterRef, Q, Subquery
 from django.utils import timezone
 
-from .models import Puzzle, PuzzleAttempt
+from .models import Puzzle, PuzzleAttempt, PuzzleProgress
 from .validation import puzzle_line
 
 TCN = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?{~}(^)[_]@#$'
@@ -125,7 +125,7 @@ class SessionForm(forms.Form):
 
 
 def select_custom(config, theme=None, exclude_ids=(), collection=None):
-    from .tactics import puzzle_queryset, current_rating, theme_filter_value, weak_themes, theme_stats
+    from .tactics import attempted_ids, unseen, puzzle_queryset, current_rating, theme_filter_value, weak_themes, theme_stats
     qs = puzzle_queryset(collection).exclude(pk__in=list(exclude_ids))
     source = config['source']
     if source == 'chesscom': qs = qs.filter(source='chesscom')
@@ -135,16 +135,17 @@ def select_custom(config, theme=None, exclude_ids=(), collection=None):
     if theme: qs = qs.filter(themes__contains=theme_filter_value(theme))
     now = timezone.now()
     # A puzzle ID is not a position identity: exclude equivalent positions too.
-    shown_keys = Puzzle.objects.filter(pk__in=list(exclude_ids)).exclude(position_key='').values('position_key')
+    shown_keys = Puzzle._base_manager.filter(pk__in=list(exclude_ids)).exclude(position_key='').values('position_key')
     qs = qs.exclude(position_key__in=shown_keys)
-    recent = Puzzle.objects.filter(last_attempt_at__gt=now - timedelta(days=config['cooldown'])).exclude(position_key='').values('position_key')
+    recent = Puzzle._base_manager.filter(pk__in=PuzzleProgress.objects.filter(
+        last_attempt_at__gt=now - timedelta(days=config['cooldown'])).values('item')).exclude(position_key='').values('position_key')
     qs = qs.exclude(position_key__in=recent)
     if config['adaptive']:
         lr, cr = current_rating('lichess'), current_rating('chesscom')
         qs = qs.filter((Q(source='chesscom') & Q(rating__gte=cr-300, rating__lte=cr+300)) |
                        (~Q(source='chesscom') & Q(rating__gte=lr-300, rating__lte=lr+300)))
-    attempted_keys = Puzzle.objects.filter(attempt_count__gt=0).exclude(position_key='').values('position_key')
-    fresh = qs.filter(attempt_count=0).exclude(position_key__in=attempted_keys)
+    attempted_keys = Puzzle._base_manager.filter(pk__in=attempted_ids()).exclude(position_key='').values('position_key')
+    fresh = unseen(qs).exclude(position_key__in=attempted_keys)
     # Last outcome matters; a past failure followed by a success is no longer an error.
     last = PuzzleAttempt.objects.filter(puzzle_id=OuterRef('pk')).order_by('-created_at', '-id').values('success')[:1]
     errors = qs.annotate(last_success=Subquery(last)).filter(attempt_count__gt=0).filter(Q(last_success=False) | Q(last_success__isnull=True))
@@ -158,7 +159,7 @@ def select_custom(config, theme=None, exclude_ids=(), collection=None):
         for item in weak: condition |= Q(themes__contains=theme_filter_value(item['key']))
         if weak: fresh = fresh.filter(condition)
         return choose(fresh), 'deboli'
-    pools = {'nuovi': fresh, 'errori': errors, 'ripasso': due, 'consolidamento': mastered, 'preferiti': qs.filter(favorite=True)}
+    pools = {'nuovi': fresh, 'errori': errors, 'ripasso': due, 'consolidamento': mastered, 'preferiti': qs.attempted(favorite=True)}
     if mode != 'misto': return choose(pools.get(mode, fresh)), mode
     categories = [('nuovi', fresh, config['new_weight']), ('errori', errors, config['error_weight']), ('consolidamento', mastered, config['review_weight'])]
     available = [(name, pool, weight) for name, pool, weight in categories if weight > 0 and pool.exists()]

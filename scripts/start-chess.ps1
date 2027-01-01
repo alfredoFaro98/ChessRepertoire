@@ -20,8 +20,8 @@ function Write-ChessStartupLog([string]$message) {
 function Test-ChessHttpReady {
     try {
         # This page queries the configured database: a listening socket alone is insufficient.
-        $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5076/openings/' -UseBasicParsing -TimeoutSec 3
-        return ($response.StatusCode -eq 200 -and $response.Content -match 'ChessTrainer|Chess Repertoire|ChessRepertoire')
+        $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5076/health' -UseBasicParsing -TimeoutSec 3
+        return ($response.StatusCode -eq 200 -and $response.Content -match 'chesstrainer')
     } catch { return $false }
 }
 
@@ -53,7 +53,17 @@ try {
     if ($databaseCheck.ExitCode -ne 0) {
         throw 'Database non pronto entro il tempo previsto: controllare .local\database-ready*.log.'
     }
-    Write-ChessStartupLog 'Database pronto; avvio del server.'
+    # Dopo un aggiornamento lo schema si allinea da solo; se non c'e nulla da fare il comando termina subito.
+    Write-ChessStartupLog 'Database pronto; controllo lo schema.'
+    $migration = Start-Process -FilePath $pythonPath `
+        -ArgumentList @('manage.py', 'migrate', '--noinput') `
+        -WorkingDirectory $chessRoot -WindowStyle Hidden -Wait -PassThru `
+        -RedirectStandardOutput (Join-Path $localDir 'migrate.log') `
+        -RedirectStandardError (Join-Path $localDir 'migrate-stderr.log')
+    if ($migration.ExitCode -ne 0) {
+        throw 'Aggiornamento dello schema non riuscito, il database e rimasto com''era: controllare .local\migrate-stderr.log.'
+    }
+    Write-ChessStartupLog 'Schema aggiornato; avvio del server.'
 
     for ($attempt = 1; $attempt -le $StartAttempts; $attempt++) {
         $process = Start-Process -FilePath $pythonPath `

@@ -3,6 +3,8 @@
 {% block title %}{% if collection %}{{ collection_title }}{% else %}Allenamento tattico{% endif %} - ChessTrainer{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.css' %}">
+{% if course %}<link rel="stylesheet" href="{% static 'repertoire/css/courses.css' %}?v=20270101-cards">{% endif %}
+{% if path %}<link rel="stylesheet" href="{% static 'repertoire/css/puzzle-path.css' %}?v=20261230-path">{% endif %}
 <style>
   body.suite-layout:has(.ta-page) { display: flow-root; }
   .suite-layout .site-main:has(> .ta-page) { min-height: 0; padding-bottom: 0; }
@@ -158,7 +160,9 @@
     <aside class="ta-side" aria-label="Pannello di allenamento">
       <div class="ta-console">
       {% if collection %}<div class="ta-card"><a class="ta-link" href="{{ collection_url }}">← Raccolta di {{ collection }}</a><h2 style="margin:10px 0 0">{% if theme_name %}{{ theme_name }}{% else %}{{ collection_title }}{% endif %}</h2><p class="ta-muted">{% if collection == 'finali' %}Trova la continuazione nel finale: promozione, vantaggio o risorsa difensiva.{% else %}Trova il matto e riconosci lo schema.{% endif %} Gli errori entrano nel ripasso.</p></div>{% endif %}
-      <div class="ta-card ta-filters"><div class="ta-modes" role="navigation" aria-label="Modalità di allenamento">
+      {% if path %}<div class="ta-card path-panel"><a class="ta-link" href="{% url 'puzzle_path' %}?livello={{ path.level }}">← Percorso</a><h2>Livello {{ path.level }} · {{ path.tier.name }}</h2><div class="path-strip" id="pathStrip" role="img"></div><p class="ta-muted" id="pathMessage"></p></div>{% endif %}
+      {% if course %}<div class="ta-card course-panel-ta"><a class="ta-link" href="{% url 'course_detail' course.course %}">← {{ course.title }}</a><h2>Ciclo {{ course.number }}</h2><p class="ta-muted" id="courseText"></p><span class="course-bar" aria-hidden="true"><i id="courseBar"></i></span></div>{% endif %}
+      <div class="ta-card ta-filters"{% if path or course %} hidden{% endif %}><div class="ta-modes" role="navigation" aria-label="Modalità di allenamento">
         <a class="ta-chip {% if mode == 'misto' and not puzzle_id %}active{% endif %}" href="?mode=misto{% if collection %}&amp;raccolta={{ collection }}{% endif %}{% if theme %}&tema={{ theme }}{% endif %}">Misto</a>
         <a class="ta-chip {% if mode == 'deboli' %}active{% endif %}" href="?mode=deboli{% if collection %}&amp;raccolta={{ collection }}{% endif %}">Punti deboli</a>
         <a class="ta-chip {% if mode == 'ripasso' %}active{% endif %}" href="?mode=ripasso{% if collection %}&amp;raccolta={{ collection }}{% endif %}{% if theme %}&tema={{ theme }}{% endif %}">Ripasso errori</a>
@@ -206,8 +210,9 @@
       </div>
 
       <div class="ta-card ta-empty" id="emptyCard" hidden>
-        <p id="emptyMsg"></p><button class="ta-btn" id="resetSession" type="button">Nuova sessione con questi filtri</button><a class="ta-btn" href="{% url 'tactics_history' %}">Storico</a>
-        {% if collection %}<a class="ta-btn primary" href="{{ collection_url }}">Torna alla raccolta {{ collection_label }}</a>{% else %}<a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Puzzle</a>{% endif %}
+        {% if path %}<div class="path-result" id="pathResult" hidden><img src="{% static 'vendor/chessboardjs/img/' %}w{{ path.tier.piece }}.svg" width="96" height="96" alt=""><div class="path-stars" id="pathStars" role="img"></div></div>{% endif %}
+        <p id="emptyMsg"></p><button class="ta-btn" id="resetSession" type="button">{% if path %}Riprendi il livello{% elif course %}Riprendi il ciclo{% else %}Nuova sessione con questi filtri{% endif %}</button>{% if not path and not course %}<a class="ta-btn" href="{% url 'tactics_history' %}">Storico</a>{% endif %}
+        {% if path %}<a class="ta-btn" id="pathBack" href="{% url 'puzzle_path' %}?livello={{ path.level }}">Torna al percorso</a>{% if path.next_level %}<a class="ta-btn primary" id="pathNext" href="{% url 'puzzle_path' %}" hidden>Vai al livello {{ path.next_level }}</a>{% endif %}{% elif course %}<a class="ta-btn primary" href="{% url 'course_detail' course.course %}">Torna al corso</a>{% elif collection %}<a class="ta-btn primary" href="{{ collection_url }}">Torna alla raccolta {{ collection_label }}</a>{% else %}<a class="ta-btn primary" href="{% url 'tattica' %}">Vai alla pagina Puzzle</a>{% endif %}
       </div>
 
       <div class="ta-card ta-analysis" id="analysisCard" hidden>
@@ -232,7 +237,7 @@
 <script src="{% static 'vendor/chessboardjs/chessboard-1.0.0.min.js' %}"></script>
 <script src="{% static 'repertoire/js/engine.js' %}?v=20261130-sf19"></script>
 <script src="{% static 'repertoire/js/promotion.js' %}?v=20261211-legal"></script>
-{{ session_config|json_script:'tactics-session-config' }}
+{{ session_config|json_script:'tactics-session-config' }}{{ path|json_script:'tactics-path' }}{{ course|json_script:'tactics-course' }}
 <script src="{% static 'repertoire/js/tactics-session.js' %}?v=20261207-sessions2"></script>
 <script src="{% static 'repertoire/js/tactics-input.js' %}?v=20261207"></script>
 <script>
@@ -246,6 +251,8 @@
   const COLLECTION = "{{ collection|escapejs }}";
   const MODE = "{{ mode }}";
   const THEME = "{{ theme }}";
+  const PATH = JSON.parse(document.getElementById('tactics-path').textContent);
+  const COURSE = JSON.parse(document.getElementById('tactics-course').textContent);
   let initialPuzzleId = "{{ puzzle_id }}";
   const CSRF = document.querySelector('[name=csrfmiddlewaretoken]').value;
   const COLOR_NAME = { w: 'Bianco', b: 'Nero' };
@@ -267,6 +274,44 @@
   let lastMoveSquares = [];
   const seen = sessionStore.state.seen;
   const session = sessionStore.state;
+
+  // ---------- Percorso ----------
+  function showPath(state) {
+    if (!PATH || !state) return;
+    const strip = $('pathStrip');
+    strip.replaceChildren(...state.squares.map(s => {
+      const dot = document.createElement('i');
+      dot.className = 'is-' + s.state + (s.kind ? ' is-' + s.kind : '');
+      return dot;
+    }));
+    strip.setAttribute('aria-label', state.completed ? 'Livello completato' : `Casella ${state.square} di ${state.total}`);
+    $('pathMessage').textContent = state.message && state !== PATH ? state.message
+      : `Casella ${state.square} di ${state.total}.` + (state.squares[state.square - 1].kind === 'jump' ? ' Casella del cavallo: senza errori salti la prossima.' : '');
+  }
+  function showPathResult(state) {
+    const last = state.squares.length;
+    showEmpty(state.errors === 0 ? `${last} caselle senza nemmeno un errore.` : state.errors === 1 ? 'Un solo errore lungo la strada.' : `${state.errors} errori lungo la strada: li ritrovi nel ripasso.`);
+    promptEl.textContent = `Livello ${state.level} completato`;
+    $('pathResult').hidden = false;
+    $('pathStars').textContent = '★'.repeat(state.run_stars) + '☆'.repeat(3 - state.run_stars);
+    $('pathStars').setAttribute('aria-label', `${state.run_stars} stelle su 3`);
+    $('resetSession').hidden = true;
+    if ($('pathNext')) $('pathNext').hidden = false;
+  }
+  showPath(session.pathDone || PATH);
+
+  // ---------- Corso ----------
+  function showCourse(state) {
+    if (!COURSE || !state) return;
+    $('courseText').textContent = state.completed ? 'Ciclo completato.' : `${state.done} di ${state.total} fatti`;
+    $('courseBar').style.width = state.percent + '%';
+  }
+  function showCourseResult(state) {
+    showEmpty(`${state.correct} giusti su ${state.total}. ` + (state.finished ? 'Hai completato il corso!' : 'Ora riposa almeno un giorno, poi riparti con gli stessi puzzle.'));
+    promptEl.textContent = `Ciclo ${state.number} completato`;
+    $('resetSession').hidden = true;
+  }
+  showCourse(session.courseDone || COURSE);
 
   // ---------- Scacchiera ----------
   const board = Chessboard('board', {
@@ -455,6 +500,8 @@
     }).then(data => {
       resultData = data;
       sessionStore.sync(data.session); updateSessionMeta();
+      if (data.path) { if (data.path.completed) { session.pathDone = data.path; nextBtn.querySelector('span').textContent = 'Completa il livello'; } showPath(data.path); }
+      if (data.course) { if (data.course.completed) { session.courseDone = data.course; nextBtn.querySelector('span').textContent = 'Completa il ciclo'; } showCourse(data.course); }
       sessionStore.saved();
       if (data && data.ok) {
         $('userRating').textContent = data.rating;
@@ -686,7 +733,7 @@
     markLastMove([]);
     turnDot.className = 'ta-dot ' + p.player_color;
     promptEl.textContent = `Tocca al ${COLOR_NAME[p.player_color]}`;
-    const label = { nuovi: 'Nuovo', errori: 'Errore da recuperare', consolidamento: 'Consolidamento', preferiti: 'Preferito', ripasso: 'Ripasso', deboli: 'Punto debole', singolo: 'Puzzle', misto: 'Nuovo' }[p.mode] || 'Puzzle';
+    const label = { nuovi: 'Nuovo', errori: 'Errore da recuperare', consolidamento: 'Consolidamento', preferiti: 'Preferito', ripasso: 'Ripasso', deboli: 'Punto debole', percorso: 'Livello ' + (PATH ? PATH.level : ''), corso: 'Ciclo ' + (COURSE ? COURSE.number : ''), singolo: 'Puzzle', misto: 'Nuovo' }[p.mode] || 'Puzzle';
     $('puzzleMeta').textContent = `${label} · #${p.lichess_id}`;
     setBoardLoading(false);
     busy = true;
@@ -722,6 +769,12 @@
     if(puzzle && puzzle.reported){ sessionStore.state.current=null; sessionStore.save(); }
     loading = true;
     setBoardLoading(true);
+    if (session.pathDone) {
+      try { await closeTrainingSession(); showPathResult(session.pathDone); } catch (error) { showEmpty(error.message); }
+      loading = false;
+      return;
+    }
+    if (session.courseDone) { showCourseResult(session.courseDone); loading = false; return; }
     if (sessionStore.ended()) {
       try{await closeTrainingSession();}catch(error){showEmpty(error.message);loading=false;return;}
       showEmpty(`Sessione conclusa: ${session.solved} risolti senza aiuti su ${session.done} completati. Tutti i tentativi salvati sono nello storico.`);
@@ -829,7 +882,7 @@
   }
   $('endTrainingSession').addEventListener('click',async()=>{
     if(savePayload && !(resultData&&resultData.ok)){setFeedback('Salva prima il tentativo in attesa.','bad');return;}
-    try{await closeTrainingSession();session.current=null;sessionStore.save();showEmpty(`Sessione salvata: ${session.done} esercizi, ${session.solved} corretti, ${session.errors||0} da rivedere. Serie migliore: ${session.best_streak||0}.`);promptEl.textContent='Sessione conclusa';}
+    try{await closeTrainingSession();session.current=null;sessionStore.save();showEmpty(COURSE?`Ciclo salvato: ${session.done} esercizi fatti. Riprendi da qui quando vuoi.`:`Sessione salvata: ${session.done} esercizi, ${session.solved} corretti, ${session.errors||0} da rivedere. Serie migliore: ${session.best_streak||0}.`);promptEl.textContent=COURSE?'A dopo':'Sessione conclusa';}
     catch(error){setFeedback(error.message,'bad');}
   });
   $('resetSession').addEventListener('click',async()=>{if(session.pending){setFeedback('Salva prima il tentativo in attesa.','bad');return;}try{await closeTrainingSession();sessionStore.reset();window.location.reload();}catch(error){setFeedback(error.message,'bad');}});
@@ -844,7 +897,7 @@
   (async()=>{
     try {
       const config=CONFIG||{mode:MODE,tema:THEME};
-      const response=await fetch('{% url 'tactics_session_begin' %}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify({key:session.key,config,bounded:!!CONFIG})});
+      const response=await fetch('{% url 'tactics_session_begin' %}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify({key:session.key,config,bounded:!!CONFIG,percorso:PATH?PATH.level:null,corso:COURSE?COURSE.course:null})});
       const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Impossibile avviare la sessione.');
       session.serverToken=data.session_token;sessionStore.sync(data.session);updateSessionMeta();
     } catch(error){showEmpty(error.message);return;}

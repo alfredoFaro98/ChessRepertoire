@@ -1,6 +1,7 @@
 @import url("dark-tokens.css?v=3");
-@import url("shell.css?v=3");
+@import url("shell.css?v=4");
 @import url("dark-components.css?v=3");
+@import url("palettes.css?v=1");
 /* Shared light-only adapters for the suite's existing component vocabulary.
    Layout, domain-specific visuals, dark themes and alternate colour choices stay local. */
 @font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/manrope-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -15,9 +16,9 @@
   --sidebar-brand: var(--suite-sidebar-strong); --sidebar-soft: var(--suite-sidebar-active);
 }
 :root:not([data-theme="dark"]):not(.dark):not([data-color="blu"]) {
-  --green: var(--suite-accent); --green-dark: var(--suite-accent-hover); --green-soft: var(--suite-success-bg);
-  --brand: var(--suite-accent); --brand-strong: var(--suite-accent-hover); --brand-soft: var(--suite-success-bg);
-  --pale: var(--suite-success-bg); --link-color: var(--suite-accent);
+  --green: var(--suite-accent); --green-dark: var(--suite-accent-hover); --green-soft: var(--suite-accent-soft,var(--suite-success-bg));
+  --brand: var(--suite-accent); --brand-strong: var(--suite-accent-hover); --brand-soft: var(--suite-accent-soft,var(--suite-success-bg));
+  --pale: var(--suite-accent-soft,var(--suite-success-bg)); --link-color: var(--suite-accent);
 }
 :root:not([data-theme="dark"]):not(.dark), :root:not([data-theme="dark"]):not(.dark) body {
   background-color: var(--suite-page); color: var(--suite-ink); font-family: var(--suite-font-family);
@@ -29,9 +30,10 @@
   background-color:var(--suite-surface);border-color:var(--suite-panel-border);box-shadow:var(--suite-panel-shadow);color:var(--suite-ink);
 }
 :root:not([data-theme="dark"]):not(.dark) :is(.panel,.card,.modal,.app-card,.metric,.documents,.folder-card) {--muted:var(--suite-surface-muted);--quiet:var(--suite-surface-muted)}
-:root:not([data-theme="dark"]):not(.dark) .app-card {--accent-soft:var(--suite-success-bg);--accent-ink:var(--suite-accent)}
+:root:not([data-theme="dark"]):not(.dark) .app-card {--accent-soft:var(--suite-accent-soft,var(--suite-success-bg));--accent-ink:var(--suite-accent)}
 :root:not([data-theme="dark"]):not(.dark) :is(.tag,.status-unknown) {background-color:var(--suite-toolbar);color:var(--suite-surface-muted)}
 :root:not([data-theme="dark"]):not(.dark) :is(.tag-category,.status-online) {background-color:var(--suite-success-bg);color:var(--suite-success-ink)}
+:root:not([data-theme="dark"]):not(.dark)[data-palette] .tag-category {background-color:var(--suite-accent-soft,var(--suite-success-bg));color:var(--suite-accent)}
 :root:not([data-theme="dark"]):not(.dark) .status-offline {background-color:var(--suite-error-bg);color:var(--suite-error-ink)}
 :root:not([data-theme="dark"]):not(.dark) :is(.metric-top,.metric>div>span:first-child,.metric>span:first-child) {color:var(--suite-label)}
 :root:not([data-theme="dark"]):not(.dark) :is(.metric>small,.app-desc,.card-sub,.list-heading>span,.today-label,.page-footer,.heading-sub) {color:var(--suite-surface-muted)}
@@ -58,18 +60,18 @@
 :root:not([data-theme="dark"]):not(.dark) {
   --bg-card:var(--suite-surface);--bg-header:var(--suite-surface);--text:var(--suite-ink);--text-muted:var(--suite-page-muted);
   --border:var(--suite-panel-border);--input-bg:var(--suite-surface);--surface-alt:var(--suite-toolbar);
-  --accent:var(--suite-accent);--accent-strong:var(--suite-accent-hover);--accent-soft:var(--suite-success-bg);
-  --accent-border:var(--suite-success-border);--accent-foreground:var(--suite-on-accent);--font-family:var(--suite-font-family);
+  --accent:var(--suite-accent);--accent-strong:var(--suite-accent-hover);--accent-soft:var(--suite-accent-soft,var(--suite-success-bg));
+  --accent-border:var(--suite-accent-border,var(--suite-success-border));--accent-foreground:var(--suite-on-accent);--font-family:var(--suite-font-family);
 }
 :root:not([data-theme="dark"]):not(.dark) .suite-sidebar {background:var(--suite-sidebar);border-color:var(--suite-sidebar-border);color:var(--suite-sidebar-muted)}
 :root:not([data-theme="dark"]):not(.dark) :is(.sidebar,.suite-sidebar) {color:var(--suite-sidebar-ink)}
 :root:not([data-theme="dark"]):not(.dark) :is(.sidebar,.suite-sidebar) :is(.sidebar-brand,.suite-brand,.brand-dot) {color:var(--suite-sidebar-strong)}
-:root:not([data-theme="dark"]):not(.dark) .sidebar :is(.brand-icon,.sidebar-brand-icon,.brand-mark) {background:var(--suite-sidebar-active);color:var(--suite-sidebar-strong)}
+:root:not([data-theme="dark"]):not(.dark) .sidebar :is(.brand-icon,.sidebar-brand-icon,.brand-mark) {background:var(--suite-sidebar-active);color:var(--suite-sidebar-on-active,var(--suite-sidebar-strong))}
 :root:not([data-theme="dark"]):not(.dark) :is(.sidebar,.suite-sidebar) :is(.main-nav a,.main-nav .nav,.nav-item,.nav-link,.suite-nav-link,.apollo-link,.sidebar-settings) {color:var(--suite-sidebar-ink)}
 :root:not([data-theme="dark"]):not(.dark) .sidebar :is(.main-nav a,.main-nav .nav,.nav-item,.nav-link):not(.active):hover,
 :root:not([data-theme="dark"]):not(.dark) .suite-sidebar .suite-nav-link:not([aria-current=page]):hover {background:var(--suite-sidebar-hover);color:var(--suite-sidebar-strong)}
 :root:not([data-theme="dark"]):not(.dark) .sidebar :is(.main-nav a,.main-nav .nav,.nav-item,.nav-link).active,
-:root:not([data-theme="dark"]):not(.dark) .suite-sidebar .suite-nav-link[aria-current=page] {background:var(--suite-sidebar-active);color:var(--suite-sidebar-strong)}
+:root:not([data-theme="dark"]):not(.dark) .suite-sidebar .suite-nav-link[aria-current=page] {background:var(--suite-sidebar-active);color:var(--suite-sidebar-on-active,var(--suite-sidebar-strong))}
 :root:not([data-theme="dark"]):not(.dark) .sidebar :is(.main-nav a,.main-nav .nav,.nav-item,.nav-link).active:before {background:var(--suite-sidebar-folder-icon)}
 :root:not([data-theme="dark"]):not(.dark) :is(.sidebar,.suite-sidebar) :is(.sidebar-footer,.sidebar-version,.suite-nav-footer,.folder-section-head) {border-color:var(--suite-sidebar-border);color:var(--suite-sidebar-muted)}
 :root:not([data-theme="dark"]):not(.dark) :is(.sidebar,.suite-sidebar) :is(.sidebar-version span,.suite-nav-footer small) {color:var(--suite-sidebar-muted)}

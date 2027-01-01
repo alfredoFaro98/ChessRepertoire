@@ -19,7 +19,8 @@ from django.core.exceptions import ValidationError
 from django.db.models.functions import Abs
 from django.utils import timezone
 
-from .models import Puzzle, PuzzleAttempt, PuzzleReport
+from .models import Puzzle, PuzzleAttempt, PuzzleReport, PuzzleProgress
+from .personal import current_account_id
 from .endgame_catalog import ENDGAME_KEYS, theme_entries as endgame_theme_entries
 from .utils import tokenize_pgn
 from .validation import puzzle_line
@@ -564,15 +565,18 @@ def theme_stats():
 
     # Aggregate in SQL: a large untagged catalogue must not load a million
     # records into Python just to display the handful of tagged themes.
-    availability = (Puzzle.objects.exclude(themes='').values('themes').annotate(
-        total=Count('id'), new=Count('id', filter=Q(attempt_count=0)),
-        due=Count('id', filter=Q(due_at__lte=now))).order_by())
+    availability = Puzzle._base_manager.exclude(themes='').values('themes').annotate(total=Count('id')).order_by()
     for group in availability:
         for key in set(theme_keys(group['themes'])):
             if key in stats:
                 stats[key]["totale"] += group['total']
-                stats[key]["nuovi"] += group['new']
-                stats[key]["da_ripassare"] += group['due']
+                stats[key]["nuovi"] += group['total']
+    # What this person has already seen is a small table: subtract it from the catalogue.
+    for tags, attempted, due_at in PuzzleProgress.objects.values_list('item__themes', 'attempt_count', 'due_at'):
+        for key in set(theme_keys(tags)):
+            if key in stats:
+                stats[key]["nuovi"] -= int(attempted > 0)
+                stats[key]["da_ripassare"] += int(due_at is not None and due_at <= now)
 
     confusioni = defaultdict(int)
     attempts = PuzzleAttempt.objects.select_related("puzzle").only(
@@ -639,6 +643,14 @@ def puzzle_queryset(collection=None, include_reported=False):
     return qs
 
 
+def attempted_ids():
+    return PuzzleProgress.objects.filter(attempt_count__gt=0).values('item')
+
+
+def unseen(queryset):
+    return queryset.exclude(pk__in=attempted_ids())
+
+
 def due_puzzles(theme=None, collection=None):
     qs = puzzle_queryset(collection).filter(due_at__isnull=False, due_at__lte=timezone.now())
     if theme:
@@ -647,8 +659,8 @@ def due_puzzles(theme=None, collection=None):
 
 
 def _closest_unseen(theme, rating, exclude_ids, collection=None):
-    qs = puzzle_queryset(collection).filter(attempt_count=0).exclude(id__in=exclude_ids)
-    duplicate_keys = Puzzle.objects.filter(Q(attempt_count__gt=0) | Q(pk__in=exclude_ids)).exclude(position_key='').values('position_key')
+    qs = unseen(puzzle_queryset(collection)).exclude(id__in=exclude_ids)
+    duplicate_keys = Puzzle._base_manager.filter(Q(pk__in=attempted_ids()) | Q(pk__in=exclude_ids)).exclude(position_key='').values('position_key')
     qs = qs.exclude(position_key__in=duplicate_keys)
     if theme:
         qs = qs.filter(themes__contains=theme_filter_value(theme))
@@ -691,7 +703,7 @@ def select_next_puzzle(mode="misto", theme=None, exclude_ids=(), collection=None
             # Availability must come from this collection: mating puzzles also
             # carry endgame tags and must not drive the weak-theme selection.
             available = {key:0 for key in ENDGAME_KEYS}
-            for tags in puzzle_queryset(collection).filter(attempt_count=0).values_list('themes',flat=True):
+            for tags in unseen(puzzle_queryset(collection)).values_list('themes',flat=True):
                 for key in set(tags.split()) & ENDGAME_KEYS:
                     available[key] += 1
             stats = {key:dict(value,nuovi=available[key]) for key,value in stats.items() if key in ENDGAME_KEYS}
@@ -753,7 +765,7 @@ def serialize_puzzle(puzzle, mode, collection=None, rated=True, training_session
     report = PuzzleReport.objects.filter(puzzle=puzzle).first()
     return {
         "id": puzzle.id,
-        "attempt_token": signing.dumps({'puzzle': puzzle.pk, 'key': uuid4().hex, 'rated': rated,
+        "attempt_token": signing.dumps({'puzzle': puzzle.pk, 'key': uuid4().hex, 'rated': rated, 'account': current_account_id(),
                                         'session': training_session.pk if training_session else None}, salt='tactic-attempt'),
         "source": puzzle.provider,
         "source_label": 'Chess.com' if puzzle.provider == 'chesscom' else 'Lichess',

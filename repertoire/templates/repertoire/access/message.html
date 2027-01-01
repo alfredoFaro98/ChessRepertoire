@@ -1,0 +1,7 @@
+{% extends 'repertoire/access/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="access-quiet">{{ text }}</p>
+<div class="access-links">{% if retry %}<a href="{{ retry }}">Riprova</a>{% endif %}<a href="{{ apollo_url }}">← Torna ad Apollo</a></div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% load static %}<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChessTrainer · {% block title %}Accedi{% endblock %}</title>
+  {% block first %}{% endblock %}
+  <script>(function () {
+    var theme = 'dark';
+    try { theme = JSON.parse(localStorage.getItem('chessTrainerAppearance') || '{}').theme || (localStorage.getItem('darkMode') === '0' ? 'light' : 'dark'); var palette = localStorage.getItem('suite-palette'); if (palette) document.documentElement.dataset.palette = palette; } catch (_) {}
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  })();</script>
+  <link rel="icon" type="image/svg+xml" href="{% static 'repertoire/img/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'repertoire/suite-ui/light-tokens.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'repertoire/css/access.css' %}?v=1">
+</head>
+<body class="access"><main><img src="{% static 'repertoire/img/favicon.svg' %}" alt="" width="44" height="44">{% block content %}{% endblock %}</main></body>
+</html>

@@ -1,0 +1,24 @@
+{% extends 'repertoire/access/base.html' %}
+{% block title %}Utenti{% endblock %}
+{% block content %}
+<h1>Utenti</h1>
+{% if notice %}<p class="access-notice" role="status">{{ notice }}</p>{% endif %}
+{% if error %}<p class="access-notice access-error" role="alert">{{ error }}</p>{% endif %}
+{% for user in users %}
+<details class="access-user"><summary><strong>{{ user.display_name }}</strong>{% if user.pk == request.account.pk %}<span>Tu</span>{% endif %}{% if user.is_admin %}<span>Amministratore</span>{% endif %}{% if not user.is_active %}<span>Disattivato</span>{% endif %}<small>{{ user.user_name }} · {% if user.last_login %}ultimo accesso {{ user.last_login|date:'d/m/Y H:i' }}{% else %}mai entrato{% endif %}</small></summary>
+  <form method="post" action="/account/utenti/{{ user.pk }}">{% csrf_token %}{% include 'repertoire/access/names.html' %}
+    <label class="access-check"><input type="checkbox" name="isAdmin"{% if user.is_admin %} checked{% endif %}>Amministratore</label>
+    <label class="access-check"><input type="checkbox" name="isActive"{% if user.is_active %} checked{% endif %}>Può accedere</label>
+    <button class="access-primary">Salva</button></form>
+  {% if user.pk == request.account.pk %}<p class="access-quiet">La tua password si cambia dal tuo account.</p>{% else %}
+  <form method="post" action="/account/utenti/{{ user.pk }}/password">{% csrf_token %}<label>Nuova password provvisoria<input type="password" name="password" required minlength="{{ min_password }}" maxlength="200" autocomplete="new-password"></label><button>Reimposta password</button></form>
+  <form method="post" action="/account/utenti/{{ user.pk }}/elimina">{% csrf_token %}<label class="access-check"><input type="checkbox" name="conferma" required>Confermo: elimina {{ user.display_name }}</label><button class="access-danger">Elimina utente</button></form>{% endif %}
+</details>
+{% endfor %}
+<details class="access-user"><summary><strong>＋ Nuovo utente</strong></summary>
+  <form method="post" action="/account/utenti">{% csrf_token %}{% include 'repertoire/access/names.html' with user=None %}
+    <label>Password iniziale (almeno {{ min_password }} caratteri)<input type="password" name="password" required minlength="{{ min_password }}" maxlength="200" autocomplete="new-password"></label>
+    <label class="access-check"><input type="checkbox" name="isAdmin">Amministratore</label>
+    <button class="access-primary">Aggiungi utente</button><p class="access-quiet">Al primo accesso dovrà sostituire questa password con una sua.</p></form></details>
+<div class="access-links"><a href="/account">← Il tuo account</a><a href="/">Torna a ChessTrainer</a></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+<form class="course-form" method="post" action="{% url 'course_enrol' course.key %}">{% csrf_token %}{% if cycle and not finished %}<input type="hidden" name="replace" value="1">{% endif %}
+  <fieldset><legend>Quanti puzzle?</legend><div class="course-options">{% for s in sizes %}<label><input type="radio" name="size" value="{{ s.value }}"{% if s.selected %} checked{% endif %}><span><strong>{{ s.value }}</strong><small>circa {{ s.per_day }} al giorno</small></span></label>{% endfor %}</div></fieldset>
+  <fieldset><legend>Difficoltà</legend><div class="course-options">{% for d in difficulties %}<label><input type="radio" name="difficulty" value="{{ d.value }}"{% if d.selected %} checked{% endif %}><span><strong>{{ d.name }}</strong><small>da {{ d.range.0 }} a {{ d.range.1 }}</small></span></label>{% endfor %}</div></fieldset>
+  <button class="course-btn primary" type="submit">Crea la mia serie</button>
+</form>

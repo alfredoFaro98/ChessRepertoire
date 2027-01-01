@@ -1,25 +1,27 @@
 {% load static %}
+<script src="{% static 'repertoire/js/localhost.js' %}?v=20261230-localhost"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="icon" type="image/svg+xml" href="{% static 'repertoire/img/favicon.svg' %}?v=20261208-chesstrainer">
-<script src="{% static 'repertoire/js/appearance.js' %}?v=20261214-endgame-heroes"></script>
+<script src="{% static 'repertoire/js/appearance.js' %}?v=20261230-palettes"></script>
 <link rel="stylesheet" href="{% static 'repertoire/css/appearance.css' %}?v=20261208-settings">
-<link rel="stylesheet" href="{% static 'repertoire/css/settings.css' %}?v=20261208-settings">
-<script src="{% static 'repertoire/js/settings-modal.js' %}?v=20261208-settings" defer></script>
+<link rel="stylesheet" href="{% static 'repertoire/css/settings.css' %}?v=20261230-palettes">
+<script src="{% static 'repertoire/js/settings-modal.js' %}?v=20261230-palettes" defer></script>
 <link rel="stylesheet" href="{% static 'repertoire/css/navigation.css' %}?v=20261213-shared-margins">
+<script>window.chessStorageSuffix='{{ storage_suffix|escapejs }}';</script>
 <script>try { if(localStorage.getItem('chessSidebarCollapsed')==='1') document.documentElement.classList.add('nav-collapsed'); } catch (_) {}</script>
 <script src="{% static 'repertoire/js/navigation.js' %}?v=20261208-settings" defer></script>
 <link rel="stylesheet" href="{% static 'repertoire/css/thinking-modal.css' %}?v=20261209-tip-checks">
 <script src="{% static 'repertoire/js/thinking-modal.js' %}?v=20261209-tip-checks" defer></script>
 <script src="{% static 'repertoire/js/thinking-tips.js' %}?v=20261209-tip-checks" defer></script>
-<link rel="stylesheet" href="{% static 'repertoire/css/typography.css' %}?v=20261208-manrope">
+<link rel="stylesheet" href="{% static 'repertoire/css/typography.css' %}?v=20261230-brand">
 <link rel="stylesheet" href="{% static 'repertoire/css/board-arrows.css' %}?v=20261208-training">
 
 <link rel="stylesheet" href="{% static 'repertoire/suite-ui/light-tokens.css' %}?v=3">
-<link rel="stylesheet" href="{% static 'repertoire/suite-ui/light-components.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'repertoire/suite-ui/light-components.css' %}?v=5">
 
-<script src="{% static 'repertoire/suite-ui/shell.js' %}?v=2" defer></script>
+<script src="{% static 'repertoire/suite-ui/shell.js' %}?v=3" defer></script>
     <link rel="manifest" crossorigin="use-credentials" href="{% url 'pwa-manifest' %}" />
     <meta name="theme-color" content="#1F352C" />
     <meta name="mobile-web-app-capable" content="yes" />

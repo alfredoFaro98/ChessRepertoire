@@ -35,6 +35,9 @@ dialog.settings-dialog[open] { display:flex; flex-direction:column; }
 .settings-field-label { margin:0 0 10px; font-size:13px; font-weight:600; color:var(--text); }
 .settings-themes { display:flex; gap:6px; margin-bottom:24px; }
 .settings-dialog .settings-theme { border:1px solid var(--border); border-radius:6px; background:transparent; padding:8px 18px; font-size:13px; font-weight:600; color:var(--text-muted); }
+.settings-palettes { flex-wrap:wrap; }
+.settings-dialog .settings-palette { display:inline-flex; align-items:center; gap:8px; }
+.settings-palette-swatch { width:18px; height:18px; flex:0 0 18px; border:1px solid #0003; border-radius:50%; }
 .settings-dialog .settings-theme[aria-pressed=true] { color:var(--accent); border-color:var(--accent-border); background:var(--accent-soft); }
 .settings-presets { display:grid; gap:10px; }
 .settings-dialog .settings-preset { position:relative; display:flex; align-items:center; gap:14px; min-height:72px; border:1px solid transparent; border-radius:8px; padding:8px; background:transparent; color:var(--text); text-align:left; }

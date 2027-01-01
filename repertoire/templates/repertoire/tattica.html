@@ -2,6 +2,7 @@
 {% load static %}
 {% block title %}Puzzle - ChessTrainer{% endblock %}
 {% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/puzzle-path.css' %}?v=20261230-path">
 <style>
   .tt-page { max-width: 1180px; margin: 0 auto; padding: 28px 16px 40px; }
   .tt-hero {
@@ -102,6 +103,13 @@
     <h1>Puzzle</h1>
     <p>Allena la tattica con i puzzle del tuo archivio. I temi sono disponibili dove forniti dalla fonte. Risolvi, poi indovina il tema per imparare a <strong>riconoscerlo</strong>. I puzzle sbagliati tornano in ripasso dopo 1, 3, 7 e 21 giorni.</p>
 
+    <a class="path-banner" href="{% url 'puzzle_path' %}">
+      <img src="{% static 'vendor/chessboardjs/img/' %}w{{ path.tier.piece }}.svg" width="56" height="56" alt="">
+      <span class="path-banner-text"><strong>Percorso · Livello {{ path.level }}</strong><span>{{ path.tier.name }}, casella {{ path.square }} di {{ path.total }}. Un puzzle per casella, fino al traguardo.</span></span>
+      <span class="path-strip" aria-hidden="true">{% for s in path.squares %}<i class="is-{{ s.state }}{% if s.kind %} is-{{ s.kind }}{% endif %}"></i>{% endfor %}</span>
+      <span class="tt-btn primary">{% if path.position %}Continua{% else %}Gioca{% endif %}</span>
+    </a>
+
     <div class="tt-overview">
       <div class="tt-activity"><div class="tt-activity-head"><div><h2>Il tuo ritmo di allenamento</h2><p>Ultimi 30 giorni · numero di esercizi</p></div><a href="{% url 'tactics_sessions' %}">Le tue sessioni →</a></div><div class="tt-volume"><strong>{{ activity_chart.total }}</strong><span>esercizi svolti</span><span class="tt-correct">{{ activity_chart.correct }} corretti</span><span class="tt-review">{{ activity_chart.errors }} da rivedere</span></div><svg id="tacticsActivity" viewBox="0 0 780 218" role="img" aria-label="Numero di esercizi svolti al giorno negli ultimi trenta giorni: totale, corretti e da rivedere"></svg><div class="tt-chart-legend"><span>⋯ Totale</span><span class="tt-correct">● Corretti</span><span class="tt-review">● Da rivedere</span></div></div>
       <a class="tt-play-card" href="{% url 'tattica_allena' %}?run={{ training_run }}" aria-label="Avvia un nuovo allenamento misto"><span class="tt-play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13l10-6.5z" fill="currentColor"/></svg></span><strong>Allenamento misto</strong><span>Un nuovo giro, un passo avanti.</span><span class="tt-play-label">Inizia a giocare →</span></a>
@@ -113,7 +121,7 @@
       <div class="tt-stat"><div class="num">{{ puzzle_nuovi }}</div><div class="lbl">Puzzle nuovi (su {{ puzzle_total }})</div></div>
     </div>
 
-    <div class="tt-cta"><a class="tt-btn" href="{% url 'puzzle_reports' %}">⚑ Puzzle segnalati</a><a class="tt-btn" href="{% url 'tactics_history' %}">Storico tentativi</a><a class="tt-btn" href="{% url 'tactics_import' %}">Aggiungi catalogo</a><a class="tt-btn" href="{% url 'mates_list' %}">Raccolta completa dei matti</a>
+    <div class="tt-cta"><a class="tt-btn" href="{% url 'puzzle_reports' %}">⚑ Puzzle segnalati</a><a class="tt-btn" href="{% url 'tactics_history' %}">Storico tentativi</a>{% if not account or account.is_admin %}<a class="tt-btn" href="{% url 'tactics_import' %}">Aggiungi catalogo</a>{% endif %}<a class="tt-btn" href="{% url 'mates_list' %}">Raccolta completa dei matti</a>
 
       <a class="tt-btn {% if not puzzle_total %}disabled{% endif %}" href="{% url 'tattica_allena' %}?mode=deboli">
         <svg class="ui-icon" aria-hidden="true"><use href="#icon-target"></use></svg><span>Punti deboli</span>

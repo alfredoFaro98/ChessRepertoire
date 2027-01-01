@@ -1,0 +1,94 @@
+/* Light palettes, chosen per app with data-palette on <html>. Without it the app stays on Bosco (light-tokens.css).
+   Dark is unchanged. Labels are in shell.js; contrasts are checked by verify.py. */
+:root:not([data-theme="dark"]):not(.dark)[data-palette="ardesia"] {
+  --suite-page: #E9ECF0;
+  --suite-surface: #FFFFFF;
+  --suite-toolbar: #F3F5F8;
+  --suite-panel-border: #C3CAD2;
+  --suite-panel-shadow: 0 1px 3px rgba(26,34,43,0.10);
+  --suite-control-border: #B8C1CB;
+  --suite-input-border: #8A97A5;
+  --suite-ink: #1A222B;
+  --suite-label: #333F4B;
+  --suite-page-muted: #4C5866;
+  --suite-surface-muted: #55616E;
+  --suite-placeholder: #596573;
+  --suite-empty-icon-bg: #E2E7EC;
+  --suite-empty-icon-ink: #4C5866;
+  --suite-accent: #2F5D8A;
+  --suite-accent-hover: #1E4166;
+  --suite-accent-soft: #DBE5EF;
+  --suite-accent-border: #A9BFD4;
+  --suite-sidebar: #26313D;
+  --suite-sidebar-border: #506072;
+  --suite-sidebar-ink: #D3DAE1;
+  --suite-sidebar-strong: #FFFFFF;
+  --suite-sidebar-muted: #A7B3BF;
+  --suite-sidebar-active: #3F6690;
+  --suite-sidebar-hover: #303D4A;
+  --suite-sidebar-selection: #364554;
+  --suite-sidebar-folder-icon: #A9C4DF;
+  --suite-sidebar-focus: #A9C4DF;
+}
+:root:not([data-theme="dark"]):not(.dark)[data-palette="sabbia"] {
+  --suite-page: #F1EDE5;
+  --suite-surface: #FFFFFF;
+  --suite-toolbar: #F8F5EF;
+  --suite-panel-border: #D3CABC;
+  --suite-panel-shadow: 0 1px 3px rgba(41,35,28,0.10);
+  --suite-control-border: #CBC1B2;
+  --suite-input-border: #A3988A;
+  --suite-ink: #29231C;
+  --suite-label: #453C32;
+  --suite-page-muted: #5F5548;
+  --suite-surface-muted: #655B4E;
+  --suite-placeholder: #685E51;
+  --suite-empty-icon-bg: #EBE5DA;
+  --suite-empty-icon-ink: #5F5548;
+  --suite-accent: #6B4C30;
+  --suite-accent-hover: #4A3420;
+  --suite-accent-soft: #EFE5D8;
+  --suite-accent-border: #C9B59B;
+  --suite-sidebar: #E0D8CA;
+  --suite-sidebar-border: #C6BAA7;
+  --suite-sidebar-ink: #453C32;
+  --suite-sidebar-strong: #29231C;
+  --suite-sidebar-on-active: #FFFFFF;
+  --suite-sidebar-muted: #5A5043;
+  --suite-sidebar-active: #6B4C30;
+  --suite-sidebar-hover: #D4CAB8;
+  --suite-sidebar-selection: #FFFFFF;
+  --suite-sidebar-folder-icon: #6B4C30;
+  --suite-sidebar-focus: #6B4C30;
+}
+:root:not([data-theme="dark"]):not(.dark)[data-palette="prugna"] {
+  --suite-page: #EFECF1;
+  --suite-surface: #FFFFFF;
+  --suite-toolbar: #F7F5F8;
+  --suite-panel-border: #CDC6D1;
+  --suite-panel-shadow: 0 1px 3px rgba(37,31,40,0.10);
+  --suite-control-border: #C4BCC9;
+  --suite-input-border: #9C92A3;
+  --suite-ink: #251F28;
+  --suite-label: #41384A;
+  --suite-page-muted: #5A5162;
+  --suite-surface-muted: #605768;
+  --suite-placeholder: #635A6B;
+  --suite-empty-icon-bg: #E9E4EC;
+  --suite-empty-icon-ink: #5A5162;
+  --suite-accent: #5C3F66;
+  --suite-accent-hover: #40284A;
+  --suite-accent-soft: #EADFEE;
+  --suite-accent-border: #BFA9C7;
+  --suite-sidebar: #DCD5E0;
+  --suite-sidebar-border: #BFB5C5;
+  --suite-sidebar-ink: #41384A;
+  --suite-sidebar-strong: #251F28;
+  --suite-sidebar-on-active: #FFFFFF;
+  --suite-sidebar-muted: #554B5D;
+  --suite-sidebar-active: #5C3F66;
+  --suite-sidebar-hover: #CFC5D5;
+  --suite-sidebar-selection: #FFFFFF;
+  --suite-sidebar-folder-icon: #5C3F66;
+  --suite-sidebar-focus: #5C3F66;
+}

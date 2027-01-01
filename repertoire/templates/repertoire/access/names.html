@@ -1,0 +1,2 @@
+<label>Nome utente<input name="userName" value="{{ user.user_name }}" required minlength="3" maxlength="60" pattern="\S+" title="Senza spazi" autocomplete="{% if user %}off{% else %}username{% endif %}" autocapitalize="none"></label>
+<label>Nome da mostrare<input name="displayName" value="{{ user.display_name }}" required maxlength="80" autocomplete="off"></label>

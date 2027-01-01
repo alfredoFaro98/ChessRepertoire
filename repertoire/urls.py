@@ -1,5 +1,7 @@
 from django.urls import path
+from . import accounts
 from . import views
+from . import course_views
 from . import game_views
 from . import mate_views
 from . import puzzle_views
@@ -7,10 +9,26 @@ from . import tactic_sessions
 from . import thinking_views
 
 urlpatterns = [
+    path('health', accounts.health, name='health'),
+    path('accedi', accounts.login_page, name='login'),
+    path('configura', accounts.setup_page, name='setup'),
+    path('account', accounts.account_page, name='account'),
+    path('utenti', accounts.users_page, name='users'),
+    path('apollo', accounts.apollo_home, name='apollo-home'),
+    path('account/apollo', accounts.apollo_return),
+    path('collega', accounts.link_page),
+    path('account/collega', accounts.link_account),
+    path('account/collega/mio', accounts.link_own),
+    path('account/collega/nuovo', accounts.start_empty),
+    path('corsi/', course_views.course_list, name='courses'),
+    path('corsi/<slug:key>/', course_views.course_detail, name='course_detail'),
+    path('corsi/<slug:key>/serie/', course_views.course_enrol, name='course_enrol'),
+    path('corsi/<slug:key>/ciclo/', course_views.course_next_cycle, name='course_next_cycle'),
     path('tips/', thinking_views.tips, name='thinking_tips'),
     path('tips/<int:pk>/', thinking_views.tip_detail, name='thinking_tip'),
     path('tattica/api/sessione/', tactic_sessions.begin, name='tactics_session_begin'),
     path('tattica/api/sessione/fine/', tactic_sessions.finish, name='tactics_session_finish'),
+    path('tattica/percorso/', puzzle_views.path_board, name='puzzle_path'),
     path('tattica/sessioni/', tactic_sessions.history, name='tactics_sessions'),
     path('tattica/sessione/', puzzle_views.start_session, name='tactics_start'),
     path('tattica/storico/', puzzle_views.history, name='tactics_history'),
@@ -29,6 +47,7 @@ urlpatterns = [
     path('partite/<int:pk>/impostazioni/', game_views.game_settings, name='game_settings'),
     path('partite/<int:pk>/analisi/', game_views.game_analysis, name='game_analysis'),
     path('', views.main_menu, name='home'),
+    path('obiettivo/', views.daily_goal, name='daily_goal'),
     path('openings/', views.opening_list, name='opening_list'),
     path('openings/reset-progress/', views.openings_reset_all_progress, name='openings_reset_all_progress'),
     path('opening/<int:opening_id>/', views.opening_detail, name='opening_detail'),

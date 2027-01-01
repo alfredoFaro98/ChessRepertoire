@@ -1,6 +1,8 @@
 from django.db import models
 from django.utils import timezone
 
+from .personal import Owned, Personal
+
 
 DIFFICOLTA_CHOICES = [
     ("facile", "Facile"),
@@ -12,6 +14,30 @@ SIDE_CHOICES = [
     ("w", "Bianco"),
     ("b", "Nero"),
 ]
+
+
+class Account(models.Model):
+    """Utente di ChessTrainer. Regole e pagine in accounts.py."""
+    # L'account di Apollo. Vuoto per gli utenti nati prima, finché non si collegano al primo accesso.
+    apollo_id = models.UUIDField(blank=True, null=True, unique=True)
+    user_name = models.CharField(max_length=60, unique=True)
+    display_name = models.CharField(max_length=80)
+    password_hash = models.CharField(max_length=200)
+    is_admin = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    failed_count = models.PositiveIntegerField(default=0)
+    locked_until = models.DateTimeField(blank=True, null=True)
+    # Da qui in giù si usavano quando la password era di ChessTrainer; tentativi e blocco servono ancora al collegamento.
+    stamp = models.CharField(max_length=32)
+    must_change_password = models.BooleanField(default=False)
+    last_login = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['display_name', 'id']
+
+    def __str__(self):
+        return self.display_name
 
 
 class ReviewFieldsMixin(models.Model):
@@ -26,7 +52,24 @@ class ReviewFieldsMixin(models.Model):
         abstract = True
 
 
-class MistakeBase(models.Model):
+REVIEW_PROGRESS = {'completamenti': 0, 'last_reviewed': None, 'due_at': None, 'review_attempts': 0, 'mistakes': 0, 'accuracy': 0}
+
+
+class SharedReviewColumns(models.Model):
+    """Colonne usate prima del login, quando i progressi erano uno per linea. Restano nel database ma non si usano più:
+    il loro contenuto è stato copiato nelle tabelle dei progressi personali (migrazione 0031)."""
+    old_completamenti = models.PositiveIntegerField(default=0, editable=False, db_column='completamenti')
+    old_last_reviewed = models.DateTimeField(blank=True, null=True, editable=False, db_column='last_reviewed')
+    old_due_at = models.DateTimeField(blank=True, null=True, editable=False, db_column='due_at')
+    old_review_attempts = models.PositiveIntegerField(default=0, editable=False, db_column='review_attempts')
+    old_mistakes = models.PositiveIntegerField(default=0, editable=False, db_column='mistakes')
+    old_accuracy = models.FloatField(default=0, editable=False, db_column='accuracy')
+
+    class Meta:
+        abstract = True
+
+
+class MistakeBase(Owned):
     # FEN participates in a unique key; SQL Server cannot index nvarchar(max).
     fen = models.CharField(max_length=255)
     wrong_move = models.CharField(max_length=30)
@@ -42,12 +85,14 @@ class MistakeBase(models.Model):
         ordering = ["-occurrence_count", "-last_seen"]
 
 
-class OpeningRoot(models.Model):
+class OpeningRoot(Personal):
+    PERSONAL = {'preferito': False}
+
     nome = models.CharField(max_length=100, unique=True)
     moves = models.CharField(max_length=50, blank=True, null=True)
     descrizione = models.TextField(blank=True, null=True)
     difesa = models.BooleanField(default=False)
-    preferito = models.BooleanField(default=False)
+    old_preferito = models.BooleanField(default=False, editable=False, db_column='preferito')
 
     class Meta:
         ordering = ["nome"]
@@ -56,7 +101,9 @@ class OpeningRoot(models.Model):
         return self.nome
 
 
-class OpeningLine(ReviewFieldsMixin, models.Model):
+class OpeningLine(Personal, SharedReviewColumns):
+    PERSONAL = REVIEW_PROGRESS
+
     root = models.ForeignKey("OpeningRoot", on_delete=models.CASCADE, related_name="linee")
     numero = models.PositiveIntegerField(default=0, null=True, blank=True)
     titolo = models.CharField(max_length=200, blank=True, null=True)
@@ -139,7 +186,9 @@ class FinaleCapitolo(models.Model):
             position_board(self.fen_preview)
 
 
-class FinaleLine(ReviewFieldsMixin, models.Model):
+class FinaleLine(Personal, SharedReviewColumns):
+    PERSONAL = REVIEW_PROGRESS
+
     capitolo = models.ForeignKey(FinaleCapitolo, on_delete=models.CASCADE, related_name="linee")
     numero = models.PositiveIntegerField(default=0, null=True, blank=True)
     titolo = models.CharField(max_length=200, blank=True, null=True)
@@ -208,7 +257,7 @@ class OpeningLineMistake(MistakeBase):
     class Meta(MistakeBase.Meta):
         constraints = [
             models.UniqueConstraint(
-                fields=["line", "fen", "wrong_move", "expected_move", "move_index", "side_to_train"],
+                fields=["owner", "line", "fen", "wrong_move", "expected_move", "move_index", "side_to_train"],
                 name="uniq_opening_line_mistake",
             ),
         ]
@@ -223,7 +272,7 @@ class FinaleLineMistake(MistakeBase):
     class Meta(MistakeBase.Meta):
         constraints = [
             models.UniqueConstraint(
-                fields=["line", "fen", "wrong_move", "expected_move", "move_index", "side_to_train"],
+                fields=["owner", "line", "fen", "wrong_move", "expected_move", "move_index", "side_to_train"],
                 name="uniq_finale_line_mistake",
             ),
         ]
@@ -232,9 +281,12 @@ class FinaleLineMistake(MistakeBase):
         return f"{self.line.capitolo.nome} - {self.expected_move} vs {self.wrong_move}"
 
 
-class Puzzle(models.Model):
+class Puzzle(Personal):
     """Puzzle tattico in formato Lichess: `fen` è la posizione prima della mossa avversaria,
     `moves` (UCI) inizia con quella mossa e prosegue con la soluzione."""
+
+    PERSONAL = {'favorite': False, 'attempt_count': 0, 'success_count': 0, 'fail_count': 0,
+                'last_attempt_at': None, 'review_streak': 0, 'due_at': None}
 
     lichess_id = models.CharField(max_length=16, unique=True)
     fen = models.TextField()
@@ -245,22 +297,23 @@ class Puzzle(models.Model):
     opening_tags = models.CharField(max_length=200, blank=True, default="")
     source = models.CharField(max_length=20, blank=True, default="")
     position_key = models.CharField(max_length=64, blank=True, default="", db_index=True)
-    favorite = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    attempt_count = models.PositiveIntegerField(default=0)
-    success_count = models.PositiveIntegerField(default=0)
-    fail_count = models.PositiveIntegerField(default=0)
-    last_attempt_at = models.DateTimeField(blank=True, null=True)
-    review_streak = models.PositiveIntegerField(default=0)
-    due_at = models.DateTimeField(blank=True, null=True, db_index=True)
+    # Usate prima del login, come in SharedReviewColumns: i progressi di ognuno sono in PuzzleProgress.
+    old_favorite = models.BooleanField(default=False, editable=False, db_column='favorite')
+    old_attempt_count = models.PositiveIntegerField(default=0, editable=False, db_column='attempt_count')
+    old_success_count = models.PositiveIntegerField(default=0, editable=False, db_column='success_count')
+    old_fail_count = models.PositiveIntegerField(default=0, editable=False, db_column='fail_count')
+    old_last_attempt_at = models.DateTimeField(blank=True, null=True, editable=False, db_column='last_attempt_at')
+    old_review_streak = models.PositiveIntegerField(default=0, editable=False, db_column='review_streak')
+    old_due_at = models.DateTimeField(blank=True, null=True, db_index=True, editable=False, db_column='due_at')
 
     class Meta:
         ordering = ["rating", "id"]
         indexes = [
             models.Index(fields=['source', 'rating', 'id'], name='puzzle_source_rating_idx'),
-            models.Index(fields=['attempt_count'], name='puzzle_attempt_count_idx'),
-            models.Index(fields=['last_attempt_at'], name='puzzle_last_attempt_idx'),
+            models.Index(fields=['old_attempt_count'], name='puzzle_attempt_count_idx'),
+            models.Index(fields=['old_last_attempt_at'], name='puzzle_last_attempt_idx'),
         ]
 
     def __str__(self):
@@ -288,7 +341,51 @@ class Puzzle(models.Model):
         puzzle_line(self.fen, self.moves)
 
 
+class PersonalProgress(Owned):
+    """Una riga per persona e per oggetto del catalogo. Si legge e si scrive dall'oggetto: vedi personal.py."""
+    class Meta:
+        abstract = True
+
+
+class OpeningFavorite(PersonalProgress):
+    item = models.ForeignKey(OpeningRoot, on_delete=models.CASCADE, related_name='personal')
+    preferito = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['owner', 'item'], name='uniq_opening_favorite')]
+
+
+class OpeningLineProgress(PersonalProgress, ReviewFieldsMixin):
+    item = models.ForeignKey(OpeningLine, on_delete=models.CASCADE, related_name='personal')
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['owner', 'item'], name='uniq_opening_line_progress')]
+
+
+class FinaleLineProgress(PersonalProgress, ReviewFieldsMixin):
+    item = models.ForeignKey(FinaleLine, on_delete=models.CASCADE, related_name='personal')
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['owner', 'item'], name='uniq_finale_line_progress')]
+
+
+class PuzzleProgress(PersonalProgress):
+    item = models.ForeignKey(Puzzle, on_delete=models.CASCADE, related_name='personal')
+    favorite = models.BooleanField(default=False)
+    attempt_count = models.PositiveIntegerField(default=0)
+    success_count = models.PositiveIntegerField(default=0)
+    fail_count = models.PositiveIntegerField(default=0)
+    last_attempt_at = models.DateTimeField(blank=True, null=True)
+    review_streak = models.PositiveIntegerField(default=0)
+    due_at = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['owner', 'item'], name='uniq_puzzle_progress')]
+        indexes = [models.Index(fields=['owner', 'due_at'], name='puzzle_progress_due_idx')]
+
+
 class PuzzleReport(models.Model):
+    """Comune a tutti: un puzzle segnalato come sbagliato lo è per chiunque."""
     puzzle = models.OneToOneField(Puzzle, on_delete=models.CASCADE, related_name='issue_report')
     active = models.BooleanField(default=True, db_index=True)
     note = models.CharField(max_length=1000, blank=True, default='')
@@ -296,7 +393,7 @@ class PuzzleReport(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
 
-class TacticSession(models.Model):
+class TacticSession(Owned):
     id = models.CharField(max_length=32, primary_key=True)
     mode = models.CharField(max_length=20, default='misto')
     config = models.JSONField(default=dict)
@@ -310,7 +407,7 @@ class TacticSession(models.Model):
     best_streak = models.PositiveIntegerField(default=0)
 
 
-class PuzzleAttempt(models.Model):
+class PuzzleAttempt(Owned):
     session = models.ForeignKey(TacticSession, null=True, blank=True, on_delete=models.SET_NULL, related_name='attempts')
     submission_key = models.CharField(max_length=32, unique=True, null=True, blank=True)
     puzzle = models.ForeignKey(Puzzle, on_delete=models.CASCADE, related_name="attempts")
@@ -338,19 +435,19 @@ class PuzzleAttempt(models.Model):
         return f"{self.puzzle.lichess_id} - {esito}"
 
 
-class TrainingEventReceipt(models.Model):
+class TrainingEventReceipt(Owned):
     key = models.CharField(max_length=32, primary_key=True)
     scope = models.CharField(max_length=120)
     response = models.JSONField()
     created_at = models.DateTimeField(auto_now_add=True)
 
 
-class TacticsPreference(models.Model):
+class TacticsPreference(Owned):
     config = models.JSONField(default=dict)
 
 
-class PlayedGame(models.Model):
-    fingerprint = models.CharField(max_length=64, unique=True)
+class PlayedGame(Owned):
+    fingerprint = models.CharField(max_length=64)
     pgn = models.TextField()
     headers = models.JSONField(default=dict)
     moves = models.JSONField(default=list, blank=True)
@@ -365,6 +462,7 @@ class PlayedGame(models.Model):
 
     class Meta:
         ordering = ['-created_at', '-id']
+        constraints = [models.UniqueConstraint(fields=['owner', 'fingerprint'], name='uniq_played_game')]
 
     def __str__(self):
         return self.display_title if self.is_position else f'{self.white} – {self.black} ({self.result})'
@@ -412,19 +510,19 @@ class GamePositionAnalysis(models.Model):
         except (ValueError, TypeError, IndexError) as exc: raise ValidationError(str(exc)) from exc
 
 
-class MateExampleCompletion(models.Model):
+class MateExampleCompletion(Owned):
     lesson_key = models.CharField(max_length=40)
     example_hash = models.CharField(max_length=64)
     completed_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['lesson_key','example_hash'],name='uniq_mate_example_completion')]
+        constraints = [models.UniqueConstraint(fields=['owner','lesson_key','example_hash'],name='uniq_mate_example_completion')]
 
     def __str__(self):
         return f'{self.lesson_key} — {self.example_hash[:12]}'
 
 
-class ThinkingTip(models.Model):
+class ThinkingTip(Owned):
     text = models.CharField(max_length=1000)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -1,0 +1,24 @@
+{% extends 'repertoire/access/base.html' %}
+{% block title %}Collega il tuo account{% endblock %}
+{% block content %}
+{% if old %}
+<h1>È tuo questo utente di ChessTrainer?</h1>
+<p class="access-quiet">Ora si entra con l'account di Apollo. Qui c'è ancora l'amministratore di prima, <strong>{{ old.display_name }}</strong> ({{ old.user_name }}). Se sei tu, collegalo e ritrovi tutto quello che avevi: la vecchia password non serve.</p>
+{% else %}
+<h1>Hai già un account in ChessTrainer?</h1>
+<p class="access-quiet">Ora si entra con l'account di Apollo. Se qui avevi già un utente, scrivi un'ultima volta i suoi dati: ritrovi tutto quello che avevi.</p>
+{% endif %}
+{% if error %}<p class="access-notice access-error" role="alert">{{ error }}</p>{% endif %}
+{% if old %}<form method="post" action="/account/collega/mio">{% csrf_token %}<input type="hidden" name="id" value="{{ old.pk }}"><button class="access-primary">Sì, è il mio</button></form>{% endif %}
+{% if old and others %}<details class="access-user"><summary><strong>No, ne avevo un altro</strong></summary>{% endif %}
+{% if others or not old %}<form method="post" action="/account/collega">{% csrf_token %}
+  <label>Nome utente in ChessTrainer<input name="userName" value="{{ user_name }}" required maxlength="60" autocomplete="off" autocapitalize="none"></label>
+  <label>Password in ChessTrainer<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="access-primary">Collega</button>
+</form>{% endif %}
+{% if old and others %}</details>{% endif %}
+<details class="access-user"><summary><strong>Non avevo un account qui</strong></summary>
+  <form method="post" action="/account/collega/nuovo">{% csrf_token %}<p class="access-quiet">Comincerai senza nessun dato in ChessTrainer. Dopo non potrai più collegare un vecchio utente.</p>
+    <label class="access-check"><input type="checkbox" name="conferma" required>Confermo, comincio da zero</label><button>Comincia da zero</button></form></details>
+<div class="access-links"><a href="{{ apollo_url }}">← Torna ad Apollo</a></div>
+{% endblock %}

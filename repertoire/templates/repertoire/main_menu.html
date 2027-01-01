@@ -1,16 +1,56 @@
 {% extends "repertoire/base.html" %}{% load static %}
 {% block title %}Menu principale — ChessTrainer{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'repertoire/css/games.css' %}?v=20261208-manrope">
-<link rel="stylesheet" href="{% static 'repertoire/css/main-menu.css' %}?v=20261213-four-columns">
+<link rel="stylesheet" href="{% static 'repertoire/css/main-menu.css' %}?v=20270101-courses">
 {% include 'repertoire/includes/menu_illustrations.html' %}
-<div class="games-page menu-page">
-  <header class="menu-heading"><div class="games-eyebrow">ChessTrainer</div><h1>Menu principale</h1></header>
-  <p class="menu-reorder-help" id="menuReorderHelp">Trascina le card per cambiarne l’ordine. Da tastiera: Alt + frecce.</p>
-  <nav class="main-menu-grid" aria-label="Tutte le funzionalità" aria-describedby="menuReorderHelp">
-    {% for item in menu_items %}<a class="main-menu-card" data-function="{{ item.key }}" href="{{ item.url }}"><div class="menu-art" aria-hidden="true"><svg viewBox="0 0 240 140" focusable="false"><use href="#menu-art-{{ item.key }}"></use></svg></div><div class="menu-card-body"><h2>{{ item.title }}</h2><p>{{ item.description }}</p></div></a>{% endfor %}
+<div class="menu-page" id="menuPage">
+  <header class="menu-heading">
+    <h1>{{ greeting }}</h1>
+    <div class="menu-tools">
+      <button type="button" class="menu-tool" data-thinking-open aria-haspopup="dialog" aria-controls="thinkingDialog" aria-expanded="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 13c0-2-2-2.700-2-5.500a4.500 4.500 0 0 1 9 0c0 2.800-2 3.500-2 5.500zM7 16h4"/></svg>Consigli</button>
+      <button type="button" class="menu-tool" id="menuCustomize" aria-pressed="false" aria-controls="menuCustomizeHelp"><svg class="is-dots" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.400"/><circle cx="11" cy="3" r="1.400"/><circle cx="5" cy="8" r="1.400"/><circle cx="11" cy="8" r="1.400"/><circle cx="5" cy="13" r="1.400"/><circle cx="11" cy="13" r="1.400"/></svg><span>Personalizza</span></button>
+    </div>
+  </header>
+  <p class="menu-customize-help" id="menuCustomizeHelp" hidden>Trascina le card per riordinarle, oppure usa Alt + frecce. Puoi cambiare anche l’obiettivo del giorno.</p>
+
+  <div class="menu-top">
+    <section class="menu-resume" aria-labelledby="menuResumeTitle">
+      <div class="menu-resume-board" role="img" aria-label="{{ resume.board.label }}">{{ resume.board.svg }}</div>
+      <div class="menu-resume-body">
+        <p class="menu-resume-eyebrow">{{ resume.eyebrow }}</p>
+        <h2 id="menuResumeTitle">{{ resume.title }}</h2>
+        <p class="menu-resume-text">{{ resume.text }}</p>
+        <div class="menu-resume-actions"><a class="menu-cta" href="{{ resume.url }}">{{ resume.action }}</a><a class="menu-other" href="{{ resume.other_url }}">{{ resume.other }}</a></div>
+      </div>
+    </section>
+
+    <section class="menu-goal{% if daily.reached %} is-reached{% endif %}" aria-labelledby="menuGoalTitle">
+      <h2 id="menuGoalTitle">{% if daily.reached %}Obiettivo raggiunto{% else %}Obiettivo di oggi{% endif %}</h2>
+      <p class="menu-goal-count"><strong>{{ daily.solved }}</strong> su {{ daily.goal }} puzzle</p>
+      <div class="menu-goal-bar" role="progressbar" aria-label="Puzzle risolti oggi" aria-valuemin="0" aria-valuemax="{{ daily.goal }}" aria-valuenow="{% if daily.reached %}{{ daily.goal }}{% else %}{{ daily.solved }}{% endif %}" aria-valuetext="{{ daily.solved }} su {{ daily.goal }}"><span style="width:{{ daily.percent }}%"></span></div>
+      <form class="menu-goal-form" method="post" action="{% url 'daily_goal' %}" hidden>{% csrf_token %}<label for="menuGoalInput">Puzzle al giorno</label><input id="menuGoalInput" type="number" name="goal" min="{{ daily.min }}" max="{{ daily.max }}" value="{{ daily.goal }}" required><button type="submit">Salva</button></form>
+      <div class="menu-week">
+        <p>{{ daily.message }}</p>
+        <ol aria-label="Allenamento di questa settimana">{% for day in daily.week %}<li class="is-{{ day.state }}{% if day.today %} is-current{% endif %}" title="{{ day.label }}"><span aria-hidden="true">{{ day.letter }}</span><span class="menu-sr">{{ day.label }}</span></li>{% endfor %}</ol>
+      </div>
+    </section>
+  </div>
+
+  <nav class="menu-sections" aria-label="Tutte le funzionalità">
+    <section aria-labelledby="menuTrainingTitle">
+      <h2 class="menu-section-title" id="menuTrainingTitle">Allenamento</h2>
+      <div class="main-menu-grid" data-menu-grid>
+        {% for item in training_items %}<a class="main-menu-card" data-function="{{ item.key }}" data-tint="{{ item.tint }}" href="{{ item.url }}"><div class="menu-art" aria-hidden="true"><svg viewBox="0 0 240 140" focusable="false"><use href="#menu-art-{{ item.key }}"></use></svg></div><div class="menu-card-body"><h3>{{ item.title }}</h3><p class="menu-figure">{{ item.figure }}</p><p class="menu-note">{{ item.note }}</p></div></a>{% endfor %}
+      </div>
+    </section>
+    <section aria-labelledby="menuToolsTitle">
+      <h2 class="menu-section-title" id="menuToolsTitle">Partite e strumenti</h2>
+      <div class="menu-tool-grid" data-menu-grid>
+        {% for item in tool_items %}<a class="main-menu-card is-tool" data-function="{{ item.key }}" data-tint="{{ item.tint }}" href="{{ item.url }}"><span class="menu-tool-icon" aria-hidden="true"><svg viewBox="0 0 26 26">{% if item.tint == 'games' %}<path d="M3 3v20h20M7 17l5-5 4 3 7-9"/>{% elif item.tint == 'analysis' %}<path d="M5 2h11l5 5v17H5zM13 19v-9M9 14l4-4 4 4"/>{% else %}<path d="M13 6c-3-2-6-2-10-1.500V21c4-.5 7-.5 10 1.500 3-2 6-2 10-1.500V4.500C19 4 16 4 13 6zM13 6v16"/>{% endif %}</svg></span><div class="menu-card-body"><h3>{{ item.title }}</h3>{% if item.figure %}<p class="menu-figure">{{ item.figure }}</p>{% endif %}{% if item.note %}<p class="menu-note">{{ item.note }}</p>{% endif %}</div></a>{% endfor %}
+      </div>
+    </section>
   </nav>
   <p class="menu-reorder-status" role="status" aria-live="polite"></p>
 </div>
-<script src="{% static 'repertoire/js/main-menu.js' %}?v=20261210-sort"></script>
+<script src="{% static 'repertoire/js/main-menu.js' %}?v=20261230-resume"></script>
 {% endblock %}

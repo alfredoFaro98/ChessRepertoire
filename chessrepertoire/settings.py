@@ -41,13 +41,18 @@ INSTALLED_APPS = [
     'repertoire',  # ✅ la nostra app
 ]
 
+CSRF_FAILURE_VIEW = 'repertoire.suite_errors.csrf_failure'
+
 MIDDLEWARE = [
+    'repertoire.remote_access.TrustedProxyMiddleware',
+    'repertoire.suite_errors.SuiteErrorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'repertoire.accounts.AccessMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -63,6 +68,7 @@ TEMPLATES = [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'repertoire.context_processors.app_version',
+                'repertoire.context_processors.account',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -101,6 +107,14 @@ DATABASES = {
         },
     },
 }
+
+
+# Accesso con l'account di Apollo: repertoire/accounts.py. Il cookie ha un nome proprio perché su localhost
+# i cookie sono comuni a tutte le porte; vale 30 giorni dall'ultimo giorno d'uso.
+CHESS_LOGIN = True
+SESSION_COOKIE_NAME = 'ChessTrainer.Session'
+SESSION_COOKIE_AGE = 30 * 86400
+TEST_RUNNER = 'repertoire.testing.Runner'
 
 
 # Password validation
@@ -151,3 +165,16 @@ STATIC_URL = "/static/"
 
 # Necessario per collectstatic:
 STATIC_ROOT = BASE_DIR / "static_collected"   # verrà creata e popolata
+
+# Configurazione di questo nodo, fuori da Git. I dati del database restano quelli sopra.
+from repertoire.remote_access import load_configuration, https_origin
+from urllib.parse import urlsplit
+_remote_access = load_configuration(BASE_DIR / '.local' / 'remote-access.json')
+_apollo = _remote_access.get('Apollo', {})
+CHESS_REMOTE_ORIGIN = https_origin(os.environ.get('CHESS_REMOTE_ORIGIN', _remote_access.get('Origin', '')))
+APOLLO_URL = os.environ.get('APOLLO_URL', _apollo.get('Url', 'http://localhost:5050')).rstrip('/')
+APOLLO_INTERNAL_URL = os.environ.get('APOLLO_INTERNAL_URL', _apollo.get('InternalUrl', APOLLO_URL)).rstrip('/')
+APOLLO_REMOTE_URL = https_origin(os.environ.get('APOLLO_REMOTE_URL', _apollo.get('RemoteUrl', '')))
+CSRF_TRUSTED_ORIGINS = [CHESS_REMOTE_ORIGIN] if CHESS_REMOTE_ORIGIN else []
+if CHESS_REMOTE_ORIGIN:
+    ALLOWED_HOSTS.append(urlsplit(CHESS_REMOTE_ORIGIN).hostname)

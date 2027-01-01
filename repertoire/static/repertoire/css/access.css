@@ -1,0 +1,33 @@
+/* Pagine di accesso e account. Colori dal kit: chiaro dai token, scuro con la tavolozza di Hermes. */
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url('../suite-ui/fonts/manrope-latin.woff2') format('woff2')}
+:root{--a-page:var(--suite-page,#edefec);--a-surface:var(--suite-surface,#fff);--a-line:var(--suite-panel-border,#c6cdc9);--a-input:var(--suite-input-border,#8e9a94);--a-ink:var(--suite-ink,#1c2421);--a-quiet:var(--suite-surface-muted,#56615b);--a-accent:var(--suite-accent,#2c5545);--a-accent-hover:var(--suite-accent-hover,#1b3a2e);--a-on-accent:var(--suite-on-accent,#fff);--a-ok:var(--suite-success-bg,#d5e0da);--a-ok-ink:var(--suite-success-ink,#1f4335);--a-bad:var(--suite-error-bg,#fff0eb);--a-bad-ink:var(--suite-error-ink,#8c3d30);color-scheme:light}
+:root[data-theme="dark"]{--a-page:#131a16;--a-surface:#1b241e;--a-line:#39473e;--a-input:#6a7a6f;--a-ink:#e8eee9;--a-quiet:#a5b1a8;--a-accent:#7bd99b;--a-accent-hover:#96e4b0;--a-on-accent:#14271c;--a-ok:#243c2c;--a-ok-ink:#afe3bc;--a-bad:#452b28;--a-bad-ink:#f0b0a4;color-scheme:dark}
+.access,.access *{box-sizing:border-box}
+.access{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:var(--a-page);color:var(--a-ink);font:15px/1.6 Manrope,system-ui,sans-serif}
+.access main{width:min(100%,440px);margin:0;padding:32px;display:grid;gap:16px;background:var(--a-surface);border:1px solid var(--a-line);border-radius:10px}
+.access h1{margin:0;font-size:22px;line-height:1.3}
+.access h2{margin:0;font-size:16px}
+.access p{margin:0}
+.access form{display:grid;gap:14px;margin:0;padding:0}
+.access label{display:grid;gap:6px;margin:0;font-size:14px;font-weight:600;color:var(--a-ink)}
+.access input:not([type=checkbox]){width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--a-input);border-radius:6px;background:var(--a-surface);color:var(--a-ink);font:inherit;font-weight:400}
+.access .access-check{display:flex;align-items:center;gap:10px;font-weight:500}
+.access input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;accent-color:var(--a-accent)}
+.access button{min-height:44px;padding:9px 18px;border:1px solid var(--a-line);border-radius:6px;background:transparent;color:var(--a-ink);font:inherit;font-weight:600;cursor:pointer}
+.access button:hover{border-color:var(--a-accent)}
+.access .access-primary{background:var(--a-accent);border-color:var(--a-accent);color:var(--a-on-accent)}
+.access .access-primary:hover{background:var(--a-accent-hover)}
+.access .access-danger{color:var(--a-bad-ink);border-color:var(--a-bad-ink)}
+.access :is(input,button,a,summary):focus-visible{outline:2px solid var(--a-accent);outline-offset:2px}
+.access a{color:var(--a-accent);font-weight:600}
+.access-quiet,.access small{color:var(--a-quiet);font-size:14px}
+.access-notice{padding:10px 14px;border-radius:6px;background:var(--a-ok);color:var(--a-ok-ink);font-size:14px}
+.access-error{background:var(--a-bad);color:var(--a-bad-ink)}
+.access-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:16px;border-top:1px solid var(--a-line)}
+.access-links form{margin-left:auto}
+.access-user{border:1px solid var(--a-line);border-radius:8px}
+.access-user summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:12px 14px;cursor:pointer;overflow-wrap:anywhere}
+.access-user summary small{flex-basis:100%}
+.access-user summary span{padding:1px 8px;border-radius:10px;background:var(--a-ok);color:var(--a-ok-ink);font-size:12px;font-weight:600}
+.access-user>form,.access-user>p{padding:14px;border-top:1px solid var(--a-line)}
+@media(max-width:480px){.access main{padding:24px 18px}}

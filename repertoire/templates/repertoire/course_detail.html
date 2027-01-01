@@ -1,0 +1,64 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}{{ course.title }} - ChessTrainer{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/courses.css' %}?v=20270101-cards">
+<div class="course-page">
+  <a class="course-back" href="{% url 'courses' %}">← Corsi</a>
+  <h1>{{ course.title }}</h1>
+  {% for message in messages %}<p class="course-message" role="status">{{ message }}</p>{% endfor %}
+
+  <section class="course-panel" aria-label="La tua serie">
+  {% if not cycle %}
+    <h2>Crea la tua serie</h2>
+    <p>Scegli una volta sola: saranno gli stessi puzzle, nello stesso ordine, per tutto il corso.</p>
+    {% include 'repertoire/includes/course_form.html' %}
+  {% elif finished %}
+    <h2>Corso completato</h2>
+    <p>{% if cycle.days == 1 %}Hai risolto tutta la serie in un giorno solo, al ciclo {{ cycle.number }}.{% else %}Hai finito tutti e sette i cicli.{% endif %} Risposte giuste nell’ultimo: {{ cycle.accuracy }}%.</p>
+    <p>Prenditi una pausa, gioca qualche partita e poi scegli una serie nuova.</p>
+    {% include 'repertoire/includes/course_form.html' %}
+  {% elif cycle.completed %}
+    <h2>Ciclo {{ cycle.number }} completato</h2>
+    <p>{{ cycle.correct }} giusti su {{ cycle.total }} ({{ cycle.accuracy }}%). {% if rest %}Per oggi basta: riposa almeno domani, poi riparti.{% else %}Se ti senti riposato, puoi ripartire.{% endif %} Il prossimo ciclo ha gli stessi puzzle in {% if next_target == 1 %}un giorno{% else %}{{ next_target }} giorni{% endif %}.</p>
+    <form method="post" action="{% url 'course_next_cycle' course.key %}">{% csrf_token %}<button class="course-btn{% if not rest %} primary{% endif %}" type="submit">{% if rest %}Inizia comunque il ciclo {{ cycle.number|add:1 }}{% else %}Inizia il ciclo {{ cycle.number|add:1 }}{% endif %}</button></form>
+  {% else %}
+    <h2>Ciclo {{ cycle.number }}</h2>
+    <div class="course-bar" role="progressbar" aria-label="Avanzamento del ciclo" aria-valuemin="0" aria-valuemax="{{ cycle.total }}" aria-valuenow="{{ cycle.done }}"><i style="width:{{ cycle.percent }}%"></i></div>
+    <p><strong>{{ cycle.done }}</strong> di {{ cycle.total }}{% if cycle.done %} · {{ cycle.accuracy }}% giusti{% endif %}</p>
+    <p class="course-soft">{% if pace.late %}I {{ cycle.target }} giorni previsti sono passati: finisci con calma. Se succede spesso, la prossima volta scegli una serie più corta.{% elif pace.days_left == 1 %}Per restare nei tempi, finiscilo oggi: ne mancano {{ pace.per_day }}.{% else %}Per restare nei tempi: circa {{ pace.per_day }} al giorno per {{ pace.days_left }} giorni.{% endif %}</p>
+    <a class="course-btn primary" href="{% url 'tattica_allena' %}?corso={{ course.key }}&amp;run={{ run }}">{% if cycle.done %}Continua dall’esercizio {{ exercise }}{% else %}Inizia dall’esercizio 1{% endif %}</a>
+  {% endif %}
+  </section>
+
+  <section>
+    <h2>I sette cicli</h2>
+    <ol class="course-cycles">{% for c in cycles %}<li class="{% if c.state.completed %}is-done{% elif c.state %}is-current{% endif %}"{% if c.state and not c.state.completed %} aria-current="step"{% endif %}><strong>{{ c.number }}</strong><span>{% if c.target == 1 %}1 giorno{% else %}{{ c.target }} giorni{% endif %}</span>{% if c.state.done %}<small>{{ c.state.accuracy }}% giusti</small><small>{{ c.time }}{% if c.state.completed %} in {{ c.state.days }} g{% endif %}</small>{% endif %}</li>{% endfor %}</ol>
+  </section>
+
+  <section>
+    <h2>Come funziona</h2>
+    <ul class="course-rules">
+      <li><strong>Stessi puzzle, sempre meno tempo.</strong> Il primo ciclo dura quattro settimane, poi il tempo si dimezza ogni volta.</li>
+      <li><strong>Calcola fino in fondo.</strong> Prima di muovere guarda tutta la variante, anche se riconosci la posizione. Solo negli ultimi due cicli conta soprattutto la velocità.</li>
+      <li><strong>Se sei bloccato, muovi lo stesso.</strong> In partita dovresti farlo comunque. L’esercizio vale come errore e passi al prossimo.</li>
+      <li><strong>Tra un ciclo e l’altro riposa.</strong> Almeno un giorno senza puzzle, anche una settimana se serve.</li>
+      <li><strong>Quando finisce.</strong> Quando rifai tutta la serie in un giorno, oppure dopo il settimo ciclo.</li>
+    </ul>
+  </section>
+
+  {% if wrong %}<section>
+    <h2>Da rivedere in questo ciclo</h2>
+    <p class="course-soft">Rifarli qui non cambia il risultato del ciclo.</p>
+    <ul class="course-wrong">{% for w in wrong %}<li><a href="{% url 'tattica_allena' %}?puzzle={{ w.id }}">Esercizio {{ w.number }}<small>{{ w.rating }}</small></a></li>{% endfor %}</ul>
+  </section>{% endif %}
+
+  <section>
+    <h2>Riscaldamento: i motivi</h2>
+    <p class="course-soft">Facoltativo, {{ warmup_puzzles }} puzzle per motivo. Fatti {{ warmup_done }} su {{ warmup|length }}.</p>
+    <ul class="suite-card-grid">{% for m in warmup %}<li class="suite-card"><h3>{{ m.name }}</h3><p>{{ m.text }}</p>{% if m.signal %}<p class="course-soft">Da cercare: {{ m.signal }}</p>{% endif %}<div class="suite-card-actions"><a class="course-btn" href="{% url 'tattica_allena' %}?custom=1&amp;mode=nuovi&amp;tema={{ m.key }}&amp;count={{ warmup_puzzles }}&amp;adaptive=&amp;max_rating={{ m.max_rating }}&amp;run={{ run }}">{% if m.done %}Fatto ✓ · Ripeti{% else %}Prova {{ warmup_puzzles }} puzzle{% endif %}</a></div></li>{% endfor %}</ul>
+  </section>
+
+  {% if cycle and not finished %}<details class="course-restart"><summary>Ricomincia con una serie nuova</summary><p>La serie attuale si chiude al ciclo {{ cycle.number }}. I tentativi restano nello storico, ma non potrai riprenderla.</p>{% include 'repertoire/includes/course_form.html' %}</details>{% endif %}
+  <p class="course-credit">Il metodo è di Axel Smith e Hans Tikkanen, autori di <cite>The Woodpecker Method</cite> (Quality Chess, 2018). I puzzle vengono dal tuo archivio, non dal libro.</p>
+</div>
+{% endblock %}

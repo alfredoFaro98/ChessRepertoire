@@ -1,0 +1,50 @@
+{% extends "repertoire/base.html" %}{% load static %}
+{% block title %}Percorso - ChessTrainer{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'repertoire/css/puzzle-path.css' %}?v=20261230-path">
+<div class="tt-page path-page">
+  <a class="path-back" href="{% url 'tattica' %}">← Puzzle</a>
+  <div class="path-main">
+    <section class="path-board" aria-label="Livello {{ path.level }}" data-level="{{ path.level }}" data-position="{{ path.position }}">
+      <svg class="path-road" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+        {% for segment in segments %}<path class="road-edge" d="{{ segment.d }}"/>{% endfor %}
+        {% for segment in segments %}<path class="road{% if segment.done %} is-done{% endif %}" d="{{ segment.d }}"/>{% endfor %}
+      </svg>
+      <ol>
+        {% for s in path.squares %}<li class="path-square is-{{ s.state }}{% if s.kind %} is-{{ s.kind }}{% endif %}" style="grid-row:{{ s.row }};grid-column:{{ s.column }}" data-square="{{ s.number }}"{% if s.state == 'current' %} aria-current="step"{% endif %}><span class="path-tile" aria-hidden="true">{% if s.kind == 'jump' %}<img src="{% static 'vendor/chessboardjs/img/bN.svg' %}" alt="">{% elif s.kind == 'final' %}<svg viewBox="0 0 24 24"><path d="M6 22V3M6 4h13l-3 4.500 3 4.500H6"/></svg>{% else %}{{ s.number }}{% endif %}</span><span class="path-sr">{{ s.label }}</span></li>{% endfor %}
+      </ol>
+      <img class="path-token" src="{% static 'vendor/chessboardjs/img/' %}w{{ path.tier.piece }}.svg" alt="">
+    </section>
+
+    <section class="path-info" aria-labelledby="pathTitle">
+      <h1 id="pathTitle">Livello {{ path.level }}</h1>
+      <p class="path-lead">{{ path.tier.name }} · puzzle intorno a {{ path.rating }}</p>
+      {% if path.completed %}
+        <p class="path-stars" role="img" aria-label="{{ path.stars }} stelle su 3">{% if path.stars == 3 %}★★★{% elif path.stars == 2 %}★★☆{% else %}★☆☆{% endif %}</p>
+        <p>Livello completato.{% if path.stars < 3 %} Rigiocalo senza errori per prendere tre stelle.{% endif %}</p>
+      {% elif path.position %}<p>Sei alla casella {{ path.square }} di {{ path.total }}.{% if path.errors %} Errori finora: {{ path.errors }}.{% endif %}</p>
+      {% else %}<p>Dodici caselle, un puzzle per ognuna. Risolvi e avanzi, sbagli e resti fermo.</p>{% endif %}
+      <div class="path-actions">
+        {% if not has_puzzles %}<a class="path-btn primary" href="{% url 'tattica' %}">Scarica i primi puzzle</a>
+        {% elif path.completed %}{% if path.next_level %}<a class="path-btn primary" href="?livello={{ path.next_level }}">Vai al livello {{ path.next_level }}</a>{% endif %}<a class="path-btn" href="{% url 'tattica_allena' %}?percorso={{ path.level }}&amp;run={{ run }}">Rigioca</a>
+        {% else %}<a class="path-btn primary" href="{% url 'tattica_allena' %}?percorso={{ path.level }}&amp;run={{ run }}">Gioca la casella {{ path.square }}</a>{% endif %}
+      </div>
+      <dl class="path-rules">
+        <div><dt><img src="{% static 'vendor/chessboardjs/img/bN.svg' %}" width="26" height="26" alt="">Casella del cavallo</dt><dd>Al primo colpo salti anche la casella dopo.</dd></div>
+        <div><dt><span class="path-stars" aria-hidden="true">★</span>Stelle</dt><dd>Tre senza errori, due fino a due errori, una se arrivi in fondo.</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 22V3M6 4h13l-3 4.500 3 4.500H6"/></svg>Traguardo</dt><dd>L’ultimo puzzle è il più difficile e apre il livello dopo.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <h2 class="path-levels-title">Tutti i livelli</h2>
+  <p class="path-levels-note">{% if player_rating is not None and top_level > 1 %}Aperti fino al {{ top_level }}, in base al tuo rating ({{ player_rating }}) e ai livelli completati.{% else %}Completa un livello per aprire il successivo.{% endif %}</p>
+  <div class="path-tiers">
+    {% for t in tiers %}<section class="path-tier{% if not t.open %} is-locked{% endif %}" aria-labelledby="tier{{ forloop.counter }}">
+      <header><img src="{% static 'vendor/chessboardjs/img/' %}w{{ t.piece }}.svg" width="40" height="40" alt=""><h3 id="tier{{ forloop.counter }}">{{ t.name }}</h3><span>{{ t.stars }} / {{ t.max_stars }} ★</span></header>
+      <ol>{% for l in t.levels %}<li>{% if l.open %}<a class="path-level{% if l.selected %} is-selected{% endif %}{% if l.stars %} is-complete{% endif %}" href="?livello={{ l.number }}"{% if l.selected %} aria-current="page"{% endif %} aria-label="Livello {{ l.number }}, {% if l.stars %}{{ l.stars }} stelle su 3{% elif l.started %}iniziato{% else %}da giocare{% endif %}"><strong>{{ l.number }}</strong><small aria-hidden="true">{% if l.stars == 3 %}★★★{% elif l.stars == 2 %}★★☆{% elif l.stars == 1 %}★☆☆{% elif l.started %}in corso{% else %}{{ l.rating }}{% endif %}</small></a>{% else %}<span class="path-level is-closed" aria-label="Livello {{ l.number }}, bloccato"><strong>{{ l.number }}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg></span>{% endif %}</li>{% endfor %}</ol>
+    </section>{% endfor %}
+  </div>
+</div>
+<script src="{% static 'repertoire/js/puzzle-path.js' %}?v=20261230-path"></script>
+{% endblock %}

@@ -1,6 +1,6 @@
 # ChessTrainer su Windows
 
-Applicazione Django locale disponibile su http://127.0.0.1:5076.
+Applicazione Django locale disponibile su http://localhost:5076. Il server ascolta su `127.0.0.1:5076`; aprendo quell’indirizzo nel browser, `localhost.js` porta a `localhost` insieme alle preferenze salvate.
 
 ## Anti Caro-Kann per il Bianco
 
@@ -45,7 +45,8 @@ la spiegazione resta leggibile insieme all'eventuale indizio sulla nuova posizio
 La voce **Impostazioni** in fondo alla sidebar apre un modale condiviso da
 tutte le pagine. Le sezioni Scacchiere, Pezzi, Sfondo e Preimpostati offrono sei
 scacchiere (incluse texture legno e ghiaccio), quattro set di pezzi, tema chiaro o
-scuro, quattro sfondi e quattro abbinamenti pronti. Le selezioni aggiornano
+scuro, quattro colori del tema chiaro (Bosco, Ardesia, Sabbia, Prugna), quattro
+sfondi e quattro abbinamenti pronti. Le selezioni aggiornano
 soltanto l'anteprima fino a **Salva**; chiudere annulla le modifiche. Ripristina
 predefiniti prepara i valori iniziali nell'anteprima, da confermare con Salva.
 
@@ -77,14 +78,19 @@ parte dal colore del giocatore (Bianco se non specificato) e permette di
 scegliere il colore della mappa. Segue la posizione selezionata e mantiene
 separati contatori, simboli di qualità delle mosse e frecce del motore.
 
-La pagina iniziale `/` e il **Menu principale**, con sette accessi a studio,
-allenamento, analisi e importazione. Le aperture hanno la pagina dedicata
-`/openings/`; il logo e la voce Menu principale riportano sempre alla scelta
-delle funzionalita.
-Ogni card del menu ha un'illustrazione SVG dedicata alla funzione, con accenti
-cromatici, dettagli scacchistici e un leggero effetto al passaggio del mouse.
-Le grafiche sono decorative; nomi e descrizioni restano accessibili e gli
-effetti vengono disattivati se il sistema richiede movimento ridotto.
+La pagina iniziale `/` è il **Menu principale**. In alto propone un solo passo:
+riprendere l'ultima apertura o l'ultimo finale allenato che ha ancora ripassi,
+partendo dalla linea scaduta da più tempo; senza ripassi suggerisce i puzzle da
+rivedere e, a database vuoto, l'importazione. Accanto ci sono i puzzle diversi
+risolti oggi rispetto all'obiettivo, i giorni di fila e la settimana: conta un
+giorno con almeno un puzzle, una linea, un finale o un esempio di matto.
+Sotto, le card di **Allenamento** e **Partite e strumenti** mostrano dati reali
+calcolati in `repertoire/home.py`, senza scorrere l'intero catalogo dei puzzle.
+**Personalizza** permette di trascinare le card nella loro sezione (o Alt +
+frecce) e di cambiare l'obiettivo, da 5 a 200, predefinito 20. Ordine e obiettivo
+restano in questo browser. **Consigli** apre la finestra "Prima di muovere".
+Le illustrazioni SVG sono decorative e gli effetti vengono disattivati se il
+sistema richiede movimento ridotto.
 
 Navigazione con sidebar condivisa, riducibile su desktop e a scomparsa sui piccoli
 schermi. La favicon e il marchio usano un re scacchistico SVG nella palette verde.
@@ -136,6 +142,29 @@ Le impostazioni predefinite non richiedono password. Variabili facoltative:
 Per un server remoto con certificato valido impostare
 `CHESSREPERTOIRE_SQLSERVER_EXTRA_PARAMS=Encrypt=yes;TrustServerCertificate=no`.
 
+## Accesso e utenti
+
+Si entra con l'account di Apollo, che deve essere acceso. Apollo decide chi è abilitato a ChessTrainer e gestisce
+password e utenti; qui il modello `Account` conserva solo la riga a cui appartengono i progressi, collegata con
+`apollo_id`. Al primo accesso chi aveva già un utente lo collega con la vecchia password. Se non c'è ancora nessun
+utente, il primo a entrare deve essere di primo livello e riceve tutti i dati già presenti. Se l'abilitazione viene
+tolta, l'accesso si chiude entro mezzo minuto e i dati restano. Senza accesso rispondono solo `/health`, i file statici
+e quelli della PWA. `/admin/` è riservato al primo livello e chiede in più l'accesso di Django.
+
+Variabili facoltative: `APOLLO_URL` (`http://localhost:5050`), `APOLLO_INTERNAL_URL` se l'app raggiunge Apollo a un altro
+indirizzo, `APOLLO_KEY_FILE` per la chiave, che di norma Apollo crea in `%LOCALAPPDATA%\Apollo\accessi`.
+
+Il catalogo è comune: aperture, linee, finali, matti, puzzle e segnalazioni dei puzzle. È di ognuno tutto il resto.
+Le regole sono in `repertoire/personal.py`:
+
+- i modelli `Owned` (tentativi, sessioni, errori, partite, tip...) hanno un proprietario e `objects` restituisce solo
+  le righe di chi sta usando l'app; per leggerle tutte serve `everyone`;
+- i progressi su linee, finali, puzzle e aperture preferite stanno in tabelle a parte (`OpeningLineProgress`,
+  `FinaleLineProgress`, `PuzzleProgress`, `OpeningFavorite`), ma nel codice si usano come campi dell'oggetto;
+- le vecchie colonne dei progressi (`old_*` nei modelli) restano nel database e non si usano più.
+
+I comandi di `manage.py` girano senza utente e lavorano solo sul catalogo.
+
 ## Backup e ripristino
 
 Backup e ripristino usano SQL Server e i suoi file `.bak`, tramite SSMS o gli
@@ -155,6 +184,9 @@ non servono variabili impostate nella sessione di migrazione.
 Non e un servizio Windows eseguito prima del login. Apollo mostra la scheda su
 http://localhost:5050.
 
+Prima di avviare il server lo script applica le eventuali migrazioni in sospeso. Se non riescono, l'app non parte, il
+database resta com'era e il motivo è in `.local/migrate-stderr.log`.
+
 Lo script attende che il database configurato risponda a `SELECT 1` prima di
 avviare Django (fino a 180 secondi), perché all'accesso il servizio SQL Server
 può essere avviato ma non ancora pronto ad accettare connessioni. Il comando
@@ -164,7 +196,7 @@ brevi e non cambiano la configurazione delle normali connessioni dell'app.
 
 L'avvio resta nascosto, impedisce avvii simultanei e riprova fino a tre volte
 se il server termina durante la partenza. Viene considerato riuscito solo
-dopo una risposta HTTP 200 da `/openings/`, che legge il database. Un server
+dopo una risposta HTTP 200 da `/health`, che legge il database. Un server
 già attivo viene riutilizzato. I log sono in `.local/startup.log`,
 `.local/database-ready*.log`, `.local/stdout.log` e `.local/stderr.log`.
 Per un controllo manuale o un riavvio dopo che l'app si è chiusa:
@@ -537,6 +569,32 @@ Prima dell'aggiornamento è stato creato e verificato il backup SQL Server
 `D:\Sqlserver\MSSQL17.MSSQLSERVER\MSSQL\Backup\ChessRepertoire-before-profiles-puzzles-20261207.bak`.
 
 
+### Percorso dei puzzle
+
+`/tattica/percorso/` dispone i puzzle su un tabellone: 30 livelli, cinque per ogni
+pezzo dal Pedone al Re, da 12 caselle ciascuno. Un puzzle risolto senza aiuti fa
+avanzare di una casella; errore, aiuto o soluzione lasciano fermi e propongono un
+altro puzzle. Le caselle 3 e 8 (cavallo), risolte al primo colpo, saltano anche la
+successiva. Tre stelle senza errori, due fino a due errori, altrimenti una.
+Il livello 1 usa puzzle intorno a 500, ogni livello sale di 75. Sono aperti i
+livelli fino al rating dell'ultimo tentativo valutato e quello dopo ogni livello
+completato. I tentativi contano normalmente per rating, storico e ripasso.
+Le regole sono in `repertoire/puzzle_path.py`: la posizione si ricava rileggendo i
+tentativi delle sessioni con modalità `percorso`, senza tabelle aggiuntive.
+
+### Corsi
+
+`/corsi/` raccoglie i corsi; il primo è `/corsi/woodpecker/`. La serie si sceglie una
+volta (50, 100, 250 o 500 puzzle mai affrontati, dal più facile al più difficile,
+vicini al proprio rating) e si ripete nello stesso ordine per al massimo sette cicli:
+28, 14, 7, 4, 2, 1 e 1 giorni. Ogni esercizio conta una volta per ciclo, giusto o
+sbagliato. Il corso finisce quando una ripetizione sta in un giorno, o al settimo ciclo.
+
+Le regole sono in `repertoire/courses.py`: un ciclo è una sessione con modalità `corso`
+che contiene l'elenco dei puzzle, senza tabelle aggiuntive. I testi sono originali e i
+puzzle vengono dall'archivio dell'app, non dal libro *The Woodpecker Method*. Per
+aggiungere un altro corso si parte da `COURSES`.
+
 ### Catalogo completo e segnalazioni dei puzzle
 
 L'importazione completa del 7 dicembre 2026 ha esaminato tutte le **952.898**
@@ -834,7 +892,7 @@ i tentativi in attesa di sincronizzazione restano nella coda di salvataggio.
 
 ## Versione e schema del database
 
-La versione corrente è `1.1.0`, definita in `VERSION` e pubblicata con tag Git `v1.1.0`. Il numero mostrato nell'interfaccia proviene dalla stessa versione compilata (o da `VERSION` per ChessTrainer). Per una nuova release aggiornare `VERSION`, ricompilare e creare il tag corrispondente sul commit pubblicato.
+La versione corrente è `1.6.0`, definita in `VERSION`; alla pubblicazione si crea il tag Git `v1.6.0`. Il numero mostrato nell'interfaccia proviene dalla stessa versione compilata (o da `VERSION` per ChessTrainer). Per una nuova release aggiornare `VERSION`, ricompilare e creare il tag corrispondente sul commit pubblicato.
 
 Lo schema e la procedura di creazione del database sono documentati in [database/README.md](database/README.md).
 

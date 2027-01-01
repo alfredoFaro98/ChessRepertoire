@@ -1,0 +1,8 @@
+{% extends 'repertoire/access/base.html' %}
+{% block title %}Primo accesso{% endblock %}
+{% block content %}
+<h1>Primo accesso a ChessTrainer</h1>
+<p class="access-quiet">Ciao {{ who.displayName }}, qui non c'è ancora nessun utente. I progressi, il rating, le partite e i tip già salvati passeranno a te.</p>
+{% if error %}<p class="access-notice access-error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/account/collega/nuovo">{% csrf_token %}<button class="access-primary">Continua</button></form>
+{% endblock %}

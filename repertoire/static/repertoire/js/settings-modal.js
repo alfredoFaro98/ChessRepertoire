@@ -59,7 +59,8 @@
     appearance.applyToPreview(preview,draft);
     previewBoard.querySelectorAll('img[data-piece]').forEach(image=>{image.src=appearance.pieceUrl(image.dataset.piece,draft.pieces);});
     selections.forEach(({button,field,id,visual})=>{
-      button.setAttribute('aria-pressed',String(draft[field]===id));
+      // Le tinte valgono solo nel tema chiaro.
+      button.setAttribute('aria-pressed',String(draft[field]===id && (field!=='palette' || draft.theme==='light')));
       if(field==='background') {
         const background=appearance.catalog.backgrounds.find(item=>item.id===id);
         visual.style.backgroundColor=draft.theme==='light'?background.lightColor:background.color;
@@ -94,6 +95,14 @@
   [{id:'dark',name:'Scuro'},{id:'light',name:'Chiaro'}].forEach(item=>{
     const button=element('button','settings-theme',item.name);button.type='button';button.addEventListener('click',()=>select({theme:item.id}));
     selections.push({button,field:'theme',id:item.id});byId('settingsThemes').appendChild(button);
+  });
+  appearance.catalog.palettes.forEach(item=>{
+    const button=element('button','settings-theme settings-palette');button.type='button';
+    const swatch=element('span','settings-palette-swatch');swatch.setAttribute('aria-hidden','true');
+    swatch.style.background=`linear-gradient(90deg,${item.colors[0]} 50%,${item.colors[1]} 50%)`;
+    button.append(swatch,element('span','',item.name));
+    button.addEventListener('click',()=>select({palette:item.id,theme:'light',background:'default'}));
+    selections.push({button,field:'palette',id:item.id});byId('settingsPalettes').appendChild(button);
   });
   appearance.catalog.presets.forEach(item=>{
     const button=element('button','settings-preset');button.type='button';button.dataset.settingsPreset=item.id;
